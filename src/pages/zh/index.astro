@@ -1,13 +1,15 @@
 ---
+import { SEASON_YEAR } from '../../data/season';
 import Layout from '../../layouts/Layout.astro';
 import HeroSection from '../../components/v1/HeroSection.astro';
+import EntryNotice from '../../components/v1/EntryNotice.astro';
 import DestinationGrid from '../../components/v1/DestinationGrid.astro';
 import Faq from '../../components/v1/Faq.astro';
 import { tripsMeta } from '../../data/registry';
 import { site } from '../../data/site';
 ---
 <Layout
-  title="探索中国｜加拿大学生项目"
+  title={`探索中国 ${SEASON_YEAR}｜加拿大学生项目`}
   description="面向加拿大学生与年轻旅行者的中国文化旅行项目，涵盖上海、苏州、杭州与北京。"
   lang="zh"
   alternateHref="/"
@@ -16,6 +18,7 @@ import { site } from '../../data/site';
   heroNav={true}
 >
   <HeroSection isZh={true} />
+  <EntryNotice isZh />
 
   <section id="itinerary" class="py-20">
     <div class="container">

@@ -1,10 +1,11 @@
 ---
+import { SEASON_YEAR } from '../../data/season';
 import Layout from '../../layouts/Layout.astro';
 import { tripsMeta } from '../../data/registry';
 ---
 
 <Layout
-  title="Upcoming Trips | Explore China 2026"
+  title={`Upcoming Trips | Explore China ${SEASON_YEAR}`}
   description="Browse all Explore China trip routes for Canadian university students."
   lang="en"
   canonical="/trips"

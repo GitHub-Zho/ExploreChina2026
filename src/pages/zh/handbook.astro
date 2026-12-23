@@ -1,8 +1,10 @@
 ---
+import { SEASON_YEAR } from '../../data/season';
+import HandbookEntry from '../../components/v1/HandbookEntry.astro';
 import Layout from '../../layouts/Layout.astro';
 ---
 <Layout
-  title="参与者手册 | 探索中国 2026"
+  title={`参与者手册 | 探索中国 ${SEASON_YEAR}`}
   description="查看 Explore China 参与者手册，了解出发准备、住宿、支付设置和抵达指引。"
   lang="zh"
   alternateHref="/handbook"
@@ -15,9 +17,9 @@ import Layout from '../../layouts/Layout.astro';
 
     <!-- 1. 页面标题 -->
     <header class="handbook-header">
-      <p class="handbook-header__eyebrow">探索中国 2026</p>
+      <p class="handbook-header__eyebrow">探索中国 {SEASON_YEAR}</p>
       <h1 class="handbook-header__title">参与者手册</h1>
-      <p class="handbook-header__sub">本手册仅面向已确认参与的成员。出发前你需要了解的一切——签证、应用、支付、SIM 卡等实用信息都在这里。</p>
+      <p class="handbook-header__sub">出发前你需要了解的一切——签证、应用、支付、SIM 卡等实用信息都在这里。</p>
     </header>
 
     <!-- 目录导航 -->
@@ -26,12 +28,12 @@ import Layout from '../../layouts/Layout.astro';
       <ul class="handbook-nav__list">
         <li><a href="#checklist">出发前清单</a></li>
         <li><a href="#visa">签证与入境</a></li>
-        <li><a href="#vpn">VPN 设置</a></li>
+        <li><a href="#vpn">网络与通讯</a></li>
         <li><a href="#apps">必备 App</a></li>
         <li><a href="#payment">支付设置</a></li>
         <li><a href="#sim">SIM / 网络</a></li>
-        <li><a href="#packing" class="stub-link">行李与装备</a></li>
-        <li><a href="#arrival" class="stub-link">航班与抵达</a></li>
+        <li><a href="#packing">行李与装备</a></li>
+        <li><a href="#arrival">入境卡与住宿</a></li>
         <li><a href="#transport" class="stub-link">在华交通</a></li>
         <li><a href="#health" class="stub-link">健康与保险</a></li>
         <li><a href="#emergency" class="stub-link">紧急联系人</a></li>
@@ -50,7 +52,7 @@ import Layout from '../../layouts/Layout.astro';
         </li>
         <li>
           <span class="check-box" aria-hidden="true"></span>
-          <span>在入境中国前安装并测试 VPN</span>
+          <span>保存离线地图、酒店地址和团队联系方式</span>
         </li>
         <li>
           <span class="check-box" aria-hidden="true"></span>
@@ -66,46 +68,12 @@ import Layout from '../../layouts/Layout.astro';
         </li>
         <li class="check-warning">
           <span class="check-box" aria-hidden="true"></span>
-          <span>⚠ 设置支付 App 时请勿开启 VPN</span>
+          <span>备好住宿信息，核对入境卡填写要求</span>
         </li>
       </ul>
     </section>
 
-    <!-- 3. 签证与入境 -->
-    <section id="visa" class="handbook-section">
-      <p class="section-sub-label">入境要求</p>
-      <h2>加拿大护照 — 目前免签入境</h2>
-      <p>持加拿大护照可免签入境中国，最长停留 <strong>30 天</strong>，该政策有效期至 2026 年底。其他多个国家护照持有人可享受 <strong>10 天（240 小时）过境免签</strong>——请根据自己的护照仔细核实。</p>
-      <p style="margin-top:0.75rem;">签证政策可能随时变动，建议在确认机票前先核实自身资格。</p>
-
-      <div class="handbook-warning">
-        <p>⚠ 签证政策可能随时调整。出发前请通过以下官方渠道确认最新资格要求。</p>
-      </div>
-
-      <div class="handbook-links">
-        <a class="handbook-link" href="https://ca.china-embassy.gov.cn" target="_blank" rel="noopener">中国驻加拿大大使馆 → ca.china-embassy.gov.cn</a>
-        <a class="handbook-link" href="https://toronto.china-consulate.gov.cn" target="_blank" rel="noopener">中国驻多伦多总领事馆 → toronto.china-consulate.gov.cn</a>
-      </div>
-    </section>
-
-    <!-- 4. VPN 设置 -->
-    <section id="vpn" class="handbook-section">
-      <p class="section-sub-label">网络访问</p>
-      <h2>登机前安装好 VPN — 进入中国后无法下载</h2>
-      <p>谷歌、Instagram、WhatsApp、YouTube 在中国均无法直接访问。你必须在<strong>登机前</strong>完成 VPN 的安装与测试。进入中国境内后，App Store 和 VPN 官网都将无法打开。</p>
-
-      <p style="margin-top:0.75rem;"><strong>推荐的 VPN 服务商：</strong></p>
-      <div class="handbook-vpn-list">
-        <span class="handbook-vpn-badge">ExpressVPN</span>
-        <span class="handbook-vpn-badge">NordVPN</span>
-        <span class="handbook-vpn-badge">Astrill</span>
-      </div>
-
-      <div class="handbook-warning" style="margin-top:1.25rem;">
-        <p>⚠ 进入中国前务必安装并测试好 VPN。</p>
-        <p>⚠ 设置支付宝或微信支付时请关闭 VPN，否则身份验证将失败。</p>
-      </div>
-    </section>
+    <HandbookEntry isZh />
 
     <!-- 5. 必备 App -->
     <section id="apps" class="handbook-section">
@@ -136,19 +104,19 @@ import Layout from '../../layouts/Layout.astro';
     <section id="payment" class="handbook-section">
       <p class="section-sub-label">移动支付</p>
       <h2>出发前设置好支付宝和微信支付 — 非常重要</h2>
-      <p>在中国，现金在大多数场景下已不通用。提前设置好移动支付，可以省去很多麻烦。</p>
+      <p>在中国，移动支付很普遍。提前设置好移动支付，可以省去很多麻烦。</p>
 
       <ol class="handbook-steps">
         <li>使用手机号注册账户</li>
         <li>用护照完成身份验证</li>
-        <li>绑定 Visa 或 Mastercard 充值</li>
+        <li>按应用提示绑定可用的 Visa 或 Mastercard 进行消费</li>
       </ol>
 
       <div class="handbook-warning">
-        <p>⚠ 请在抵达前完成设置。设置过程中不要开 VPN，否则验证会失败。</p>
+        <p>⚠ 请在抵达前完成设置。请确认能接收验证短信。</p>
       </div>
 
-      <p class="handbook-note">这两个 App 支持绝大多数线下消费场景。外卡用户的个人转账功能可能受限。建议随身携带少量人民币现金以备不时之需。</p>
+      <p class="handbook-note">这两个 App 可用于很多线下消费场景。外卡用户的个人转账功能可能受限。建议随身携带少量人民币现金以备不时之需。</p>
 
       <div class="handbook-links" style="margin-top:1rem;">
         <a class="handbook-link" href="https://www.alipay.com" target="_blank" rel="noopener">支付宝官网 → alipay.com</a>
@@ -167,41 +135,24 @@ import Layout from '../../layouts/Layout.astro';
       <div class="handbook-sim-cards">
         <div class="handbook-sim-card">
           <span class="badge-recommended">推荐</span>
-          <div class="handbook-sim-card__name">境外旅行 SIM 卡</div>
-          <div class="handbook-sim-card__desc">可在机场领取。购买前询问清楚是否支持 Google 和 WhatsApp 访问。</div>
+          <div class="handbook-sim-card__name">国际漫游</div>
+          <div class="handbook-sim-card__desc">向现有运营商核实中国大陆及香港的覆盖、资费和流量上限。</div>
         </div>
         <div class="handbook-sim-card">
           <div class="handbook-sim-card__name">eSIM</div>
-          <div class="handbook-sim-card__desc">出发前在线开通，无需实体卡。但没有中国手机号，可能影响部分短信验证。</div>
+          <div class="handbook-sim-card__desc">出发前在线开通，无需实体卡。请确认设备支持；纯流量套餐可能无法接收验证短信。</div>
         </div>
         <div class="handbook-sim-card">
           <div class="handbook-sim-card__name">国内本地 SIM 卡</div>
-          <div class="handbook-sim-card__desc">对 App 验证和网约车最稳定，但访问 Google 等境外服务需要开 VPN。</div>
+          <div class="handbook-sim-card__desc">购买前确认套餐是否含中国手机号、通话及短信功能。</div>
         </div>
       </div>
 
       <div class="handbook-aside">
-        <p><strong>团队经验：</strong>国内本地 SIM 通常对网约车和 App 实名验证更友好，但要注意在对的时机开关 VPN。</p>
+        <p><strong>团队经验：</strong>如需接收银行验证码，请确认原手机号在境外也能收短信。</p>
       </div>
     </section>
 
-    <!-- 8. 行李与装备（待填充）-->
-    <section id="packing" class="handbook-section handbook-section--stub">
-      <h2>行李与装备</h2>
-      <div class="stub-box">
-        <span class="stub-icon">🔜</span>
-        <p>此部分正在准备中，出发前会更新完整内容。</p>
-      </div>
-    </section>
-
-    <!-- 9. 航班与抵达（待填充）-->
-    <section id="arrival" class="handbook-section handbook-section--stub">
-      <h2>航班与抵达</h2>
-      <div class="stub-box">
-        <span class="stub-icon">🔜</span>
-        <p>此部分正在准备中，出发前会更新完整内容。</p>
-      </div>
-    </section>
 
     <!-- 10. 在华交通（待填充）-->
     <section id="transport" class="handbook-section handbook-section--stub">

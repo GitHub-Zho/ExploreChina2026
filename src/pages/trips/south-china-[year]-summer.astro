@@ -1,29 +1,34 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
-import { getTripById } from '../../../data/registry';
-import TripRundown from '../../../components/v1/TripRundown.astro';
-import TripPriceBreakdown from '../../../components/v1/TripPriceBreakdown.astro';
-import type { CityGuide, Landmark } from '../../../data/types';
-import { tripJsonLd } from '../../../data/seo';
+import { SEASON_YEAR } from '../../data/season';
+import Layout from '../../layouts/Layout.astro';
+import { southChinaTrip as trip } from '../../data/registry';
+import TripRundown from '../../components/v1/TripRundown.astro';
+import TripPriceBreakdown from '../../components/v1/TripPriceBreakdown.astro';
+import type { CityGuide, Landmark } from '../../data/types';
+import { tripJsonLd } from '../../data/seo';
 
-const trip = getTripById('south-china-2026-summer')!;
+export function getStaticPaths() {
+  return [{ params: { year: String(SEASON_YEAR) } }];
+}
+
 const { itinerary, cityGuides } = trip;
-const faq = trip.faqZh;
-const included = trip.includesZh;
-const notIncluded = trip.excludesZh;
+const faq = trip.faq;
+const included = trip.includes;
+const notIncluded = trip.excludes;
 const recommendedVideos = trip.videos;
 const routeIntro = trip.routeIntro!;
-const stripRows = trip.highlightStrip!.zh;
+const scHighlights = trip.highlightStrip!.en[0];
+const scHighlightsRev = trip.highlightStrip!.en[1];
 
 // Pre-compute slides for each day in the frontmatter
-type CitySlideZh = { type: 'city'; guide: CityGuide };
-type LandmarkSlideZh = { type: 'landmark'; lm: Landmark };
-type DaySlideZh = CitySlideZh | LandmarkSlideZh;
+type CitySlide = { type: 'city'; guide: CityGuide };
+type LandmarkSlide = { type: 'landmark'; lm: Landmark };
+type DaySlide = CitySlide | LandmarkSlide;
 
 const itineraryWithSlides = itinerary.map((d, idx) => {
   const isFirstCityDay = idx === 0 || itinerary[idx - 1].city !== d.city;
   const cityGuide = cityGuides.find(g => g.city === d.city);
-  const slides: DaySlideZh[] = [
+  const slides: DaySlide[] = [
     ...(isFirstCityDay && cityGuide ? [{ type: 'city' as const, guide: cityGuide }] : []),
     ...d.landmarks.map(lm => ({ type: 'landmark' as const, lm })),
   ];
@@ -32,88 +37,86 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
 
 ---
 <Layout
-  title={trip.seo.titleZh}
-  description={trip.seo.descriptionZh}
-  lang="zh"
-  alternateHref="/trips/south-china-2026-summer"
-  alternateLabel="English"
-  canonical="/zh/trips/south-china-2026-summer"
+  title={trip.seo.title}
+  description={trip.seo.description}
+  lang="en"
+  alternateHref={trip.urlZh}
+  alternateLabel="中文"
+  canonical={trip.url}
   ogImage={trip.heroImage}
-  structuredData={tripJsonLd(trip, 'zh')}
+  structuredData={tripJsonLd(trip, 'en')}
   darkNav={true}
 >
 
   <div class="trip-hero">
     <img
       src={trip.heroImage}
-      alt={trip.heroImageAltZh}
+      alt={trip.heroImageAlt}
       class="trip-hero__img"
     />
     <div class="trip-hero__overlay">
-      <h1 class="trip-hero__title">{trip.titleZh}</h1>
-      <p class="trip-hero__sub">{trip.summaryZh}</p>
+      <h1 class="trip-hero__title">{trip.title}</h1>
+      <p class="trip-hero__sub">{trip.summary}</p>
     </div>
   </div>
 
   <section id="overview" class="trip-strip">
     <div class="trip-strip__inner">
       <div class="trip-strip__facts">
-        <div class="trip-strip__fact"><span class="trip-strip__label">路线</span><span class="trip-strip__val">{trip.routeNameZh}</span></div>
-        <div class="trip-strip__fact"><span class="trip-strip__label">出发时间</span><span class="trip-strip__val">{trip.departureWindowZh}</span></div>
-        <div class="trip-strip__fact"><span class="trip-strip__label">费用</span><span class="trip-strip__val trip-strip__val--price">{trip.priceDisplayZh}</span></div>
+        <div class="trip-strip__fact"><span class="trip-strip__label">Route</span><span class="trip-strip__val">{trip.routeName}</span></div>
+        <div class="trip-strip__fact"><span class="trip-strip__label">Departure</span><span class="trip-strip__val">{trip.departureWindow}</span></div>
+        <div class="trip-strip__fact"><span class="trip-strip__label">Price</span><span class="trip-strip__val trip-strip__val--price">{trip.priceDisplay}</span></div>
         <div class="trip-strip__fact">
-          <span class="trip-strip__label">团队人数</span>
+          <span class="trip-strip__label">Group</span>
           <span class="trip-strip__val">
-            {trip.groupSizeZh}
+            {trip.groupSize}
             <span class="grp-tip">
-              <span class="grp-tip__icon" tabindex="0" aria-label="补充说明">
+              <span class="grp-tip__icon" tabindex="0" aria-label="More info">
                 <svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                   <circle cx="4.5" cy="4.5" r="4"/>
                   <line x1="4.5" y1="4" x2="4.5" y2="6.5"/>
                   <circle cx="4.5" cy="2.5" r="0.4" fill="currentColor" stroke="none"/>
                 </svg>
               </span>
-              <span class="grp-tip__text">每项活动无需跟团——随时可以自由离开，按自己的节奏探索城市。</span>
+              <span class="grp-tip__text">You don't have to follow the group for every activity — you can leave any time to explore the city on your own.</span>
             </span>
           </span>
         </div>
-        <div class="trip-strip__fact"><span class="trip-strip__label">报名截止</span><span class="trip-strip__val">{trip.applicationDeadlineZh}</span></div>
+        <div class="trip-strip__fact"><span class="trip-strip__label">Deadline</span><span class="trip-strip__val">{trip.applicationDeadline}</span></div>
       </div>
       <div class="trip-strip__actions">
-        <a class="trip-cta" href="#apply">立即报名</a>
+        <a class="trip-cta" href="#apply">Apply for This Trip</a>
       </div>
     </div>
   </section>
 
   <!-- Highlights Strip -->
-  <section class="highlights-strip" aria-label="行程亮点">
+  <section class="highlights-strip" aria-label="Route highlights">
     <div class="highlights-strip__header">
-      <p class="highlights-strip__eyebrow">行程亮点</p>
-      <h2 class="highlights-strip__title">这些等着你</h2>
+      <p class="highlights-strip__eyebrow">Route Highlights</p>
+      <h2 class="highlights-strip__title">What you'll see</h2>
     </div>
     <div class="highlights-strip__stage">
 
-      <!-- 第一行 → 向左（6张 × 3份）-->
+      <!-- Row 1 → left -->
       <div class="highlights-strip__row highlights-strip__row--1 hs-cycle3">
         <div class="highlights-strip__track">
-          {stripRows[0].map(h => (
+          {scHighlights.map(h => (
             <div class="highlights-strip__card"><img src={h.src} alt={h.alt} loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
           ))}
-          <!-- 复制 ×2 -->
-          {[...stripRows[0], ...stripRows[0]].map(h => (
+          {[...scHighlights, ...scHighlights].map(h => (
             <div class="highlights-strip__card" aria-hidden="true"><img src={h.src} alt="" loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
           ))}
         </div>
       </div>
 
-      <!-- 第二行 → 向右（倒序 × 3）-->
+      <!-- Row 2 → right (reversed) -->
       <div class="highlights-strip__row highlights-strip__row--2 hs-cycle3">
         <div class="highlights-strip__track">
-          {stripRows[1].map(h => (
+          {scHighlightsRev.map(h => (
             <div class="highlights-strip__card"><img src={h.src} alt={h.alt} loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
           ))}
-          <!-- 复制 ×2 -->
-          {[...stripRows[1], ...stripRows[1]].map(h => (
+          {[...scHighlightsRev, ...scHighlightsRev].map(h => (
             <div class="highlights-strip__card" aria-hidden="true"><img src={h.src} alt="" loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
           ))}
         </div>
@@ -127,12 +130,12 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
     <div class="route-intro__rule"></div>
 
     <p class="route-intro__headline">
-      {routeIntro.headlineZh}
+      {routeIntro.headline}
     </p>
 
     <div class="route-intro__body">
       <p>
-        {routeIntro.bodyZh}
+        {routeIntro.body}
       </p>
     </div>
 
@@ -140,7 +143,7 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
       <div class="route-intro__city-list">
         {routeIntro.panels.map((p, i) => (
           <button class="route-intro__city-item" data-city={i}>
-            <span class="route-intro__city-name">{p.cityZh}</span>
+            <span class="route-intro__city-name">{p.city}</span>
             <div class="route-intro__dots"><span class="route-intro__dot"></span><span class="route-intro__dot"></span><span class="route-intro__dot"></span></div>
           </button>
         ))}
@@ -148,13 +151,13 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
       <div class="route-intro__city-content">
         {routeIntro.panels.map((p, i) => (
           <div class="route-intro__city-panel" data-panel={i}>
-            <p>{p.proseZh}</p>
+            <p>{p.prose}</p>
           </div>
         ))}
       </div>
     </div>
 
-    <p class="route-intro__colophon" set:html={routeIntro.colophonHtmlZh}></p>
+    <p class="route-intro__colophon" set:html={routeIntro.colophonHtml}></p>
   </div>
 </section>
 
@@ -169,7 +172,9 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
   let current = 0;
   let timer: ReturnType<typeof setTimeout> | null = null;
   let paused = false;
+
   function rnd(min: number, max: number) { return (Math.random() * (max - min) + min).toFixed(1) + '%'; }
+
   function activate(index: number) {
     current = index;
     panels.forEach(p => { p.style.transition = 'none'; p.classList.remove('is-active'); });
@@ -188,6 +193,7 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
     clearTimeout(timer!);
     if (!paused) timer = setTimeout(() => activate((current + 1) % items.length), DURATION);
   }
+
   items.forEach((item, i) => item.addEventListener('click', () => { paused = false; activate(i); }));
   selector.addEventListener('mouseenter', () => { paused = true; clearTimeout(timer!); });
   selector.addEventListener('mouseleave', () => {
@@ -198,13 +204,13 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
 })();
 </script>
 
-  <TripRundown lang="zh" route="south" />
+  <TripRundown lang="en" route="south" />
 
-  <TripPriceBreakdown lang="zh" price={trip.priceCad!} items={trip.priceBreakdown!} />
+  <TripPriceBreakdown lang="en" price={trip.priceCad!} items={trip.priceBreakdown!} />
 
   <section id="itinerary" class="section card tone-sand">
-    <h2 class="section-title">十天行程一览</h2>
-    <p class="section-sub" style="margin-bottom:2rem;">点击每一天，探索沿途的城市与景点。</p>
+    <h2 class="section-title">10-day route at a glance</h2>
+    <p class="section-sub" style="margin-bottom:2rem;">Click any day to explore the places you'll visit.</p>
 
     <div class="itinerary-accordion">
       {itineraryWithSlides.map((d, idx) => (
@@ -213,24 +219,24 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
             data-day-idx={idx}
           >
             <button class="itinerary-day__header" data-day-toggle aria-expanded="false">
-              <span class="itinerary-day__number">{d.dayZh}</span>
+              <span class="itinerary-day__number">{d.day}</span>
               <span class="itinerary-day__dot"></span>
               <div class="itinerary-day__meta">
-                <span class="itinerary-day__city">{d.cityZh}</span>
-                <h3 class="itinerary-day__title">{d.titleZh}</h3>
-                <p class="itinerary-day__plan">{d.planZh}</p>
+                <span class="itinerary-day__city">{d.city}</span>
+                <h3 class="itinerary-day__title">{d.title}</h3>
+                <p class="itinerary-day__plan">{d.plan}</p>
               </div>
               <span class="itinerary-day__toggle-icon" aria-hidden="true">+</span>
             </button>
 
             <div class="itinerary-day__body" data-day-body>
               <div class="itinerary-day__body-inner">
-                {d.slides.filter((s: DaySlideZh) => s.type === 'landmark').length > 0 && (
+                {d.slides.filter((s: DaySlide) => s.type === 'landmark').length > 0 && (
                   <ul class="stop-list">
-                    {d.slides.filter((s: DaySlideZh) => s.type === 'landmark').map((slide: DaySlideZh) => (
+                    {d.slides.filter((s: DaySlide) => s.type === 'landmark').map((slide: DaySlide) => (
                       <li class="stop-list__item">
-                        <span class="stop-list__name">{(slide as LandmarkSlideZh).lm.nameZh}</span>
-                        <p class="stop-list__desc">{((slide as LandmarkSlideZh).lm.backgroundZh ?? (slide as LandmarkSlideZh).lm.background).match(/[^。！？.!?]+[。！？.!?]+/g)?.slice(0,2).join('') ?? (slide as LandmarkSlideZh).lm.backgroundZh}</p>
+                        <span class="stop-list__name">{(slide as LandmarkSlide).lm.name}</span>
+                        <p class="stop-list__desc">{(slide as LandmarkSlide).lm.background.match(/[^.!?]+[.!?]+/g)?.slice(0,2).join(' ') ?? (slide as LandmarkSlide).lm.background}</p>
                       </li>
                     ))}
                   </ul>
@@ -244,7 +250,7 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
 
   <section class="section incl-grid">
     <article class="incl-card incl-card--yes">
-      <h2 class="incl-card__title">已包含</h2>
+      <h2 class="incl-card__title">Included</h2>
       <ul class="incl-list">
         {included.map((item) => (
           <li class="incl-item"><i class="incl-icon incl-icon--yes">✓</i><span>{item}</span></li>
@@ -252,7 +258,7 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
       </ul>
     </article>
     <article class="incl-card incl-card--no">
-      <h2 class="incl-card__title">不含</h2>
+      <h2 class="incl-card__title">Not included</h2>
       <ul class="incl-list">
         {notIncluded.map((item) => (
           <li class="incl-item"><i class="incl-icon incl-icon--no">×</i><span>{item}</span></li>
@@ -262,21 +268,22 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
   </section>
 
   <section class="section card tone-blue">
+    <h2 class="section-title">Video references before you decide</h2>
     <div class="grid cols-3 video-grid">
       {recommendedVideos.map((video) => {
         const ytId = video.url.match(/[?&]v=([^&]+)/)?.[1] || '';
         return (
           <a href={video.url} target="_blank" rel="noopener" class="video-card">
             <div class="video-card__thumb">
-              <img src={`https://img.youtube.com/vi/${ytId}/hqdefault.jpg`} alt={video.titleZh} loading="lazy" />
+              <img src={`https://img.youtube.com/vi/${ytId}/hqdefault.jpg`} alt={video.title} loading="lazy" />
               <div class="video-card__play">
                 <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(0,0,0,0.6)"/><path d="M19 15l14 9-14 9V15z" fill="#fff"/></svg>
               </div>
             </div>
             <div class="video-card__info">
-              <h3 class="video-card__title">{video.titleZh}</h3>
+              <h3 class="video-card__title">{video.title}</h3>
               <p class="video-card__creator">{video.creator}</p>
-              <p class="video-card__note">{video.noteZh}</p>
+              <p class="video-card__note">{video.note}</p>
             </div>
           </a>
         );
@@ -284,18 +291,18 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
     </div>
   </section>
 
-  <!-- SEO context -->
+  <!-- SEO context — visually subtle, content-rich for search engines -->
   <section class="section" style="padding: 1.5rem 2rem 0;">
     <div style="max-width:54rem; margin:0 auto; border-top:1px solid #e8e5e0; padding-top:1.5rem;">
-      <p style="font-size:13px; line-height:1.9; color:#9a9590; text-align:center;">从多伦多或加拿大其他城市计划华南之旅？先读 <a href="/handbook" style="color:#b8524a;">行前手册</a>，了解 <a href="/about" style="color:#b8524a;">团队背景</a> 与 <a href="/privacy" style="color:#b8524a;">隐私政策</a>。</p>
+      <p style="font-size:13px; line-height:1.9; color:#9a9590; text-align:center;">Planning a South China trip from Toronto or elsewhere in Canada? Start with the <a href="/handbook" style="color:#b8524a;">handbook</a>, then check the <a href="/about" style="color:#b8524a;">team background</a> and <a href="/privacy" style="color:#b8524a;">privacy policy</a>.</p>
     </div>
   </section>
 
   <section id="faq" class="faq">
     <div class="container">
       <div class="section-header">
-        <p class="section-eyebrow">常见问题</p>
-        <h2 class="section-title">常见问题解答</h2>
+        <p class="section-eyebrow">FAQ</p>
+        <h2 class="section-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq__list">
         {faq.map((f, i) => (
@@ -315,19 +322,19 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
 
   <section id="apply" class="route-apply">
     <div class="container" style="text-align:center; padding-top:0; padding-bottom:0;">
-      <p class="section-eyebrow" style="color:rgba(255,255,255,0.6);">报名</p>
-      <h2 class="section-title" style="color:#fff; margin-bottom:1rem;">准备好出发了吗？</h2>
+      <p class="section-eyebrow" style="color:rgba(255,255,255,0.6);">Apply</p>
+      <h2 class="section-title" style="color:#fff; margin-bottom:1rem;">Ready to go?</h2>
       <p style="color:rgba(255,255,255,0.72); font-size:clamp(0.95rem,2vw,1.05rem); line-height:1.75; max-width:460px; margin:0 auto 1.25rem;">
-        告诉我们一些关于你的信息，以及你感兴趣的行程——我们将在5个工作日内回复。
+        Tell us about yourself and which trip you're interested in — we'll follow up within 5 business days.
       </p>
       <p style="color:rgba(255,255,255,0.55); font-size:clamp(0.8rem,1.6vw,0.875rem); line-height:1.7; max-width:420px; margin:0 auto 2rem;">
-        行程在深圳结束——但第10天，参与者也可以选择从香港国际机场离境（约45分钟车程）。报名时告知我们你的偏好即可。
+        Before buying flights, confirm the Shenzhen–Hong Kong crossing and departure airport with us. Hong Kong accommodation is not included. <a href="/china-visa-guide#hongKong">Check Hong Kong entry rules →</a>
       </p>
       <a href="/apply"
         style="display:inline-block; background:var(--color-red,#c8102e); color:#fff; padding:0.9rem 2.5rem; font-size:0.875rem; font-weight:600; letter-spacing:0.08em; text-decoration:none; text-transform:uppercase; transition:background 0.2s;"
         onmouseover="this.style.background='#a00d24'"
         onmouseout="this.style.background='var(--color-red,#c8102e)'">
-        立即申请 →
+        Apply Now →
       </a>
     </div>
   </section>
@@ -395,25 +402,59 @@ document.querySelectorAll('.itinerary-day').forEach(day => {
   });
 });
 
-// ── Highlights marquee — tap to pause (mobile) ─────────
-document.querySelectorAll('.highlights-strip__stage').forEach(stage => {
-  stage.addEventListener('click', (e) => {
-    const card = e.target.closest('.highlights-strip__card');
-    const allCards = stage.querySelectorAll('.highlights-strip__card');
-    if (card) {
-      const isActive = card.classList.contains('is-active');
-      allCards.forEach(c => c.classList.remove('is-active'));
-      if (isActive) {
-        stage.classList.remove('is-paused');
-      } else {
-        stage.classList.add('is-paused');
-        card.classList.add('is-active');
+// ── Highlights marquee (JS rAF — works in Safari) ──────
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.querySelectorAll('.highlights-strip__stage').forEach(function (stage) {
+    var rows = stage.querySelectorAll('.highlights-strip__row');
+
+    rows.forEach(function (row, i) {
+      var track = row.querySelector('.highlights-strip__track');
+      if (!track) return;
+
+      var originals = track.querySelectorAll('.highlights-strip__card:not([aria-hidden="true"])');
+      if (!originals.length) return;
+      var cardW = originals[0].offsetWidth;
+      var gap = 12;
+      var setWidth = originals.length * (cardW + gap);
+
+      var isRight = (i === 1);
+      var speed = isRight ? 0.45 : 0.55;
+      var pos = isRight ? -setWidth : 0;
+      var paused = false;
+
+      row.addEventListener('mouseenter', function () { paused = true; });
+      row.addEventListener('mouseleave', function () { paused = false; });
+
+      row.addEventListener('click', function (e) {
+        var card = e.target.closest('.highlights-strip__card');
+        var allCards = stage.querySelectorAll('.highlights-strip__card');
+        if (card) {
+          var wasActive = card.classList.contains('is-active');
+          allCards.forEach(function (c) { c.classList.remove('is-active'); });
+          if (!wasActive) { card.classList.add('is-active'); paused = true; }
+          else { paused = false; }
+        } else {
+          allCards.forEach(function (c) { c.classList.remove('is-active'); });
+          paused = false;
+        }
+      });
+
+      track.style.transform = 'translate3d(' + pos + 'px, 0, 0)';
+
+      function tick() {
+        if (!paused) {
+          pos += isRight ? speed : -speed;
+          if (!isRight && pos <= -setWidth) pos += setWidth;
+          if (isRight  && pos >= 0)         pos  = -setWidth;
+          track.style.transform = 'translate3d(' + pos + 'px, 0, 0)';
+        }
+        requestAnimationFrame(tick);
       }
-    } else {
-      stage.classList.remove('is-paused');
-      allCards.forEach(c => c.classList.remove('is-active'));
-    }
+      requestAnimationFrame(tick);
+    });
   });
-});
+}());
 
 </script>

@@ -1,10 +1,11 @@
 ---
+import { SEASON_YEAR } from '../../../data/season';
 import Layout from '../../../layouts/Layout.astro';
 import { tripsMeta } from '../../../data/registry';
 ---
 
 <Layout
-  title="即将出发的行程 | Explore China 2026"
+  title={`即将出发的行程 | Explore China ${SEASON_YEAR}`}
   description="浏览所有 Explore China 为加拿大大学生设计的旅行线路。"
   lang="zh"
   canonical="/zh/trips"

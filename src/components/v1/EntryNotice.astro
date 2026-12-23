@@ -1,0 +1,20 @@
+---
+import { tourismEntry } from '../../data/entry';
+const { isZh = false } = Astro.props;
+---
+<aside class="notice">
+  <div class="container">
+    <strong>{isZh ? '旅游免签' : 'Visa-free travel'}</strong>
+    <p>{isZh ? tourismEntry.textZh : tourismEntry.text}</p>
+    <a href={isZh ? '/zh/china-visa-guide' : '/china-visa-guide'}>{isZh ? '核对入境条件' : 'Check entry rules'} →</a>
+  </div>
+</aside>
+<style>
+  .notice { background: #f2e9d9; color: #31251b; border-bottom: 1px solid #ddd0bc; }
+  .container { display: flex; align-items: center; justify-content: center; gap: 2rem; padding-block: 1.35rem; }
+  strong { font: bold 1.35rem var(--font-display); }
+  strong, a { flex-shrink: 0; color: var(--color-red-dark); }
+  p { max-width: 68ch; line-height: 1.55; font-size: .92rem; }
+  a { font-size: .92rem; font-weight: bold; text-decoration: underline; text-underline-offset: .25em; }
+  @media (max-width: 800px) { .container { flex-direction: column; align-items: start; gap: .55rem; } }
+</style>

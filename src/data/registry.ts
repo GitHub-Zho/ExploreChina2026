@@ -23,6 +23,7 @@ export {
   POLICY,
 } from './constants';
 export type { Trip, TripDate } from './types';
+export { eastChinaTrip, southChinaTrip };
 
 export const TRIPS: Trip[] = [eastChinaTrip, southChinaTrip, yunnanTrip];
 

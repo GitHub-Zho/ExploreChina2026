@@ -1,0 +1,99 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { SEASON_YEAR } from '../../data/season';
+import { entryTopics } from '../../data/entry';
+import { entryReview } from '../../data/entry-review.mjs';
+
+const { lang } = Astro.props as { lang: 'en' | 'zh' };
+const zh = lang === 'zh';
+const prefix = zh ? '/zh' : '';
+const slug = '/china-visa-guide';
+const title = zh ? `${SEASON_YEAR} 中国签证与入境指南 | 探索中国` : `China Visa & Entry Guide ${SEASON_YEAR} | Explore China`;
+const description = zh ? '持加拿大或英国普通护照赴华旅游需要签证吗？核实免签条件、过境限制、香港入境、免费入境卡与住宿登记。'
+  : 'Do Canadians and British citizens need a China visa? Check tourism and transit rules, Hong Kong entry and the free arrival card with official sources.';
+const topics = Object.entries(entryTopics(zh));
+const labels = {
+  tourism: zh ? '旅游免签' : 'Tourism',
+  passport: zh ? '护照' : 'Passports',
+  transit: zh ? '过境' : 'Transit',
+  visa: zh ? '签证' : 'Visas',
+  hongKong: zh ? '香港' : 'Hong Kong',
+  arrival: zh ? '入境卡' : 'Arrival card',
+  registration: zh ? '住宿' : 'Registration',
+};
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: zh ? 'zh-CN' : 'en-CA',
+  url: new URL(prefix + slug, Astro.site).href,
+  mainEntity: topics.map(([, topic]) => ({
+    '@type': 'Question', name: topic.title,
+    acceptedAnswer: { '@type': 'Answer', text: topic.answer },
+  })),
+};
+---
+<Layout {title} {description} {lang} canonical={prefix + slug} alternateHref={zh ? slug : '/zh' + slug}
+  alternateLabel={zh ? 'EN' : '中文'} structuredData={faq}>
+  <article class="guide">
+    <header>
+      <p class="overline">{zh ? '行前指南' : 'Travel notes'} / {SEASON_YEAR}</p>
+      <h1>{zh ? '中国签证与入境指南' : 'China visa & entry guide'}</h1>
+      <p>{zh ? '按护照和实际行程核对条件。订票前请查阅下方官方公告，最终入境决定由边检机关作出。'
+        : 'Start with the passport you’ll use and the route you’ll fly. Check official notices before booking. Border authorities decide admission.'}</p>
+      <p class="review">{zh ? '上次核实' : 'Last checked'} <time datetime={entryReview.checked}>{entryReview.checked}</time></p>
+    </header>
+    <div class="contents">
+      <nav aria-label={zh ? '本页目录' : 'Guide sections'}>
+        {topics.map(([id], i) => (
+          <a href={'#' + id}><span>0{i + 1}</span>{labels[id as keyof typeof labels]}</a>
+        ))}
+      </nav>
+      <div>
+        {topics.map(([id, item], i) => (
+          <section id={id}>
+            <h2><span>0{i + 1}</span>{item.title}</h2>
+            <p>{item.answer}</p>
+            <p>{item.detail}</p>
+            <div class="refs">
+              {item.refs.map(ref => <a href={ref.href}>{ref.label} ↗</a>)}
+            </div>
+          </section>
+        ))}
+        <aside>
+          <h2>{zh ? '接下来，规划你的行程' : 'Plan your trip'}</h2>
+          <a href={prefix + '/trips'}>{zh ? '对比旅行路线' : 'Compare trips'} →</a>
+          <a href={prefix + '/handbook'}>{zh ? '查看行前清单' : 'Pre-trip checklist'} →</a>
+          <a href={prefix + '/#apply'}>{zh ? '咨询行程安排' : 'Ask about a route'} →</a>
+        </aside>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .guide { max-width: 72rem; padding: clamp(2rem, 6vw, 5rem) 5vw; margin: auto; }
+  header { border-bottom: 2px solid var(--color-ink); padding-bottom: 1.6rem; }
+  .overline, h2 span, nav span { color: var(--color-red-dark); font-weight: 700; letter-spacing: .12em; font-size: .78rem; text-transform: uppercase; }
+  h1, h2 { font-family: var(--font-display); line-height: 1.15; font-weight: 700; text-wrap: balance; }
+  h1 { font-size: clamp(2.45rem, 6.3vw, 5rem); margin: .6rem 0 1rem; }
+  header p { max-width: 65ch; }
+  .review { font-size: .83rem; color: var(--color-ink-muted); }
+  .contents { display: grid; grid-template-columns: 1fr 2.5fr; gap: 6%; }
+  nav { position: sticky; top: 6rem; align-self: start; padding-top: 1.5rem; max-height: calc(100vh - 7rem); overflow: auto; }
+  nav a { display: flex; gap: .7rem; font-size: .86rem; line-height: 1.45; padding: .65rem 0; }
+  nav a:hover { color: var(--color-red-dark); }
+  section, aside { padding: 2.2rem 0; scroll-margin-top: 5rem; border-bottom: 1px solid #d7cdbd; }
+  h2 { font-size: clamp(1.55rem, 3vw, 2rem); }
+  h2 span { display: block; margin-bottom: .6rem; }
+  p { line-height: 1.75; margin-top: .7rem; }
+  section p + p { color: var(--color-ink-muted); }
+  .refs, aside { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; }
+  .refs { margin-top: 1rem; font-size: .88rem; }
+  .refs a, aside a { text-decoration: underline; text-underline-offset: .22em; color: var(--color-red-dark); }
+  aside h2 { width: 100%; }
+  @media(max-width: 760px) {
+    .contents { display: block; }
+    nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); position: static; max-height: none; padding: .45rem 0; border-bottom: 1px solid #d7cdbd; }
+    nav a { align-items: center; }
+  }
+</style>

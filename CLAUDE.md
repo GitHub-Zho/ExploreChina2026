@@ -1,9 +1,9 @@
-# ExploreChina 2026 — Project Instructions for Claude
+# ExploreChina 2027 — Project Instructions for Claude
 
 ## What This Is
 Student-led China travel program website for Canadian university students (UofT).
 Live site: `www.explorechina.ca`
-Two routes live for Summer 2026, one staged:
+Two routes configured for Summer 2027, one staged:
 - 10-day **East China** (Shanghai/Suzhou/Hangzhou/Beijing) — open, Jul 8
 - 10-day **South China** (Xiamen/Quanzhou/Chaoshan/Shenzhen) — open, Jul 20
 - 10-day **Yunnan** (Kunming → Lijiang → Dali) — `status: 'coming-soon'` stub in `src/data/trips/yunnan.ts`
@@ -23,7 +23,7 @@ Two routes live for Summer 2026, one staged:
   - Apply form → Google Apps Script → Google Sheet (`GOOGLE_SHEET_URL` in ApplyForm.jsx). NOT FormSubmit.
   - Homepage contact form → FormSubmit.co → `site.email` (**activation is bound to the exact email string**)
 - **No backend.** Static site only.
-- **Build:** `npm run build` = quality gate → `astro check` → `astro build`. All three must pass.
+- **Build:** `npm run build` = quality gate → `astro check` → `astro build` → `npm run test:entry`.
 
 ---
 
@@ -81,9 +81,9 @@ src/data/
 
 Rules:
 1. **Change a price** → `constants.ts` only. Pages/cards/FAQ/SEO/form all derive. The gate fails the build if a price literal appears in pages/components.
-2. **Change dates/route/copy** → the trip's file in `src/data/trips/`. Cards, sitemap, and ApplyForm options derive from it.
-3. **ApplyForm island imports `constants.ts`, never the registry** — the registry drags every trip's prose into client JS (38KB→167KB when tried). Trip schedule reaches the form as props computed in `apply.astro`/`zh/apply.astro`.
-4. **`form.scheduleId` is written to the Google Sheet** — never change it for an existing trip.
+2. **Change season** → `src/data/season.ts` and update `vercel.json` redirects per README. **Change dates/route/copy** → the trip's file in `src/data/trips/`. Cards, sitemap, and ApplyForm options derive from it.
+3. **ApplyForm island imports `constants.ts`, never the registry** — the registry drags every trip's prose into client JS (38KB→167KB when tried). Both application pages pass props computed in `src/data/apply-schedule.ts`.
+4. **Keep `form.scheduleId` stable** — selection and combo logic use it. For selected routes the Sheet and backup email receive the route label, full date range including year, and price.
 5. **Adding a trip / product family** → follow the README playbooks ("How to add a new trip", "How to add a new product family"). Yunnan launch = fill its stub + copy the SC page pair.
 
 ## Applications Dashboard (internal)
@@ -142,7 +142,9 @@ Astro scopes `<style>` by component. Modal/toast CSS must use `<style is:global>
 Unreliable for elements already in viewport on page load (especially post-Vercel deploy). Don't depend on it for initial visibility states.
 
 ### 5. Quality Gate
-Runs before every build — 7 checks (banned image endpoints, external tool links, TBD/TODO in pages, image refs exist, internal links resolve, **no price literals outside src/data**, EN↔ZH route parity). `npm run quality` runs it alone; `GATE_LIST_UNREFERENCED=1` also lists orphan images. It skips HTML `placeholder=` attributes.
+Runs before every build: banned image endpoints, external tool links, unresolved page markers, image references, internal links, price literals, EN↔ZH parity and policy expiry. `npm run quality` runs it alone; `GATE_LIST_UNREFERENCED=1` also lists orphan images. It skips HTML `placeholder=` attributes.
+
+Read README “Updating visa and travel guidance” before changing `entry.ts` or `entry-review.mjs`. Never bump policy dates just because the trip season changes.
 
 ### 6. Images
 - All local images in `public/images/` (~34MB), compressed to ≤2000px

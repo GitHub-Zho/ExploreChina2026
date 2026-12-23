@@ -1,8 +1,10 @@
 ---
+import { SEASON_YEAR } from '../data/season';
+import HandbookEntry from '../components/v1/HandbookEntry.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout
-  title="Participant Handbook | Explore China 2026"
+  title={`Participant Handbook | Explore China ${SEASON_YEAR}`}
   description="Read the Explore China participant handbook for travel preparation, accommodation, payment setup, and arrival guidance."
   lang="en"
   alternateHref="/zh/handbook"
@@ -15,7 +17,7 @@ import Layout from '../layouts/Layout.astro';
 
     <!-- 1. Page Header -->
     <header class="handbook-header">
-      <p class="handbook-header__eyebrow">Explore China 2026</p>
+      <p class="handbook-header__eyebrow">Explore China {SEASON_YEAR}</p>
       <h1 class="handbook-header__title">Participant Handbook</h1>
       <p class="handbook-header__sub">Everything you need before departure — in one page.</p>
     </header>
@@ -26,7 +28,9 @@ import Layout from '../layouts/Layout.astro';
       <ul class="handbook-nav__list">
         <li><a href="#checklist">Checklist</a></li>
         <li><a href="#entry">Entry</a></li>
-        <li><a href="#vpn">VPN</a></li>
+        <li><a href="#arrival">Arrival</a></li>
+        <li><a href="#packing">Packing</a></li>
+        <li><a href="#vpn">Connectivity</a></li>
         <li><a href="#sim">SIM</a></li>
         <li><a href="#apps">Apps &amp; Payment</a></li>
       </ul>
@@ -36,9 +40,9 @@ import Layout from '../layouts/Layout.astro';
     <section id="checklist" class="handbook-section">
       <h2>Pre-Departure Checklist</h2>
       <ul class="handbook-checklist" id="interactive-checklist">
-        <li><button class="check-toggle" aria-label="Toggle checked" type="button"><span class="check-box" aria-hidden="true"></span></button><span>Passport valid 6+ months beyond travel</span></li>
+        <li><button class="check-toggle" aria-label="Toggle checked" type="button"><span class="check-box" aria-hidden="true"></span></button><span>Passport validity and entry conditions checked with your carrier</span></li>
         <li><button class="check-toggle" aria-label="Toggle checked" type="button"><span class="check-box" aria-hidden="true"></span></button><span>Hotel booking + return flight confirmed</span></li>
-        <li><button class="check-toggle" aria-label="Toggle checked" type="button"><span class="check-box" aria-hidden="true"></span></button><span>VPN installed and tested</span></li>
+        <li><button class="check-toggle" aria-label="Toggle checked" type="button"><span class="check-box" aria-hidden="true"></span></button><span>Offline maps, hotel address and contacts saved</span></li>
         <li><button class="check-toggle" aria-label="Toggle checked" type="button"><span class="check-box" aria-hidden="true"></span></button><span>Airport tourist SIM researched</span></li>
         <li><button class="check-toggle" aria-label="Toggle checked" type="button"><span class="check-box" aria-hidden="true"></span></button><span>WeChat — downloaded, verified, card linked</span></li>
         <li><button class="check-toggle" aria-label="Toggle checked" type="button"><span class="check-box" aria-hidden="true"></span></button><span>Alipay — downloaded, verified, card linked</span></li>
@@ -47,51 +51,7 @@ import Layout from '../layouts/Layout.astro';
       </ul>
     </section>
 
-    <!-- 3. Entry Requirements -->
-    <section id="entry" class="handbook-section">
-      <h2>Entry Requirements</h2>
-      <p class="entry-intro">Three ways to enter China — check which applies to your passport.</p>
-
-      <div class="entry-cards">
-        <!-- Visa-free: CA & UK -->
-        <div class="entry-card">
-          <a class="entry-card__link" href="https://ca.china-embassy.gov.cn/eng/zytz_0/202602/t20260216_11860601.htm" target="_blank" rel="noopener" aria-label="Official visa-free policy">↗</a>
-          <div class="entry-card__badge">Visa-free</div>
-          <h3>🇨🇦 Canada &amp; 🇬🇧 UK</h3>
-          <p>Up to <strong>30 days</strong>, valid until Dec 31, 2026.</p>
-          <p class="entry-need">Bring: passport (6+ months validity) · hotel booking · return flight ticket.</p>
-        </div>
-
-        <!-- Transit visa-free -->
-        <div class="entry-card">
-          <a class="entry-card__link" href="https://en.nia.gov.cn/n147418/n147463/c183412/content.html" target="_blank" rel="noopener" aria-label="Transit visa-free policy">↗</a>
-          <div class="entry-card__badge">Visa-free transit</div>
-          <h3>240-Hour Transit</h3>
-          <p>Up to <strong>10 days</strong> for 54 eligible nationalities transiting through China.</p>
-          <div class="entry-detail">
-            <p><strong>Key rule:</strong> China must be a transit stop — you enter from country&nbsp;A and exit to country&nbsp;B. They cannot be the same country.</p>
-            <p>Hong Kong and Macau count as separate destinations. Example: fly in from Canada → visit China → exit to Hong Kong ✓</p>
-          </div>
-          <p class="entry-need">Need: passport · confirmed onward ticket to a third country/region within 240 hours.</p>
-        </div>
-
-        <!-- Regular visa -->
-        <div class="entry-card">
-          <a class="entry-card__link" href="https://www.visaforchina.cn/YTO3_EN/" target="_blank" rel="noopener" aria-label="Apply for visa">↗</a>
-          <div class="entry-card__badge entry-card__badge--neutral">Visa required</div>
-          <h3>Tourist Visa (L Visa)</h3>
-          <p>For passports not eligible for visa-free entry. Apply through the Chinese Visa Application Service Centre (CVASC).</p>
-          <p class="entry-need">Typical processing: 4–7 business days. Apply well in advance.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. VPN -->
-    <section id="vpn" class="handbook-section">
-      <h2>VPN</h2>
-      <p>Google, Instagram, WhatsApp, and YouTube are blocked in China.</p>
-      <p>Install and test your VPN <strong>before you board your flight</strong> — VPN apps and their websites are inaccessible inside China.</p>
-    </section>
+    <HandbookEntry />
 
     <!-- 5. SIM -->
     <section id="sim" class="handbook-section">
@@ -102,11 +62,11 @@ import Layout from '../layouts/Layout.astro';
         <h3>Airport Tourist SIM</h3>
         <p>Buy a tourist SIM card at the airport when you arrive (passport required).</p>
         <ul class="handbook-list">
-          <li><strong>International access</strong> — Google, YouTube, WhatsApp without VPN (confirm when purchasing)</li>
-          <li><strong>Chinese phone number</strong> — needed for DiDi, food delivery, app verification</li>
+          <li><strong>International access</strong> — check coverage and service availability before buying</li>
+          <li><strong>Chinese phone number</strong> — may help with app verification and deliveries</li>
           <li><strong>Local data</strong> — stable connection for WeChat Pay and maps</li>
         </ul>
-        <p class="sim-tip">💡 When buying, ask: "Can this SIM access Google and WhatsApp?"</p>
+        <p class="sim-tip">💡 When buying, ask: "Does this plan include calls, texts and data?"</p>
       </div>
 
       <div class="sim-alt">
@@ -114,11 +74,11 @@ import Layout from '../layouts/Layout.astro';
         <div class="sim-alt-grid">
           <div>
             <strong>eSIM</strong>
-            <p>Set up before you fly. No Chinese phone number — limits DiDi and food delivery.</p>
+            <p>Check device support. Data-only plans may not include a local number or SMS.</p>
           </div>
           <div>
             <strong>Carrier roaming</strong>
-            <p>Easiest. Usually bypasses firewall. Expensive for heavy use, no Chinese number.</p>
+            <p>Check international rates, coverage and data caps with your home carrier.</p>
           </div>
         </div>
       </div>
@@ -127,7 +87,7 @@ import Layout from '../layouts/Layout.astro';
     <!-- 6. Apps & Payment -->
     <section id="apps" class="handbook-section">
       <h2>Apps &amp; Payment</h2>
-      <p>Download these before you land. <strong>Turn VPN off during setup.</strong></p>
+      <p>Download these before you land. Test sign-in before traveling.</p>
 
       <div class="app-grid">
         <a class="app-item" href="https://help.wechat.com/cgi-bin/micromsg-bin/oshelpcenter?opcode=2&id=2307252mur7f2307257zfyfe&lang=en&plat=ios&Channel=helpcenter" target="_blank" rel="noopener">
@@ -184,7 +144,7 @@ import Layout from '../layouts/Layout.astro';
 
     <!-- 7. Coming soon -->
     <section class="handbook-section handbook-section--stub">
-      <h2>Packing, Transport, Health &amp; Emergency</h2>
+      <h2>Transport, Health &amp; Emergency</h2>
       <div class="stub-box">
         <span class="stub-icon">🔜</span>
         <p>Details will be added closer to departure.</p>
@@ -258,87 +218,6 @@ import Layout from '../layouts/Layout.astro';
     opacity: 0.5;
   }
 
-  /* ── Entry section ──────────────────────────────────────── */
-  .entry-intro {
-    font-size: 0.95rem;
-    color: #78716c;
-    margin-bottom: 1.25rem;
-  }
-  .entry-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .entry-card {
-    position: relative;
-    background: #fafaf9;
-    border: 1px solid #e7e5e4;
-    border-radius: 0.75rem;
-    padding: 1.25rem 1.5rem;
-  }
-  .entry-card h3 {
-    font-size: 1.05rem;
-    margin: 0.25rem 0 0.4rem;
-    color: #1c1917;
-  }
-  .entry-card p {
-    font-size: 0.93rem;
-    color: #44403c;
-    margin: 0.25rem 0;
-    line-height: 1.5;
-  }
-  .entry-card__badge {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 0.15rem 0.55rem;
-    border-radius: 999px;
-    background: #dcfce7;
-    color: #166534;
-  }
-  .entry-card__badge--neutral {
-    background: #f3f4f6;
-    color: #6b7280;
-  }
-  .entry-card__link {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    width: 2rem;
-    height: 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #f5f5f4;
-    color: #a8a29e;
-    font-size: 0.85rem;
-    text-decoration: none;
-    transition: background 0.2s, color 0.2s;
-  }
-  .entry-card__link:hover {
-    background: #1c1917;
-    color: #fff;
-  }
-  .entry-need {
-    font-size: 0.85rem !important;
-    color: #78716c !important;
-    margin-top: 0.5rem !important;
-  }
-  .entry-detail {
-    margin: 0.6rem 0;
-    padding: 0.65rem 0.9rem;
-    background: #f5f5f4;
-    border-radius: 0.5rem;
-    font-size: 0.88rem;
-    color: #57534e;
-  }
-  .entry-detail p {
-    font-size: 0.88rem;
-    margin: 0.2rem 0;
-  }
 
   /* ── SIM section ────────────────────────────────────────── */
   .sim-recommend {

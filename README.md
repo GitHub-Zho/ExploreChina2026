@@ -1,9 +1,9 @@
-# Explore China 2026 — explorechina.ca
+# Explore China 2027 — explorechina.ca
 
 Student-led China travel program website for Canada-based university students.
 Live at **https://www.explorechina.ca** (EN) with a full Chinese mirror under `/zh/`.
 
-Two routes are open for Summer 2026 (East China and South China), with Yunnan
+Two routes are open for Summer 2027 (East China and South China), with Yunnan
 staged as a coming-soon stub. The site's job is conversion: Instagram/YouTube
 traffic lands here, reads a trip page, and applies via `/apply`.
 
@@ -27,7 +27,8 @@ traffic lands here, reads a trip page, and applies via `/apply`.
 | `npm run dev`     | Dev server at `localhost:4321`                                    |
 | `npm run quality` | Quality gate only (see below)                                     |
 | `npm run check`   | `astro check` — TypeScript over pages, components, and data       |
-| `npm run build`   | quality gate → type check → `astro build` (all three must pass)   |
+| `npm run build`   | quality gate → type check → Astro build → entry guide tests |
+| `npm run test:entry` | Check both guides in an existing `dist/` and policy review boundaries |
 | `npm run preview` | Serve the built `dist/` locally                                   |
 
 ## Architecture — single source of truth
@@ -42,6 +43,10 @@ src/data/
 ├── constants.ts      # Prices + POLICY + combo fee. LEAF module (imports nothing).
 │                     # The ONLY file where CAD price digits are allowed —
 │                     # the quality gate enforces this.
+├── season.ts         # Campaign year, summer URLs and bilingual dates.
+├── entry.ts          # Passport guidance + official notices, independent of season.
+├── entry-review.mjs  # Verified date, next review, expiry dates + build checks.
+├── apply-schedule.ts # Shared server-side projection for both application pages.
 ├── site.ts           # Site-wide config: email, both Instagram accounts,
 │                     # WeChat, about-page content. Nothing trip-specific.
 ├── registry.ts       # Assembles TRIPS from trips/*, exposes getTripById /
@@ -64,7 +69,7 @@ site.ts   ←──────────────────────�
 **Bundle rule:** the ApplyForm island imports from `constants.ts` only.
 Importing the registry there would bundle every trip's prose into client JS
 (38KB → 167KB when we tried). Trip data reaches the form as serialized props
-computed in `apply.astro` / `zh/apply.astro` frontmatter.
+computed in `src/data/apply-schedule.ts` for both application pages.
 
 **Bilingual model:** EN pages live in `src/pages/`, ZH mirrors in
 `src/pages/zh/`. Both trees read the same data files (flat `*Zh` fields).
@@ -84,6 +89,41 @@ Runs before every build; the build fails on any violation:
 6. **Price literals outside `src/data` fail the build** — change prices in
    `constants.ts`, everything else derives
 7. EN ↔ ZH route parity (only `sitemap.xml.ts` is exempt)
+8. Policy expiry and review reminders (see below)
+
+## Updating visa and travel guidance
+
+The bilingual guide lives at `/china-visa-guide` and `/zh/china-visa-guide`.
+Keep them year-independent. Update facts, eligibility, translations and source
+URLs in `src/data/entry.ts`. The homepage notice, FAQs, handbook, guide,
+structured answers and `llms.txt` reuse these facts. Keep the full registry
+out of the React form: pass the localized guide link from the Astro page.
+
+1. Read the issuing authority's notice, not just a search snippet. Check
+   passport type, purpose, dates and route. Distinguish mainland entry,
+   transit, Hong Kong admission and any return to the mainland. Do not
+   convert a draft regulation into a requirement.
+2. In `src/data/entry-review.mjs`, change only the affected expiry dates.
+   After checking all sources, record `checked` and `nextReview` in ISO
+   format. Recheck cabin baggage rules and official notices before departure.
+3. `npm run quality` warns on the review date and within 60 days of expiry.
+   Expired notices block new builds after their last valid UTC date. This
+   runs at build time only: no scheduled monitoring or automatic live updates.
+4. Run `npm run build`. Check the official links and both languages on preview;
+   automated tests check generated pages, not the accuracy of external notices.
+
+## Rolling over to a new summer
+
+1. Set `SEASON_YEAR` in `src/data/season.ts`. Review the default deadline
+   and each route’s `summerSchedule('MM-DD', 'MM-DD')`, price and open status.
+   Keep form schedule IDs stable. Check the WhatsApp invite separately.
+2. The `[year]` templates generate only the current season. Add the outgoing
+   EN/ZH itinerary URLs to `vercel.json` and point **all** past redirects
+   directly to the new matching route. Update campaign examples in the docs.
+3. Verify entry rules against the official notices linked in `entry.ts`;
+   never roll policy expiry, publication dates or historical applications forward.
+4. Run `npm run build`. Check both languages, canonical and alternate links,
+   sitemap, `llms.txt`, application summaries and old URLs on Vercel preview.
 
 ## How to add a new trip (e.g. launching Yunnan)
 
@@ -91,13 +131,13 @@ Runs before every build; the build fails on any violation:
    add `YUNNAN_PRICE_CAD` to `constants.ts`, set `priceCad`, `dates`,
    `includes/excludes`, `faq/faqZh`, `itinerary`, `cityGuides`,
    `highlightStrip`, `routeIntro`, `priceBreakdown`, `seo`, and a `form`
-   entry (pick a stable `scheduleId` — it is written into the Google Sheet
-   and must never change afterwards). Flip `status` to `'open'`.
+   entry (pick a stable `scheduleId` for selection and combo logic; never
+   rename it afterwards). Flip `status` to `'open'`.
    For a brand-new trip: copy an existing trip file as the template and
    register it in `registry.ts` (`TRIPS` array — one import + one entry).
 2. **Pages** — copy the south-china page pair
-   (`src/pages/trips/south-china-2026-summer.astro` and its `zh/` mirror),
-   change the `getTripById('…')` id and the canonical/alternate URLs.
+   (`src/pages/trips/south-china-[year]-summer.astro` and its `zh/` mirror),
+   re-export the new trip in `registry.ts` and import it as `trip` in both pages.
    Everything else renders from the trip object.
 3. **Done automatically** — listing cards (homepage + /trips), sitemap
    entries, and the apply form option all derive from the registry.

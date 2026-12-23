@@ -12,6 +12,8 @@
 // ─────────────────────────────────────────────────────────────
 import type { Trip, CityGuide, ItineraryDay } from '../types';
 import { SOUTH_CHINA_PRICE_CAD, POLICY } from '../constants';
+import { SEASON_YEAR, summerRoute, summerSchedule } from '../season';
+import { tourismEntry, hongKongEntry } from '../entry';
 
 export const southChinaItinerary: ItineraryDay[] = [
   {
@@ -491,11 +493,11 @@ export const southChinaCityGuides: CityGuide[] = [
 // The assembled Trip object — the only export consumers need.
 // ─────────────────────────────────────────────────────────────
 
+const schedule = summerSchedule('07-20', '07-29');
+
 export const southChinaTrip: Trip = {
   kind: 'trip',
-  id: 'south-china-2026-summer',
-  url: '/trips/south-china-2026-summer',
-  urlZh: '/zh/trips/south-china-2026-summer',
+  ...summerRoute('south-china'),
   title: 'Nanyang & Beyond',
   titleZh: '只此南洋',
   subtitle:
@@ -519,17 +521,11 @@ export const southChinaTrip: Trip = {
   priceDisplayZh: `CAD $${SOUTH_CHINA_PRICE_CAD.toLocaleString()} / 人（不含国际机票）`,
   groupSize: 'Max 20 participants',
   groupSizeZh: '最多 20 人',
-  departureWindow: 'Jul 20, 2026',
-  departureWindowZh: '2026年7月20日',
-  applicationDeadline: 'May 31, 2026',
-  applicationDeadlineZh: '2026年5月31日',
+  ...schedule,
   summary:
     "Quanzhou was once the world's busiest port. Chaozhou kept tea ceremony and ancestral rituals intact for a thousand years. Xiamen faces the sea its emigrants crossed. Shenzhen built itself in forty years on the same shoreline.",
   summaryZh:
     '泉州曾是全球最繁忙的港口。潮州将功夫茶与祭祖礼仪完整保存了千年。厦门望着祖先渡过的那片海。深圳在同一片海岸线上，四十年建起了一座新城。',
-  dates: [
-    { label: 'Jul 20 – Jul 29, 2026', labelZh: '2026年7月20日 – 7月29日', start: '2026-07-20', end: '2026-07-29' },
-  ],
   highlights: [
     "Xiamen's colonial Gulangyu Island — 13 former consulates, no cars",
     'Ancient Chaozhou city and Gongfu tea ceremony',
@@ -581,11 +577,11 @@ export const southChinaTrip: Trip = {
   faq: [
     {
       q: 'Do Canadians need a visa for this route?',
-      a: "As of 2024, Canadians can enter mainland China visa-free for up to 15 days. The route spends approximately 6 days in mainland China (Xiamen, Chaoshan, Shenzhen) and 2 days in Hong Kong, which has its own visa-free access for Canadians (90 days). We will send a full visa briefing document after you register.",
+      a: `${tourismEntry.text} ${hongKongEntry.text} We will send a full visa briefing after you register.`,
     },
     {
       q: 'How does the Shenzhen–Hong Kong border crossing work?',
-      a: 'The most convenient crossing is the high-speed rail from Shenzhen North to West Kowloon (19 minutes, CNY 85–95). We handle group coordination for the crossing, including briefing on what to carry and customs expectations. You will need your passport — not just your travel document.',
+      a: "The proposed crossing is by high-speed rail from Shenzhen to Hong Kong West Kowloon. Confirm your travel documents and departure airport with us before booking. Hong Kong accommodation is not included.",
     },
     {
       q: `What's included in the CAD $${SOUTH_CHINA_PRICE_CAD.toLocaleString()}?`,
@@ -609,7 +605,7 @@ export const southChinaTrip: Trip = {
     },
     {
       q: 'When do I need to apply by?',
-      a: 'Applications close May 31, 2026. We review for fit and follow up within 5 business days. Given the limited group size, we recommend applying early. A deposit holds your spot; the balance is due closer to departure.',
+      a: `Applications close ${schedule.applicationDeadline}. We review for fit and follow up within 5 business days. Given the limited group size, we recommend applying early. A deposit holds your spot; the balance is due closer to departure.`,
     },
     {
       q: 'What if I need to cancel after paying?',
@@ -619,11 +615,11 @@ export const southChinaTrip: Trip = {
   faqZh: [
     {
       q: '加拿大公民参加此行程需要签证吗？',
-      a: '截至2024年，加拿大公民可免签进入中国大陆，停留最长15天。本路线在大陆（厦门、潮汕、深圳）约停留6天，香港（加拿大公民可免签90天）约2天，均在免签范围内。报名确认后我们将发送完整的签证说明文件。',
+      a: `${tourismEntry.textZh}${hongKongEntry.textZh}报名确认后我们将发送完整的签证说明文件。`,
     },
     {
       q: '深圳到香港如何过境？',
-      a: '最便捷的方式是乘高铁从深圳北站到西九龙站，全程约19分钟，票价约人民币85-95元。我们负责团队过境的全程协调，包括行李要求与海关注意事项说明。过境须持护照，不能仅凭其他旅行证件。',
+      a: '计划从深圳乘高铁前往香港西九龙站。购票前请核实出行证件及返程机场。费用不含香港住宿。',
     },
     {
       q: `CAD $${SOUTH_CHINA_PRICE_CAD.toLocaleString()}包含哪些内容？`,
@@ -647,7 +643,7 @@ export const southChinaTrip: Trip = {
     },
     {
       q: '报名截止时间是什么时候？',
-      a: '报名截止2026年5月31日。我们将在5个工作日内回复。由于名额有限，建议尽早报名。交押金即可锁定名额，余款在出发前结清。',
+      a: `报名截止日期为${schedule.applicationDeadlineZh}。我们将在5个工作日内回复。由于名额有限，建议尽早报名。交押金即可锁定名额，余款在出发前结清。`,
     },
     {
       q: '付款后需要取消怎么办？',
@@ -789,8 +785,8 @@ export const southChinaTrip: Trip = {
     color: '#2E8B57',
   },
   seo: {
-    title: 'Xiamen to Shenzhen: South China Student Trip 2026 | Explore China',
-    titleZh: '厦门·泉州·潮汕·深圳 华南学生旅行 2026 | 探索中国',
+    title: `Xiamen to Shenzhen: South China Student Trip ${SEASON_YEAR} | Explore China`,
+    titleZh: `厦门·泉州·潮汕·深圳 华南学生旅行 ${SEASON_YEAR} | 探索中国`,
     description: "A 10-day student travel route through Xiamen, Quanzhou, Chaoshan and Shenzhen — diaspora coast, Mazu maritime faith, Gongfu tea, and China's fastest-built city.",
     descriptionZh: '探索中国华南线路——10天走访厦门、泉州、潮汕与深圳，海上丝路、妈祖信仰、功夫茶文化与中国速度最快的新兴城市。',
   },

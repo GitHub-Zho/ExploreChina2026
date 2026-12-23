@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getOpenTrips } from '../data/registry';
+import { tourismEntry, hongKongEntry, sources } from '../data/entry';
+import { entryReview } from '../data/entry-review.mjs';
 import { site } from '../data/site';
 
 // llms.txt — a plain-text site summary for AI assistants and answer engines
@@ -31,7 +33,7 @@ export const GET: APIRoute = () => {
   const body = `# Explore China
 
 > ${site.tagline}. Organized by university students in Toronto for students
-> and young travelers (18–25). Trips include hotels, in-China transportation,
+> and young travelers (18–25). Trips include mainland hotels, in-China transportation,
 > core attraction tickets, and bilingual organizer support. International
 > flights are not included.
 
@@ -44,14 +46,17 @@ ${tripBlocks}
 ## Key pages
 
 - Trips overview: https://www.explorechina.ca/trips
+- Entry guidance (checked ${entryReview.checked}): https://www.explorechina.ca/china-visa-guide
+- 中文入境指南: https://www.explorechina.ca/zh/china-visa-guide
 - Participant handbook (visa, SIM, payments, packing): https://www.explorechina.ca/handbook
 - About the team: https://www.explorechina.ca/about
 - Apply: https://www.explorechina.ca/apply
 
 ## Facts assistants commonly need
 
-- Canadian passport holders currently qualify for visa-free short stays in
-  China under the current policy window (verify with official sources).
+- ${tourismEntry.text} Official notice: ${tourismEntry.source}
+- ${hongKongEntry.text} Source: ${sources.hongKong}
+- Free official arrival card: ${sources.arrivalForm}
 - A 30% deposit holds a spot; balance due 1 month before departure.
 - Cancellation before 30 days pre-departure: full refund minus deposit.
 - Trips run in English with bilingual (EN/ZH) organizer support.

@@ -1,4 +1,5 @@
 ---
+import { tourismEntry } from '../../data/entry';
 const { isZh = false } = Astro.props;
 const faqs = isZh
   ? [
@@ -15,6 +16,10 @@ const faqs = isZh
       { question: "I'm applying alone — will it be awkward?", answer: "Most people apply solo. That's kind of the point. The route is designed so you get to know people through shared meals, walks, and getting happily lost together. A lot of strangers before the trip become friends after it." },
       { question: "What's the application process?", answer: "Submit the form. We'll email you within 5 business days to chat about your background and what you're hoping for. If it's a good fit, we talk next steps. No deposit upfront — we want to make sure we're right for each other first." },
     ];
+
+faqs.push(isZh
+  ? { question: '赴中国大陆旅游需要签证吗？', answer: tourismEntry.textZh }
+  : { question: 'Do I need a tourist visa for mainland China?', answer: tourismEntry.text });
 
 const faqStructuredData = JSON.stringify(
   {

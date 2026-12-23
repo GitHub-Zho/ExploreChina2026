@@ -1,12 +1,16 @@
 ---
+import { SEASON_YEAR } from '../../data/season';
 import Layout from '../../layouts/Layout.astro';
-import { getTripById } from '../../data/registry';
+import { eastChinaTrip as trip } from '../../data/registry';
 import TripRundown from '../../components/v1/TripRundown.astro';
 import TripPriceBreakdown from '../../components/v1/TripPriceBreakdown.astro';
 import type { CityGuide, Landmark } from '../../data/types';
 import { tripJsonLd } from '../../data/seo';
 
-const trip = getTripById('east-china-2026-summer')!;
+export function getStaticPaths() {
+  return [{ params: { year: String(SEASON_YEAR) } }];
+}
+
 const { itinerary, cityGuides } = trip;
 const faq = trip.faq;
 const included = trip.includes;
@@ -35,9 +39,9 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
   title={trip.seo.title}
   description={trip.seo.description}
   lang="en"
-  alternateHref="/zh/trips/east-china-2026-summer"
+  alternateHref={trip.urlZh}
   alternateLabel="中文"
-  canonical="/trips/east-china-2026-summer"
+  canonical={trip.url}
   ogImage={trip.heroImage}
   structuredData={tripJsonLd(trip, 'en')}
   darkNav={true}
