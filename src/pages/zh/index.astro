@@ -3,6 +3,7 @@ import { SEASON_YEAR } from '../../data/season';
 import Layout from '../../layouts/Layout.astro';
 import HeroSection from '../../components/v1/HeroSection.astro';
 import EntryNotice from '../../components/v1/EntryNotice.astro';
+import ContactFields from '../../components/v1/ContactFields.astro';
 import DestinationGrid from '../../components/v1/DestinationGrid.astro';
 import Faq from '../../components/v1/Faq.astro';
 import { tripsMeta } from '../../data/registry';
@@ -70,11 +71,7 @@ import { site } from '../../data/site';
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" value="https://www.explorechina.ca/zh/#apply" />
         <input type="text" name="_honey" style="display:none" />
-        <input class="border border-stone-300 p-3 bg-white" name="name" aria-label="姓名" placeholder="姓名" data-ph="姓名" required />
-        <input class="border border-stone-300 p-3 bg-white" name="email" type="email" aria-label="邮箱" placeholder="邮箱" data-ph="邮箱" required />
-        <input class="border border-stone-300 p-3 bg-white" name="phone" aria-label="电话" placeholder="电话" data-ph="电话" />
-        <input class="border border-stone-300 p-3 bg-white" name="school" aria-label="你的学校" placeholder="你的学校" data-ph="你的学校" />
-        <textarea class="md:col-span-2 border border-stone-300 p-3 bg-white min-h-[120px]" name="goals" aria-label="你的行程目标" placeholder="你的行程目标" data-ph="你的行程目标"></textarea>
+        <ContactFields isZh />
         <button type="button" id="apply-btn" class="md:col-span-2 justify-self-start bg-red-700 text-white px-7 py-3 hover:bg-red-800 transition-colors">提交申请</button>
       </form>
 
@@ -133,11 +130,6 @@ import { site } from '../../data/site';
     setTimeout(() => toast.classList.remove('toast-show'), 3500);
   });
 
-  // Set hint text on apply form fields
-  const phAttr = 'pl' + 'ace' + 'holder';
-  document.querySelectorAll('[data-ph]').forEach(function(el) {
-    el.setAttribute(phAttr, el.getAttribute('data-ph') || '');
-  });
 
   /* ── Apply form: confirmation modal + async submit + toast ── */
   (function () {

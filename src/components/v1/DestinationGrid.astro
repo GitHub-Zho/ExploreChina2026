@@ -15,25 +15,81 @@ const destinations = [
       <p class="section-sub">{isZh ? '从古都到水乡，每一座城市都讲述不同的中国故事。' : 'From ancient capitals to water towns — each city tells a different story.'}</p>
     </div>
 
-    <div class="dest-scroll js-dest-scroll" tabindex="0" aria-label={isZh ? '目的地横向滚动列表' : 'Destination horizontal list'}>
-      {destinations.map((dest) => (
-        <article class="dest-card">
-          <img src={dest.image} alt={dest.alt} loading="lazy" width="600" height="800" />
-          <div class="dest-card__overlay">
-            <h3 class="dest-card__name">{dest.nameEn}</h3>
-            <p class="dest-card__name-zh">{dest.nameZh}</p>
-          </div>
-        </article>
-      ))}
+    <div class="dest-gallery">
+      <div id="dest-track" class="dest-scroll js-dest-scroll" tabindex="0" aria-label={isZh ? '目的地横向滚动列表' : 'Destination horizontal list'}>
+        {destinations.map((dest) => (
+          <article class="dest-card">
+            <img src={dest.image} alt={dest.alt} loading="lazy" width="600" height="800" />
+            <div class="dest-card__overlay">
+              <h3 class="dest-card__name">{dest.nameEn}</h3>
+              <p class="dest-card__name-zh">{dest.nameZh}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="dest-controls" hidden>
+        {(isZh ? ['上一个目的地', '下一个目的地'] : ['Previous destination', 'Next destination']).map(label => (
+          <button type="button" aria-label={label} aria-controls="dest-track">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M3 12h17m-7-7 7 7-7 7" />
+            </svg>
+          </button>
+        ))}
+      </div>
     </div>
   </div>
 </section>
 
+<style>
+  .dest-gallery { position: relative; }
+  .dest-controls button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    box-shadow: 0 2px 10px #0003;
+    transition: background-color .2s, color .2s, opacity .2s;
+  }
+  .dest-controls button:first-child { left: clamp(.65rem, 2vw, 1.4rem); }
+  .dest-controls button:first-child svg { transform: rotate(180deg); }
+  .dest-controls button:last-child { right: clamp(.65rem, 2vw, 1.4rem); }
+  .dest-controls button:disabled { opacity: .45; cursor: default; }
+  .dest-controls button:enabled:hover { color: white; background: var(--color-red-dark); }
+  .dest-controls button:focus-visible { outline: 3px solid var(--color-red); outline-offset: 3px; }
+</style>
+
 <script is:inline>
   document.querySelectorAll('.js-dest-scroll').forEach(function (el) {
+    const controls = el.parentElement.querySelector('.dest-controls');
+    const [prev, next] = controls.querySelectorAll('button');
+    function syncControls() {
+      const limit = el.scrollWidth - el.clientWidth;
+      controls.hidden = limit <= 1;
+      prev.disabled = el.scrollLeft <= 1;
+      next.disabled = el.scrollLeft >= limit - 1;
+    }
+    function step(direction) {
+      el.scrollBy({
+        left: direction * el.firstElementChild.getBoundingClientRect().width,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+    }
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    el.addEventListener('scroll', syncControls, { passive: true });
+    window.addEventListener('resize', syncControls);
+    syncControls();
+
     el.addEventListener(
       'wheel',
       function (e) {
+        if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
         var maxScroll = el.scrollWidth - el.clientWidth;
         if (maxScroll <= 0) return;
 

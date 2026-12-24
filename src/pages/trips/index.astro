@@ -155,7 +155,8 @@ import { tripsMeta } from '../../data/registry';
   color: inherit;
 }
 a.tlc:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.12); z-index: 1; }
-.tlc--soon { opacity: 0.72; cursor: default; }
+.tlc--soon { cursor: default; }
+.tlc--soon .tlc__img { opacity: 0.72; }
 
 /* ── Image ── */
 .tlc__img { position: relative; overflow: hidden; }
@@ -261,10 +262,6 @@ a.tlc:hover .tlc__seal {
 
 /* ── Cultural focus (gold italic) ── */
 .tlc__focus {
-  font-size: clamp(0.72rem, 1.1vw, 0.82rem);
-  color: var(--color-gold);
-  font-style: italic;
-  font-family: var(--font-display);
   letter-spacing: 0.02em;
   margin: 0;
 }

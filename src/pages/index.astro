@@ -3,6 +3,7 @@ import { SEASON_YEAR } from '../data/season';
 import Layout from '../layouts/Layout.astro';
 import HeroSection from '../components/v1/HeroSection.astro';
 import EntryNotice from '../components/v1/EntryNotice.astro';
+import ContactFields from '../components/v1/ContactFields.astro';
 import HomeDifference from '../components/v1/HomeDifference.astro';
 import DestinationGrid from '../components/v1/DestinationGrid.astro';
 import Faq from '../components/v1/Faq.astro';
@@ -167,11 +168,7 @@ const homeStructuredData = {
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" value="https://www.explorechina.ca/#apply" />
         <input type="text" name="_honey" style="display:none" />
-        <input class="border border-stone-300 p-3 bg-white" name="name" aria-label="Name" placeholder="Name" data-ph="Name" required />
-        <input class="border border-stone-300 p-3 bg-white" name="email" type="email" aria-label="Email" placeholder="Email" data-ph="Email" required />
-        <input class="border border-stone-300 p-3 bg-white" name="phone" aria-label="Phone" placeholder="Phone" data-ph="Phone" />
-        <input class="border border-stone-300 p-3 bg-white" name="school" aria-label="Your university or school" placeholder="Your university / school" data-ph="Your university / school" />
-        <textarea class="md:col-span-2 border border-stone-300 p-3 bg-white min-h-[120px]" name="goals" aria-label="Your message" placeholder="Your message" data-ph="Your message"></textarea>
+        <ContactFields />
         <button type="button" id="apply-btn" class="md:col-span-2 justify-self-start bg-red-700 text-white px-7 py-3 hover:bg-red-800 transition-colors">Send Message</button>
       </form>
 
@@ -1135,11 +1132,6 @@ const homeStructuredData = {
   }, { threshold: 0.2 });
   sectionObs.observe(section);
 
-  /* ── Misc: form placeholders ────────────────────────────── */
-  var phAttr = 'pl' + 'ace' + 'holder';
-  document.querySelectorAll('[data-ph]').forEach(function (el) {
-    el.setAttribute(phAttr, el.getAttribute('data-ph') || '');
-  });
 
   /* ── Yunnan toast ───────────────────────────────────────── */
   document.getElementById('yunnan-card')?.addEventListener('click', function () {
