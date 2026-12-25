@@ -1,0 +1,42 @@
+# Explore China — Project Review
+
+This file holds current project context, material decisions and verification evidence. Durable obligations are in AGENTS.md, detailed architecture and brand decisions in CLAUDE.md and the engineering playbook. Do not duplicate those sources; revise this review as real evidence changes.
+
+## Current state — 2026-12-25
+
+- Project: student-led cultural travel programme website, 2027 campaign. The intended direction is student-focused travel, cultural exchange and an expandable offering model. Actual content, schedules, availability and pricing are sourced from the repository data modules, not this review.
+- Baseline inspected: `test` and its GitHub counterpart both at `c1fb86cacea3aaef45e49977ba9bfda45fca160e`, destination-data unification. Production remains outside this trial.
+- Previous Codex session reported that nine bilingual home gallery cards share `src/data/destinations.ts`, including ordering, captions and image framing. The previous session's browser/build reports are historical evidence, not freshly reproduced by this documentation change.
+- Existing pending content and design considerations are listed in CLAUDE.md; the README identifies the release and travel-policy workflows. Consult current source before claiming an item is complete.
+
+## Decisions and reusable lessons
+
+- Keep data facts centralized and derive multiple views from those records. Avoid editing bilingual page copies independently.
+- Shared design and visual conventions matter even for small requests; inspect the analogous existing component first and verify rendered behavior.
+- Separate durable rules from evolving project goals, status, failed approaches and decisions. Use the existing playbook rather than recreating guidance.
+- New local Codex harness trial: root AGENTS.md is the stable rule entry point, this file is the evolving review, and prior project guidance is preserved. Native hook registration and trust are local to the developer machine, not part of a Vercel deployment or GitHub push.
+
+## Trial acceptance and evidence
+
+- Scope: documentation-only update on test; do not change production or site behavior. Preserve prior rules and link the project review.
+- Check Git diff and remote test revision, then verify Vercel preview deployment if the platform starts one.
+- Separately open a local Codex session with this repository as its actual working directory. Review/approve the local hook definitions if required. Confirm that a real lifecycle event registers this repository, policy digest and the actual user-turn counter; the GitHub commit alone is not proof of hook execution. Local proof must show the expected current project path and event, not a simulated event or unrelated outer workspace. The five- and ten-instruction behaviors should become observable during real use. Do not claim those events have been verified before they actually occur.
+
+## 2026-12-25 — Application pricing and recipient correction
+
+- Browser trial on affef9c showed the actual selected combo and total were correct, but the static summary omitted the transition fee. The payment instruction contained a .ca typo. Owner confirmed the .com recipient.
+- Use one derived `COMBO_PRICE_CAD` in the radio/card explanation, static description and running total; preserve existing transition fee, membership logic and deposit calculation. Keep the confirmed recipient in the leaf constant `UTETC_PAYMENT_EMAIL`. No change to the actual policy, route IDs or registration backend.
+- Verification criteria: both apply routes display consistent combo values, recipient matches owner confirmation, selecting both routes shows the same total, and no actual registration/payment is sent. Build and deployed browser verification recorded separately.
+- Local verification at 13:18 ET: `npm run build` exit 0, quality gate passed, Astro 56 files checked (0 errors, 0 warnings, 7 hints), 21 pages built, entry tests 3/3. Parsed both generated apply pages and confirmed the combo display and owner-confirmed .com recipient. Live preview verification follows deployment.
+
+## 2026-12-25 — Summer 2027 preview price proposal
+
+Owner requested a CAD 300 increase for each open route because of changed exchange rates. On test only: East China CAD 2,788; South China CAD 1,988; derived combination CAD 5,176 including the unchanged CAD 400 transition fee. Existing deposit percentage, Yunnan coming-soon status, itinerary dates and registration IDs are unchanged. Use the existing single source of truth in constants.ts; no duplicate price copies. Production remains subject to owner approval.
+- Verified 13:19 ET: full `npm run build` passed, 21 pages generated, 3/3 entry tests; parsed English and Chinese apply and both route pages, confirmed exact revised prices and verified recipient.
+
+## 2026-12-25 — South China itinerary correction (preview)
+Owner confirmed July 20–29 is ten days: Xiamen → Quanzhou → Chaoshan (Chaozhou/Shantou) → Shenzhen only. Removed planned Hong Kong days, city guide, video, border/airport and accommodation FAQ; added Quanzhou itinerary and guide, retained mainland experiences and made Shenzhen departure explicit. Huaqiangbei is a public-market visit, not a promised company visit. CAD 1,988, dates, registration ID and branch policy unchanged. Generic entry guidance for independent travelers stays separate. New destination content references: UNESCO https://whc.unesco.org/en/list/1561 and Shenzhen government https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/CitywalkRoutes/CyberSZ/content/post_11893874.html.
+- Verification at 13:35 ET: quality gate, Astro check (0 errors, 0 warnings), 21-page build and 3/3 entry tests passed. Parsed both generated itinerary pages: 10 days, city order Xiamen ×3, Quanzhou ×1, Chaoshan ×3, Shenzhen ×3, no Hong Kong references on either route; both apply pages retained correct CAD 1,988 and 5,176 prices, Shenzhen departure.
+
+## 2026-12-25 — Trip detail hierarchy
+Owner requested that detailed price breakdown appear after the ten-day itinerary; all four open route templates now retain the compact hero price but place the unchanged breakdown just before included/excluded information. No changes to prices, itinerary, imagery, form or production. Local build passed and generated EN/ZH route pages verified order and prices. Visual experience chapter options remain under discussion.

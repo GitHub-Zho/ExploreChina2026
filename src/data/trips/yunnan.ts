@@ -15,12 +15,11 @@
 //   4. Create the two page files (see README: "How to add a trip")
 // ─────────────────────────────────────────────────────────────
 import type { Trip } from '../types';
+import { SEASON_YEAR, summerRoute } from '../season';
 
 export const yunnanTrip: Trip = {
   kind: 'trip',
-  id: 'yunnan-2026-summer',
-  url: '/trips/yunnan-2026-summer',
-  urlZh: '/zh/trips/yunnan-2026-summer',
+  ...summerRoute('yunnan'),
   title: 'South of the Clouds',
   titleZh: '彩云之南',
   subtitle: 'Kunming · Lijiang · Dali · Kunming',
@@ -85,8 +84,8 @@ export const yunnanTrip: Trip = {
   },
   form: null,
   seo: {
-    title: 'Yunnan Student Trip 2026: Kunming, Lijiang, Dali (Coming Soon) | Explore China',
-    titleZh: '云南学生旅行 2026：昆明·丽江·大理（即将上线）| 探索中国',
+    title: `Yunnan Student Trip ${SEASON_YEAR}: Kunming, Lijiang, Dali (Coming Soon) | Explore China`,
+    titleZh: `云南学生旅行 ${SEASON_YEAR}：昆明·丽江·大理（即将上线）| 探索中国`,
     description: 'Yunnan student travel route — Kunming, Lijiang, Dali. Coming soon.',
     descriptionZh: '云南学生旅行线路——昆明、丽江、大理。即将上线。',
   },

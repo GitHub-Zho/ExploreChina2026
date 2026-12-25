@@ -11,9 +11,11 @@
 //   6. Price literals are banned outside src/data
 //      (change prices in src/data/constants.ts — nowhere else)
 //   7. EN ↔ ZH route parity: every page has its /zh mirror
+//   8. Entry guidance review reminders and expired notice checks
 // ─────────────────────────────────────────────────────────────
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { checkPolicy, entryReview } from '../src/data/entry-review.mjs';
 
 const ROOT = process.cwd();
 const SRC = join(ROOT, 'src');
@@ -32,7 +34,8 @@ function walk(dir, exts) {
 }
 
 const files = walk(SRC, /\.(astro|ts|js|jsx|mjs|md|css)$/);
-const failures = [];
+const { warnings, errors: failures } = checkPolicy(entryReview);
+for (const warning of warnings) console.warn('[entry] ' + warning);
 
 // ── Checks 1–3 (original) ────────────────────────────────────
 for (const f of files) {

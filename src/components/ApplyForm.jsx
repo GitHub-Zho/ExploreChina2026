@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 // in every trip's full content, which would bloat this client island's bundle.
 // The trip schedule arrives via the `tripSchedule` prop, derived server-side
 // in apply.astro from the registry — this island never hardcodes trip data.
-import { EAST_CHINA_PRICE_CAD, SOUTH_CHINA_PRICE_CAD, COMBO_TRANSITION_FEE_CAD, FLIGHT_ESTIMATE_RANGE, POLICY } from "../data/constants";
+import { EAST_CHINA_PRICE_CAD, SOUTH_CHINA_PRICE_CAD, COMBO_TRANSITION_FEE_CAD, COMBO_PRICE_CAD, UTETC_PAYMENT_EMAIL, FLIGHT_ESTIMATE_RANGE, POLICY } from "../data/constants";
 
 const DIETARY = ["Omnivore", "Vegetarian", "Vegan", "Halal", "Gluten-free", "Other"];
 
@@ -125,12 +125,12 @@ const radioLabel = {
 
 const required = { color: "#c0392b", marginLeft: 2 };
 
-export default function ExplorechinaForm({ tripSchedule, fallbackEmail }) {
+export default function ExplorechinaForm({ tripSchedule, fallbackEmail, guideUrl }) {
   // Schedule derived from the trip registry, passed in by apply.astro.
   const TRIP_SCHEDULE = tripSchedule ?? [];
 
-  // Section header, e.g. "July 2026" — derived from trip dates.
-  const scheduleMonthsLabel = [...new Set(TRIP_SCHEDULE.map(t => t.month))].join(" & ") + " 2026";
+  // Month and season come from the actual departure dates.
+  const scheduleMonthsLabel = [...new Set(TRIP_SCHEDULE.map(t => t.month))].join(" & ");
 
   // Combo (back-to-back trips) facts, derived from the two schedules.
   const comboEast = TRIP_SCHEDULE.find(s => s.id === "classic-jul");
@@ -198,7 +198,7 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail }) {
           ? `Unsure — available: ${form.availableFrom || "?"} to ${form.availableTo || "?"}`
           : form.trips.map(id => {
               const t = TRIP_SCHEDULE.find(s => s.id === id);
-              return t ? `${t.route} (${t.dates}) ${t.price}` : id;
+              return t ? `${t.route} (${t.dateLabel}) ${t.price}` : id;
             }).join("; "),
         interests: form.interests.join("; "),
         submittedAt: new Date().toISOString(),
@@ -314,7 +314,7 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail }) {
 
         <div style={fieldWrap}>
           <label style={labelStyle}>Year of study</label>
-          <input style={inputStyle} placeholder="e.g. 2nd year, graduating 2027" value={form.yearOfStudy} onChange={e => update("yearOfStudy", e.target.value)} />
+          <input style={inputStyle} placeholder="e.g. 2nd year undergraduate" value={form.yearOfStudy} onChange={e => update("yearOfStudy", e.target.value)} />
         </div>
 
         <div style={fieldWrap}>
@@ -337,8 +337,8 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail }) {
         <div style={{ padding: "10px 14px", background: "rgba(196,122,50,0.06)", border: "1px solid rgba(196,122,50,0.15)", borderRadius: 10, marginBottom: 14 }}>
           <p style={{ fontSize: 12, color: "var(--color-text-primary, #1a1a1a)", lineHeight: 1.55 }}>
             Not sure about visa requirements, entry rules, or what documents you need? Check our{" "}
-            <a href="/handbook" target="_blank" rel="noopener noreferrer" style={{ color: "#C47A32", fontWeight: 600, textDecoration: "underline" }}>
-              Participant Handbook
+            <a href={guideUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#C47A32", fontWeight: 600, textDecoration: "underline" }}>
+              China visa and entry guide
             </a>{" "}
             — it covers everything from visa-free entry to transit policies for different passport holders.
           </p>
@@ -361,7 +361,7 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail }) {
         </div>
 
         <div style={fieldWrap}>
-          <label style={labelStyle}>Is your passport valid for 6+ months beyond travel dates?</label>
+          <label style={labelStyle}>Will your passport be valid for at least 6 months on arrival in China?</label>
           <div style={radioGroup}>
             {["Yes", "No", "I need to check / renew"].map(v => (
               <label key={v} style={radioLabel}>
@@ -422,7 +422,7 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail }) {
               <div style={{ padding: "14px 16px", background: "rgba(123,198,126,0.08)", border: "1px solid rgba(123,198,126,0.25)", borderRadius: 10, marginBottom: 14 }}>
                 <p style={{ fontSize: 13, fontWeight: 700, color: "var(--color-text-primary, #1a1a1a)", marginBottom: 6 }}>Combo selected — {comboStart} to {comboEnd} (~{comboDays} days)</p>
                 <p style={{ fontSize: 12, color: "var(--color-text-primary, #1a1a1a)", lineHeight: 1.6, marginBottom: 8 }}>
-                  <strong>Combo price: ${(EAST_CHINA_PRICE_CAD + SOUTH_CHINA_PRICE_CAD + COMBO_TRANSITION_FEE_CAD).toLocaleString()} CAD</strong> (vs ${(EAST_CHINA_PRICE_CAD + SOUTH_CHINA_PRICE_CAD).toLocaleString()} separately — the ${COMBO_TRANSITION_FEE_CAD} difference covers your transition logistics between trips).
+                  <strong>Combo price: ${(COMBO_PRICE_CAD).toLocaleString()} CAD</strong> (vs ${(EAST_CHINA_PRICE_CAD + SOUTH_CHINA_PRICE_CAD).toLocaleString()} separately — the ${COMBO_TRANSITION_FEE_CAD} difference covers your transition logistics between trips).
                 </p>
                 <p style={{ fontSize: 12, color: "var(--color-text-primary, #1a1a1a)", lineHeight: 1.6, marginBottom: 8 }}>
                   <strong>We'll book your Beijing → Xiamen transition flight</strong> (~${COMBO_TRANSITION_FEE_CAD} CAD, included in the combo price). Hotel and transport during the 2-day gap between trips are also covered — you just enjoy the ride.
@@ -439,13 +439,13 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail }) {
         <div style={{ padding: "12px 14px", background: "rgba(196,122,50,0.06)", border: "1px solid rgba(196,122,50,0.15)", borderRadius: 10, marginBottom: 14 }}>
           <p style={{ fontSize: 12, fontWeight: 600, color: "var(--color-text-primary, #1a1a1a)", marginBottom: 6 }}>You can join multiple trips!</p>
           <p style={{ fontSize: 12, color: "var(--color-text-primary, #1a1a1a)", lineHeight: 1.6, marginBottom: 8 }}>
-            Each month's Classic Route (ends ~18th) connects seamlessly with the South China Route (starts ~20th). If you'd rather make one flight count and stay longer, we'll arrange the transition — flight, hotel, transport, everything in between.
+            You can combine the Classic Route and the South China Route. If you'd rather make one flight count and stay longer, we'll arrange the transition — flight, hotel, transport, everything in between.
           </p>
           <p style={{ fontSize: 12, color: "var(--color-text-primary, #1a1a1a)", lineHeight: 1.6, marginBottom: 8 }}>
             <strong>About international flights (not included in trip price):</strong> A Toronto ↔ China round-trip is typically {FLIGHT_ESTIMATE_RANGE} CAD, though this may be higher depending on fuel surcharges and booking timing. We recommend booking early.
           </p>
           <p style={{ fontSize: 11, color: "var(--color-text-tertiary, #999)", lineHeight: 1.5 }}>
-            Classic Route: ${EAST_CHINA_PRICE_CAD.toLocaleString()} &nbsp;·&nbsp; South China Route: ${SOUTH_CHINA_PRICE_CAD.toLocaleString()} &nbsp;·&nbsp; Combo (same month): ${(EAST_CHINA_PRICE_CAD + SOUTH_CHINA_PRICE_CAD).toLocaleString()}
+            Classic Route: ${EAST_CHINA_PRICE_CAD.toLocaleString()} &nbsp;·&nbsp; South China Route: ${SOUTH_CHINA_PRICE_CAD.toLocaleString()} &nbsp;·&nbsp; Combo (same month, including transition logistics): ${COMBO_PRICE_CAD.toLocaleString()}
           </p>
         </div>
 
@@ -772,7 +772,7 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail }) {
           {form.joinedWhatsapp === "Not yet" && (
             <div style={{ marginTop: 8, padding: "10px 14px", background: "rgba(37,211,102,0.06)", border: "1px solid rgba(37,211,102,0.2)", borderRadius: 10 }}>
               <p style={{ fontSize: 12, color: "var(--color-text-primary, #1a1a1a)", lineHeight: 1.5, marginBottom: 6 }}>
-                Join <strong>Explorechina-2026-pre</strong> to get updates, meet other applicants, and ask questions before the trip.
+                Join the <strong>Explore China WhatsApp group</strong> to get updates, meet other applicants, and ask questions before the trip.
               </p>
               <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 600, color: "#25D366", textDecoration: "none" }}>
                 Join WhatsApp Group →
@@ -792,15 +792,15 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail }) {
         let total = 0;
 
         if (hasJulCombo) {
-          const comboPrice = EAST_CHINA_PRICE_CAD + SOUTH_CHINA_PRICE_CAD + COMBO_TRANSITION_FEE_CAD;
-          items.push({ label: "Combo — Classic + South China (July)", price: comboPrice });
+          const comboPrice = COMBO_PRICE_CAD;
+          items.push({ label: `Combo — Classic + South China (${scheduleMonthsLabel})`, price: comboPrice });
           total += comboPrice;
         } else {
           form.trips.forEach(id => {
             const t = TRIP_SCHEDULE.find(s => s.id === id);
             if (t) {
               const p = t.route.includes("Classic") ? EAST_CHINA_PRICE_CAD : SOUTH_CHINA_PRICE_CAD;
-              items.push({ label: `${t.route} (${t.dates})`, price: p });
+              items.push({ label: `${t.route} (${t.dateLabel})`, price: p });
               total += p;
             }
           });
@@ -859,7 +859,7 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail }) {
             E-transfer to:
           </p>
           <div style={{ padding: "8px 12px", background: "var(--color-background-primary, #fff)", border: "1px solid var(--color-border-tertiary, rgba(0,0,0,0.1))", borderRadius: 8, fontFamily: "'Space Mono', monospace", fontSize: 13, fontWeight: 600, color: "var(--color-text-primary, #1a1a1a)", marginBottom: 10 }}>
-            uoft.travelclub@gmail.ca
+            {UTETC_PAYMENT_EMAIL}
           </div>
           <p style={{ fontSize: 12, color: "var(--color-text-primary, #1a1a1a)", lineHeight: 1.6, marginBottom: 8 }}>
             When making your payment, please include in the notes/memo:

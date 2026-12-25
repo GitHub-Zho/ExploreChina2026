@@ -68,8 +68,8 @@ export const applicationProcess = {
     {
       title: 'Pre-departure briefing',
       titleZh: '行前说明会',
-      text: 'One session covering the visa process step by step, the detailed itinerary, SIM/payments/VPN setup, safety guidelines, and insurance.',
-      textZh: '一次讲清：签证流程、详细行程安排、SIM卡/支付/VPN 设置、安全须知与保险信息。',
+      text: 'One session covering the visa process step by step, the detailed itinerary, mobile data, payments and offline maps, safety guidelines, and insurance.',
+      textZh: '一次讲清：签证流程、详细行程安排、手机网络、移动支付和离线地图、安全须知与保险信息。',
     },
     {
       title: 'Paperwork done, then takeoff',

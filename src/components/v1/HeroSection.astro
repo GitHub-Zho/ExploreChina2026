@@ -1,4 +1,5 @@
 ---
+import { SEASON_YEAR } from '../../data/season';
 const { isZh = false } = Astro.props;
 ---
 <section class="hero" aria-label="Hero" id="overview">
@@ -10,8 +11,8 @@ const { isZh = false } = Astro.props;
   <div class="container hero__content">
     <p class="hero__eyebrow">
       {isZh
-        ? <><span>2026 夏季 · 文化系列</span><br/><span class="hero__eyebrow-club">UofT 探索旅行社团</span></>
-        : <><span>Summer 2026 · Culture Series</span><br/><span class="hero__eyebrow-club">UofT Exploration and Travel Club</span></>
+        ? <><span>{SEASON_YEAR} 夏季 · 文化系列</span><br/><span class="hero__eyebrow-club">UofT 探索旅行社团</span></>
+        : <><span>Summer {SEASON_YEAR} · Culture Series</span><br/><span class="hero__eyebrow-club">UofT Exploration and Travel Club</span></>
       }
     </p>
     <h1 class="hero__title">{isZh ? <>探索<br/>中国</> : <>Explore<br/>China</>}</h1>

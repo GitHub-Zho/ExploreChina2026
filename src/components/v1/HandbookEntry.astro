@@ -1,0 +1,53 @@
+---
+import { entryTopics, sources } from '../../data/entry';
+const { isZh = false } = Astro.props;
+const guide = isZh ? '/zh/china-visa-guide' : '/china-visa-guide';
+const topics = entryTopics(isZh);
+---
+<section id={isZh ? 'visa' : 'entry'} class="handbook-section">
+  <h2>{isZh ? '签证与入境' : 'Entry requirements'}</h2>
+  <p>{topics.tourism.answer}</p>
+  <a href={guide}>{isZh ? '查看签证指南与官方公告' : 'Read the visa guide and official notices'} →</a>
+  {(['passport', 'transit', 'visa', 'hongKong'] as const).map(key => (
+    <div class="requirement">
+      <h3><a href={guide + '#' + key}>{topics[key].title} →</a></h3>
+      <p>{topics[key].answer}</p>
+      {key === 'passport' && <p>{topics[key].detail}</p>}
+    </div>
+  ))}
+</section>
+
+<section id="arrival" class="handbook-section">
+  <h2>{isZh ? '入境卡与住宿登记' : 'Arrival card and accommodation'}</h2>
+  {[topics.arrival, topics.registration].map(topic => (
+    <div class="requirement">
+      <h3>{topic.title}</h3>
+      <p>{topic.answer}</p>
+      <p>{topic.detail}</p>
+      {topic.refs.map(ref => <a href={ref.href}>{ref.label} ↗</a>)}
+    </div>
+  ))}
+</section>
+
+<section id="packing" class="handbook-section">
+  <h2>{isZh ? '行李：充电宝能带上飞机吗？' : 'Packing a power bank?'}</h2>
+  <p>{isZh
+    ? '乘坐中国境内航班时，不得携带无 3C 标识、标识不清晰或属于召回型号或批次的充电宝。出发前请向航司核对最新容量与携带要求。'
+    : 'On mainland Chinese domestic flights, power banks with missing or illegible 3C marks and recalled models or batches are prohibited. Check current capacity and carriage rules with your airline before you pack.'}</p>
+  <a href={sources.power}>{isZh ? '中国民航局公告' : 'Civil Aviation Administration of China (Chinese)'} ↗</a>
+</section>
+
+<section id="vpn" class="handbook-section">
+  <h2>{isZh ? '在中国如何保持联系？' : 'Internet and connectivity in China'}</h2>
+  <p>{isZh
+    ? '出发前下载离线地图，保存酒店中文地址、集合地点和团队电话，提前测试微信。部分境外服务可能无法使用，请遵守当地网络服务规定。'
+    : 'Download offline maps and save the hotel address in Chinese, meeting point and team phone number. Test WeChat before flying. Some overseas services may be unavailable. Follow local rules on internet services.'}</p>
+  <a href={sources.network}>{isZh ? '英国政府旅行提示：网络服务' : 'UK travel advice on internet services'} ↗</a>
+</section>
+<style>
+  section { scroll-margin-top: 6rem; }
+  .requirement { border-top: 1px solid #ddd4c7; padding-top: 1rem; margin-top: 1.4rem; }
+  h3 { font-weight: 700; margin-bottom: .45rem; }
+  p + p { margin-top: .4rem; }
+  a { display: inline-block; margin: .6rem 1rem 0 0; color: var(--color-red-dark); font-size: .91rem; text-decoration: underline; text-underline-offset: .2em; }
+</style>

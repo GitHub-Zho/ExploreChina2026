@@ -12,6 +12,15 @@
 // touching any existing trip code.
 // ─────────────────────────────────────────────────────────────
 
+export interface DestinationCard {
+  nameEn: string;
+  nameZh: string;
+  image: string;
+  captionEn: string;
+  captionZh: string;
+  framing?: { objectPosition: string; scale?: string; transformOrigin?: string };
+}
+
 export type TripStatus = 'open' | 'coming-soon' | 'closed';
 
 export interface TripDate {
@@ -155,9 +164,8 @@ export interface TripCardInfo {
 
 /**
  * Fields the ApplyForm needs to render a selectable trip.
- * `scheduleId` is the value submitted to the Google Sheet —
- * never change it for an existing trip or historical rows
- * stop matching.
+ * Keep `scheduleId` stable for selection and combo logic. The submitted
+ * trip summary includes the departure year to distinguish seasons.
  */
 export interface TripFormMeta {
   scheduleId: string;

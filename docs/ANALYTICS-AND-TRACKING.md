@@ -46,7 +46,7 @@ helper 永远存在且安全（provider 未加载时静默跳过），弱模型�
 落地页 URL 带上 UTM 参数，例：
 
 ```
-https://www.explorechina.ca/trips/east-china-2026-summer?utm_source=instagram&utm_medium=paid&utm_campaign=summer2026-east&utm_content=reel-a
+https://www.explorechina.ca/trips/east-china-2027-summer?utm_source=instagram&utm_medium=paid&utm_campaign=summer2027-east&utm_content=reel-a
 ```
 
 Layout 里的内联脚本会在落地时把 utm_source/medium/campaign/content/term
@@ -57,7 +57,7 @@ Layout 里的内联脚本会在落地时把 utm_source/medium/campaign/content/t
 命名约定（保持一致才能聚合分析）：
 - `utm_source`: instagram / youtube / xiaohongshu / wechat
 - `utm_medium`: paid / organic / bio-link
-- `utm_campaign`: `{季节}{年}-{线路}`，如 `summer2026-east`
+- `utm_campaign`: `{季节}{年}-{线路}`，如 `summer2027-east`
 - `utm_content`: 区分素材，如 `reel-a` / `story-b`
 
 ## 表单双写（防丢单）机制

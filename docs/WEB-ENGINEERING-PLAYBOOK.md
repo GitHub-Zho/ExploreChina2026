@@ -183,7 +183,7 @@ npm run build && cp -R dist /tmp/baseline-dist
 - [ ] **转化页的 `<title>` 必须以搜索关键词开头，品牌名放最后**，≤62 字符。
   - 反例（本站曾经的真实状态）：东线页标题就是品牌化的 `Old Souls, New Lights`
     ——搜索引擎从标题里读不到 China/student/trip/Shanghai 任何信号。
-  - 正例：`Shanghai to Beijing: 10-Day China Student Trip 2026 | Explore China`。
+  - 正例：`Shanghai to Beijing: 10-Day China Student Trip 2027 | Explore China`。
   - 实现：标题存在数据对象里（`trip.seo.title`/`titleZh`），页面引用，不散落。
 - [ ] 每页 title 唯一；双语页各写各的（不要机翻对方）。
 

@@ -11,6 +11,7 @@
 // ─────────────────────────────────────────────────────────────
 import type { Trip, CityGuide, ItineraryDay } from '../types';
 import { EAST_CHINA_PRICE_CAD, POLICY } from '../constants';
+import { SEASON_YEAR, summerRoute, summerSchedule } from '../season';
 
 export const eastChinaCityGuides: CityGuide[] = [
   {
@@ -531,9 +532,7 @@ export const eastChinaItinerary: ItineraryDay[] = [
 
 export const eastChinaTrip: Trip = {
   kind: 'trip',
-  id: 'east-china-2026-summer',
-  url: '/trips/east-china-2026-summer',
-  urlZh: '/zh/trips/east-china-2026-summer',
+  ...summerRoute('east-china'),
   title: 'Old Souls, New Lights',
   titleZh: '古韵今潮',
   subtitle:
@@ -555,17 +554,11 @@ export const eastChinaTrip: Trip = {
   priceDisplayZh: `CAD $${EAST_CHINA_PRICE_CAD.toLocaleString()} / 人（不含国际机票）`,
   groupSize: 'Max 20 participants',
   groupSizeZh: '最多 20 人',
-  departureWindow: 'Jul 8, 2026',
-  departureWindowZh: '2026年7月8日',
-  applicationDeadline: 'May 31, 2026',
-  applicationDeadlineZh: '2026年5月31日',
+  ...summerSchedule('07-08', '07-17'),
   summary:
     'Imperial Beijing, classical gardens of Suzhou and Hangzhou, and Shanghai rewriting itself every ten years.',
   summaryZh:
     '帝都北京、江南园林、改写自身的现代上海。',
-  dates: [
-    { label: 'Jul 8 – Jul 17, 2026', labelZh: '2026年7月8日 – 7月17日', start: '2026-07-08', end: '2026-07-17' },
-  ],
   highlights: [
     'Airport arrival support + first-day China essentials setup',
     'A balanced route from iconic landmarks to local student exchange',
@@ -819,9 +812,9 @@ export const eastChinaTrip: Trip = {
     color: '#C47A32',
   },
   seo: {
-    title: 'Shanghai to Beijing: 10-Day China Student Trip 2026 | Explore China',
-    titleZh: '上海·苏州·杭州·北京 10天学生旅行 2026 | 探索中国',
-    description: `2026 summer student trip to China from Canada. 10-day route: Shanghai, Suzhou, Hangzhou, Beijing. Includes accommodation, transport, cultural activities. ~CAD $${EAST_CHINA_PRICE_CAD.toLocaleString()}.`,
-    descriptionZh: '2026 年学生带队中国夏季行程，从加拿大出发，10 天走访上海、苏州、杭州与北京。',
+    title: `Shanghai to Beijing: 10-Day China Student Trip ${SEASON_YEAR} | Explore China`,
+    titleZh: `上海·苏州·杭州·北京 10天学生旅行 ${SEASON_YEAR} | 探索中国`,
+    description: `${SEASON_YEAR} summer student trip to China from Canada. 10-day route: Shanghai, Suzhou, Hangzhou, Beijing. Includes accommodation, transport, cultural activities. ~CAD $${EAST_CHINA_PRICE_CAD.toLocaleString()}.`,
+    descriptionZh: `${SEASON_YEAR} 年学生带队中国夏季行程，从加拿大出发，10 天走访上海、苏州、杭州与北京。`,
   },
 };

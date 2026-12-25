@@ -1,12 +1,16 @@
 ---
+import { SEASON_YEAR } from '../../../data/season';
 import Layout from '../../../layouts/Layout.astro';
-import { getTripById } from '../../../data/registry';
+import { southChinaTrip as trip } from '../../../data/registry';
 import TripRundown from '../../../components/v1/TripRundown.astro';
 import TripPriceBreakdown from '../../../components/v1/TripPriceBreakdown.astro';
 import type { CityGuide, Landmark } from '../../../data/types';
 import { tripJsonLd } from '../../../data/seo';
 
-const trip = getTripById('south-china-2026-summer')!;
+export function getStaticPaths() {
+  return [{ params: { year: String(SEASON_YEAR) } }];
+}
+
 const { itinerary, cityGuides } = trip;
 const faq = trip.faqZh;
 const included = trip.includesZh;
@@ -35,9 +39,9 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
   title={trip.seo.titleZh}
   description={trip.seo.descriptionZh}
   lang="zh"
-  alternateHref="/trips/south-china-2026-summer"
+  alternateHref={trip.url}
   alternateLabel="English"
-  canonical="/zh/trips/south-china-2026-summer"
+  canonical={trip.urlZh}
   ogImage={trip.heroImage}
   structuredData={tripJsonLd(trip, 'zh')}
   darkNav={true}
@@ -200,8 +204,6 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
 
   <TripRundown lang="zh" route="south" />
 
-  <TripPriceBreakdown lang="zh" price={trip.priceCad!} items={trip.priceBreakdown!} />
-
   <section id="itinerary" class="section card tone-sand">
     <h2 class="section-title">十天行程一览</h2>
     <p class="section-sub" style="margin-bottom:2rem;">点击每一天，探索沿途的城市与景点。</p>
@@ -241,6 +243,8 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
       ))}
     </div>
   </section>
+
+  <TripPriceBreakdown lang="zh" price={trip.priceCad!} items={trip.priceBreakdown!} />
 
   <section class="section incl-grid">
     <article class="incl-card incl-card--yes">
@@ -321,7 +325,7 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
         告诉我们一些关于你的信息，以及你感兴趣的行程——我们将在5个工作日内回复。
       </p>
       <p style="color:rgba(255,255,255,0.55); font-size:clamp(0.8rem,1.6vw,0.875rem); line-height:1.7; max-width:420px; margin:0 auto 2rem;">
-        行程在深圳结束——但第10天，参与者也可以选择从香港国际机场离境（约45分钟车程）。报名时告知我们你的偏好即可。
+        行程从厦门出发，在深圳结束。购票前请向我们确认航班安排。<a href="/zh/china-visa-guide">查看中国大陆入境指南 →</a>
       </p>
       <a href="/apply"
         style="display:inline-block; background:var(--color-red,#c8102e); color:#fff; padding:0.9rem 2.5rem; font-size:0.875rem; font-weight:600; letter-spacing:0.08em; text-decoration:none; text-transform:uppercase; transition:background 0.2s;"
