@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // South China Route — the single source of truth for this trip.
-// Cities: Xiamen → Quanzhou → Chaoshan → Shenzhen (+ optional HK departure)
+// Cities: Xiamen → Quanzhou → Chaoshan → Shenzhen
 //
 // Everything the site knows about this trip lives here.
 // The registry (src/data/registry.ts) re-exports it; pages and
@@ -13,7 +13,7 @@
 import type { Trip, CityGuide, ItineraryDay } from '../types';
 import { SOUTH_CHINA_PRICE_CAD, POLICY } from '../constants';
 import { SEASON_YEAR, summerRoute, summerSchedule } from '../season';
-import { tourismEntry, hongKongEntry } from '../entry';
+import { tourismEntry } from '../entry';
 
 export const southChinaItinerary: ItineraryDay[] = [
   {
@@ -76,11 +76,25 @@ export const southChinaItinerary: ItineraryDay[] = [
   },
   {
     day: 'Day 4', dayZh: '第4天',
+    city: 'Quanzhou', cityZh: '泉州',
+    title: 'Quanzhou — maritime Silk Road and everyday life',
+    titleZh: '泉州：海上丝路与古城日常',
+    plan: 'Travel from Xiamen to Quanzhou. Explore West Street, Kaiyuan Temple and Qingjing Mosque, subject to opening hours. Discover how maritime trade brought different faiths and communities together. Overnight in Quanzhou.',
+    planZh: '从厦门前往泉州，探索西街、开元寺和清净寺（视开放时间安排）。了解海上贸易如何让不同信仰与族群在同一座城市相遇。夜宿泉州。',
+    landmarks: [{
+      name: 'Kaiyuan Temple and East Pagoda', nameZh: '开元寺与东塔',
+      image: '/images/places/south-china-tower-forest.jpg',
+      background: 'Quanzhou was a major maritime trading hub during the Song and Yuan dynasties. Its UNESCO-listed monuments document historic trading networks and cultural exchange.',
+      backgroundZh: '泉州是宋元时期重要的海上贸易枢纽，列入世界文化遗产的古城遗迹见证了港口的贸易网络与文化交流。',
+    }],
+  },
+  {
+    day: 'Day 5', dayZh: '第5天',
     city: 'Chaoshan', cityZh: '潮汕',
     title: 'Transfer to Chaozhou — entering the ancient city',
     titleZh: '前往潮州，走进古城',
-    plan: 'High-speed train from Xiamen to Chaozhou (approx. 1.5 hours). Check in, then afternoon exploration of Chaozhou Ancient City: the stone pailou archways, the East Gate Tower, and the old streets lined with Qing-era merchant houses. First Gongfu tea ceremony in the evening.',
-    planZh: '乘高铁从厦门前往潮州（约1.5小时）。入住后下午探索潮州古城：牌坊街、东门楼与清代商业街区。傍晚体验第一次功夫茶。',
+    plan: 'High-speed train from Quanzhou to Chaoshan. Check in, then afternoon exploration of Chaozhou Ancient City: the stone pailou archways, the East Gate Tower, and the old streets lined with Qing-era merchant houses. First Gongfu tea ceremony in the evening.',
+    planZh: '乘高铁从泉州前往潮汕。入住后下午探索潮州古城：牌坊街、东门楼与清代商业街区。傍晚体验第一次功夫茶。',
     landmarks: [
       {
         name: 'Chaozhou Ancient City',
@@ -99,7 +113,7 @@ export const southChinaItinerary: ItineraryDay[] = [
     ],
   },
   {
-    day: 'Day 5', dayZh: '第5天',
+    day: 'Day 6', dayZh: '第6天',
     city: 'Chaoshan', cityZh: '潮汕',
     title: 'Guangji Bridge, Kaiyuan Temple, and the art of slow tea',
     titleZh: '广济桥、开元寺与潮汕茶道',
@@ -123,7 +137,7 @@ export const southChinaItinerary: ItineraryDay[] = [
     ],
   },
   {
-    day: 'Day 6', dayZh: '第6天',
+    day: 'Day 7', dayZh: '第7天',
     city: 'Chaoshan', cityZh: '潮汕',
     title: 'Shantou old bund and transfer prep',
     titleZh: '汕头老埠头与出发前准备',
@@ -134,13 +148,13 @@ export const southChinaItinerary: ItineraryDay[] = [
         name: 'Shantou Old Bund',
         nameZh: '汕头老埠头',
         image: '/images/places/chaoshan-shantou-itin-1.jpg',
-        background: 'Shantou was forced open as a treaty port in 1860 under the Convention of Peking following the Second Opium War. At its peak in the early 20th century, it was one of the busiest ports in southern China, processing the emigration of millions of Teochew-speaking Fujianese to Southeast Asia. The Old Bund waterfront along the Han River estuary preserves the 1920s-era customs house, merchant warehouses, and qilou (covered arcade) commercial streets that defined the treaty port era. The city declined as Hong Kong absorbed regional trade after 1949.',
-        backgroundZh: '汕头于1860年《北京条约》签订后被迫开辟为通商口岸。20世纪初鼎盛时期，这里是华南最繁忙的港口之一，数以百万计的潮州移民从此出发前往东南亚。老埠头沿韩江入海口的岸线保留了1920年代的海关大楼、商行仓库与骑楼商业街，是条约口岸时代的历史见证。1949年后随着香港逐渐承接区域贸易，汕头港逐渐式微。',
+        background: 'Shantou was forced open as a treaty port in 1860 under the Convention of Peking following the Second Opium War. At its peak in the early 20th century, it was one of the busiest ports in southern China, processing the emigration of millions of Teochew-speaking Fujianese to Southeast Asia. The Old Bund waterfront along the Han River estuary preserves the 1920s-era customs house, merchant warehouses, and qilou (covered arcade) commercial streets that defined the treaty port era.',
+        backgroundZh: '汕头于1860年《北京条约》签订后被迫开辟为通商口岸。20世纪初鼎盛时期，这里是华南最繁忙的港口之一，数以百万计的潮州移民从此出发前往东南亚。老埠头沿韩江入海口的岸线保留了1920年代的海关大楼、商行仓库与骑楼商业街，是条约口岸时代的历史见证。',
       },
     ],
   },
   {
-    day: 'Day 7', dayZh: '第7天',
+    day: 'Day 8', dayZh: '第8天',
     city: 'Shenzhen', cityZh: '深圳',
     title: 'Into the city that invented itself',
     titleZh: '抵达深圳，感受速度',
@@ -157,77 +171,38 @@ export const southChinaItinerary: ItineraryDay[] = [
     ],
   },
   {
-    day: 'Day 8', dayZh: '第8天',
+    day: 'Day 9', dayZh: '第9天',
     city: 'Shenzhen', cityZh: '深圳',
-    title: 'Dafen Village, the bay, and creative Shenzhen',
-    titleZh: '大芬油画村、深圳湾与创意城市',
-    plan: "Morning at Dafen Oil Painting Village — the neighborhood that once produced 60% of the world's reproduced oil paintings. Walk through the open studios. Afternoon: Shenzhen Bay Park coastal greenway with skyline views of both Shenzhen and Hong Kong. Evening: free time in the Futian area.",
-    planZh: '上午前往大芬油画村——这里曾产出全球60%的复制油画。开放式工作室可以直接进入参观。下午：深圳湾公园海岸绿道，同时眺望深港两座城市天际线。傍晚自由活动。',
+    title: 'Huaqiangbei, creative Shenzhen and farewell',
+    titleZh: '华强北、创意深圳与结营',
+    plan: "Morning: explore Huaqiangbei electronics markets and observe how hardware moves from components to consumer products. Afternoon: Dafen Oil Painting Village or Shenzhen Bay Park, depending on group pace. Evening: final group meal and reflection.",
+    planZh: '上午探索华强北电子市场，观察电子元件如何成为日常科技产品。下午根据团队节奏安排大芬油画村或深圳湾公园。傍晚结营聚餐与交流。',
     landmarks: [
       {
         name: 'Dafen Oil Painting Village',
         nameZh: '大芬油画村',
         image: '/images/places/shenzhen-dafen-itin-1.jpg',
-        background: "In 1989, a Hong Kong art dealer named Huang Jiang relocated his reproduction painting operation to the Dafen neighbourhood of Shenzhen, hiring local painters to produce oil painting copies at scale. The industry grew rapidly: at its peak, Dafen employed over 8,000 painters and produced an estimated 60% of the world's commercially reproduced oil paintings. Works range from Van Gogh and Monet reproductions to custom portraits and hotel lobby art. The village has since developed a parallel original art scene, with painters who settled here for the reproduction trade and stayed to develop their own practice.",
-        backgroundZh: '1989年，香港艺术商人黄江将其复制油画业务迁至深圳大芬村，雇用本地画师批量生产。产业迅速壮大：鼎盛时期大芬共有8000余名职业画师，据估计产出了全球60%的商业复制油画，从梵高、莫奈名作到定制肖像与酒店装饰画一应俱全。如今村内也发展出了原创艺术生态——许多最初为复制画而来的画师留下来，逐渐开拓出了自己的创作方向。',
+        background: "In 1989, an art dealer named Huang Jiang relocated his reproduction painting operation to the Dafen neighbourhood of Shenzhen, hiring local painters to produce oil painting copies at scale. The industry grew rapidly: at its peak, Dafen employed over 8,000 painters and produced an estimated 60% of the world's commercially reproduced oil paintings. Works range from Van Gogh and Monet reproductions to custom portraits and hotel lobby art. The village has since developed a parallel original art scene, with painters who settled here for the reproduction trade and stayed to develop their own practice.",
+        backgroundZh: '1989年，艺术商人黄江将其复制油画业务迁至深圳大芬村，雇用本地画师批量生产。产业迅速壮大：鼎盛时期大芬共有8000余名职业画师，据估计产出了全球60%的商业复制油画，从梵高、莫奈名作到定制肖像与酒店装饰画一应俱全。如今村内也发展出了原创艺术生态——许多最初为复制画而来的画师留下来，逐渐开拓出了自己的创作方向。',
       },
       {
         name: 'Shenzhen Bay Park',
         nameZh: '深圳湾公园',
         image: '/images/places/shenzhen-bay-itin-1.jpg',
-        background: "Shenzhen Bay Park is a 15-kilometre coastal greenway built on reclaimed land along the bay that separates Shenzhen from Hong Kong's New Territories. On a clear day, the hills of Hong Kong's Lantau Island are visible across the water. The bay is a major stopover point for migratory birds on the East Asian-Australasian Flyway, and the park includes wetland areas that attract flocks of egrets, black-faced spoonbills, and dunlins during migration season. The Deep Bay rail-road crossing visible from the park is one of the border checkpoints between mainland China and Hong Kong.",
-        backgroundZh: '深圳湾公园是一条沿填海地带修建的15公里海滨绿道，隔海与香港新界相望，晴天可见大屿山山影。深圳湾是东亚—澳大利西亚候鸟迁徙路线上的重要中转站，公园内的湿地区域每年吸引白鹭、黑脸琵鹭等珍稀候鸟栖息。从公园眺望可见的深圳湾大桥是深港之间的重要口岸之一。',
-      },
-    ],
-  },
-  {
-    day: 'Day 9', dayZh: '第9天',
-    city: 'Hong Kong', cityZh: '香港',
-    title: 'Cross the border — Kowloon and Temple Street',
-    titleZh: '过境香港，九龙与庙街',
-    plan: 'Morning cross into Hong Kong via MTR Lo Wu / Lok Ma Chau or high-speed rail to West Kowloon (19 minutes). Hotel check-in in Tsim Sha Tsui or Mong Kok. Afternoon: walk Kowloon — the Avenue of Stars, Tsim Sha Tsui waterfront, and Nathan Road. Evening: Temple Street Night Market — fortune tellers, dai pai dong stalls, and old Kowloon energy.',
-    planZh: '上午过境香港（乘高铁至西九龙站仅19分钟）。入住尖沙咀或旺角附近酒店。下午：漫步九龙——星光大道、尖沙咀海旁与弥敦道。傍晚：庙街夜市——算命摊、大排档与旧九龙风情。',
-    landmarks: [
-      {
-        name: 'Tsim Sha Tsui Waterfront',
-        nameZh: '尖沙咀海旁',
-        image: '/images/places/hk-tsim-sha-tsui-1.jpg',
-        background: "The Tsim Sha Tsui waterfront in Kowloon faces the full sweep of Hong Kong Island's financial district across Victoria Harbour. The promenade runs from the old Kowloon-Canton Railway Clock Tower (1915) — the only remaining structure of the colonial-era rail terminus — along the Avenue of Stars. The view from this waterfront is one of the most photographed urban panoramas in the world. The density of the skyline visible from here — over 9,000 high-rise buildings on the island alone — represents the highest concentration of skyscrapers of any city on earth.",
-        backgroundZh: '尖沙咀海旁位于九龙，正对维多利亚港对岸的香港岛金融区。海滨长廊从1915年建成的九广铁路钟楼（殖民时期铁路总站唯一存留的建筑）延伸至星光大道。这片海旁是全球拍摄次数最多的城市全景之一。从这里望去，对岸香港岛密集的天际线中有逾9000栋高层建筑，是地球上摩天楼密度最高的城市地带。',
-      },
-      {
-        name: 'Temple Street Night Market',
-        nameZh: '庙街夜市',
-        image: '/images/places/hk-temple-street-2.jpg',
-        background: "Temple Street in Yau Ma Tei, Kowloon, has operated as a working-class night market since the 1920s. Named for the Tin Hau Temple at its centre, the market runs from late afternoon until well past midnight. Street stalls sell watches, electronics, jade, clothing, and seafood. Cantonese opera performances and fortune tellers — palm readers, face readers, and bird-cage practitioners who train birds to select fortune cards — still occupy the southern section of the street. It is one of Hong Kong's last remaining night markets and one of the most intact examples of the street-level commercial culture the city has largely built over.",
-        backgroundZh: '庙街位于九龙油麻地，自1920年代起便是香港传统的平民夜市。以中段的天后庙命名，每天从傍晚营业至深夜。地摊出售手表、电器、翡翠、成衣与海鲜。粤剧表演与算命摊——看手相、观面相、用训练过的鸟儿挑选签文——至今仍在街道南段延续。这是香港最后留存的夜市之一，也是这座城市大半已被高楼覆盖的街头商业文化最完整的留存。',
+        background: "Shenzhen Bay Park is a 15-kilometre coastal greenway built on reclaimed land along the coast. The bay is a major stopover point for migratory birds on the East Asian-Australasian Flyway, and the park includes wetland areas that attract flocks of egrets, black-faced spoonbills, and dunlins during migration season.",
+        backgroundZh: '深圳湾公园是一条沿填海地带修建的15公里海滨绿道。深圳湾是东亚—澳大利西亚候鸟迁徙路线上的重要中转站，公园内的湿地区域每年吸引白鹭、黑脸琵鹭等珍稀候鸟栖息。',
       },
     ],
   },
   {
     day: 'Day 10', dayZh: '第10天',
-    city: 'Hong Kong', cityZh: '香港',
-    title: 'Victoria Peak, Central, and departure',
-    titleZh: '太平山顶、中环，然后离港',
-    plan: 'Morning: Peak Tram to Victoria Peak for the iconic panorama over both sides of the harbour. Walk through Central and Sheung Wan — PMQ creative hub, Hollywood Road antique dealers, and the narrow Mid-Levels escalator. Afternoon departure transfer to Hong Kong International Airport (HKIA).',
-    planZh: '上午：乘山顶缆车前往太平山顶，俯瞰维多利亚港两岸全景。漫步中环与上环——PMQ创意中心、荷李活道古玩街、半山扶梯。下午前往香港国际机场，结束旅程。',
-    landmarks: [
-      {
-        name: 'Victoria Peak',
-        nameZh: '太平山顶',
-        image: '/images/places/hk-victoria-peak-3.jpg',
-        background: "Victoria Peak is the highest point on Hong Kong Island at 552 metres. During the British colonial period, residence on the Peak was legally restricted to Europeans — a racial zoning policy that persisted until 1947 and shaped the social geography of the city in ways still visible today. The Peak Tram, opened in 1888, is one of the world's oldest funicular railways still in continuous operation. The view from the Peak Galleria encompasses both sides of Victoria Harbour — the full skyline of Hong Kong Island on one side and the Kowloon Peninsula stretching to the northern hills on the other.",
-        backgroundZh: '太平山是香港岛的最高点，海拔552米。英国殖民时期，山顶居住权曾以法律形式限定仅供欧洲人居住——这一种族区隔政策直至1947年才废除，其影响至今仍隐约可见于这座城市的社会地理格局之中。1888年开通的山顶缆车是世界上仍在持续运营的最古老缆索铁路之一。从山顶凌霄阁俯瞰，维多利亚港两岸尽收眼底——一侧是香港岛全景天际线，另一侧是向北延伸至山峦的九龙半岛。',
-      },
-      {
-        name: 'Star Ferry',
-        nameZh: '天星小轮',
-        image: '/images/places/hk-star-ferry-itin-1.jpg',
-        background: "The Star Ferry has crossed Victoria Harbour since 1888, connecting Hong Kong Island to Kowloon. The fare for the lower deck costs less than USD $0.30 — making it one of the world's great cheap urban experiences. The green-and-white double-deck ferries, built in the 1950s through 1970s, remain largely unchanged in design. In 2006, the demolition of the original Star Ferry Pier on the Hong Kong Island side — replaced by reclaimed land — triggered some of the largest heritage protests in the city's post-colonial history. The crossing takes approximately 10 minutes.",
-        backgroundZh: '天星小轮自1888年起穿梭于维多利亚港，连接香港岛与九龙。下层舱位票价不足0.3美元，是全球性价比最高的城市体验之一。现役的绿白双层渡轮建造于1950至70年代，船体设计至今基本未变。2006年，香港岛原天星码头因填海工程被拆除，引发了香港后殖民时代规模最大的历史建筑保育抗议之一。每程约10分钟。',
-      },
-    ],
+    city: 'Shenzhen', cityZh: '深圳',
+    title: 'Farewell from Shenzhen', titleZh: '深圳告别与返程',
+    plan: 'Breakfast, hotel checkout and departure from Shenzhen. Confirm flight timing and airport transfer arrangements with the team before booking.',
+    planZh: '早餐后办理退房，从深圳返程。购票前与团队确认航班时间及送机安排。',
+    landmarks: [],
   },
+
 ];
 
 // ─────────────────────────────────────
@@ -295,6 +270,28 @@ export const southChinaCityGuides: CityGuide[] = [
       titleZh: '沙茶面',
       description: "The definitive Xiamen breakfast: thin noodles in a rich, peanut-and-spice satay broth with your choice of offal, fishcake, or tofu. Not a tourist dish — locals eat this at 7am in the same stalls their grandparents used.",
       descriptionZh: '厦门最具代表性的早餐：细面条浸入浓郁花生沙茶汤底，配上猪杂、鱼丸或豆腐，是本地人从小吃到大、毫不炫耀的日常味道。',
+    },
+  },
+  {
+    city: 'Quanzhou', cityZh: '泉州',
+    heroImage: '/images/places/south-china-tower-forest.jpg',
+    heroAlt: 'Quanzhou East Pagoda above the city',
+    intro: 'Quanzhou is a maritime city whose streets tell the story of trade, migration and cultural exchange.',
+    introZh: '泉州是一座海港古城，街巷里藏着贸易、迁徙与文化交流的故事。',
+    context: 'The UNESCO-listed heritage of Quanzhou documents a major Song–Yuan maritime trading hub, including religious buildings, historic docks and transport infrastructure.',
+    contextZh: '泉州世界文化遗产见证了宋元海上贸易的繁荣：宗教建筑、古码头和交通遗迹共同呈现当时的港口网络。',
+    feeling: 'Walk the old streets and notice how different traditions coexist in the same neighbourhood; stop for local snacks rather than rushing between monuments.',
+    feelingZh: '漫步老街，观察不同传统如何共处于同一街区，停下来尝尝当地小吃，而不是匆匆打卡。',
+    explore: [{
+      title: 'Kaiyuan Temple and East Pagoda', titleZh: '开元寺与东塔',
+      image: '/images/places/south-china-tower-forest.jpg',
+      description: 'A landmark of Quanzhou’s historic cityscape and religious heritage.',
+      descriptionZh: '泉州古城的代表性地标，展现当地宗教与建筑遗产。',
+    }],
+    foodHighlight: {
+      title: 'Southern Fujian street food', titleZh: '闽南街头小吃',
+      description: 'Explore the local snack stalls and compare the flavours of Quanzhou with Xiamen.',
+      descriptionZh: '逛逛当地小吃摊，比较泉州与厦门的不同闽南风味。',
     },
   },
   {
@@ -368,8 +365,8 @@ export const southChinaCityGuides: CityGuide[] = [
     introZh: '1980年，深圳还是一个3万人的渔村。如今它有1700万居民。这40年从零开始的城市冲刺是深圳的核心事实——写在建筑上（从不假装古老）、写在居民脸上（来自五湖四海）、写在整座城市仍在证明自己的那股劲儿上。',
     context: "Shenzhen was China's first Special Economic Zone, created by Deng Xiaoping's signature in 1980. Its growth rate — 58% annual GDP growth in its early years — is unmatched in urban history. The city effectively has no \"old Shenzhen\" identity: everyone is from somewhere else, the oldest buildings are from the 1980s, and the unofficial slogan is \"come to Shenzhen, become someone.\" It is also China's youngest major city demographically, with a median age under 33.",
     contextZh: '深圳是中国第一个经济特区，1980年经邓小平批准成立，早年GDP年增长率高达58%，在城市史上无出其右。这座城市实际上没有"老深圳人"——所有人都来自别处，最老的建筑也不过是上世纪80年代，非官方口号是"来了就是深圳人"。深圳也是中国人口最年轻的一线城市，中位年龄不到33岁。',
-    feeling: "Shenzhen at night is where you understand it. The bar districts along Hou Hai and Sea World are full of people in their 20s who moved here from every province, determined to build something. The rooftops look out over a bay with Hong Kong's lights on the other side. There's an ambition in the air that isn't aggressive — it's more like collective optimism, still warm from the original belief that this experiment would work.",
-    feelingZh: '深圳的夜晚才让你真正理解这座城市。后海和海上世界的酒吧区里全是二十几岁、从各省奔来此地的年轻人，每个人都在搭建什么。从屋顶望出去，对岸就是香港的灯火。空气里有一种进取心——不是咄咄逼人，更像是集体乐观，还带着当年"这个实验会成功"的原初热度。',
+    feeling: "Shenzhen at night is where you understand it. The bar districts along Hou Hai and Sea World are full of people in their 20s who moved here from every province, determined to build something. The rooftops look out over the lights reflecting on the bay. There's an ambition in the air that isn't aggressive — it's more like collective optimism, still warm from the original belief that this experiment would work.",
+    feelingZh: '深圳的夜晚才让你真正理解这座城市。后海和海上世界的酒吧区里全是二十几岁、从各省奔来此地的年轻人，每个人都在搭建什么。从屋顶望出去，湾区灯火映照水面。空气里有一种进取心——不是咄咄逼人，更像是集体乐观，还带着当年"这个实验会成功"的原初热度。',
     explore: [
       {
         title: 'Dafen Oil Painting Village',
@@ -389,8 +386,8 @@ export const southChinaCityGuides: CityGuide[] = [
         title: 'Shenzhen Bay Park',
         titleZh: '深圳湾公园',
         image: '/images/places/shenzhen-bay-park-1.jpg',
-        description: "A 15-kilometer coastal greenway running along the bay, with views of the Shenzhen skyline on one side and Hong Kong's mountains on the other — popular with cyclists, families, and the after-work crowd watching the sunset.",
-        descriptionZh: '沿海湾延伸的15公里绿道，一侧是深圳天际线，另一侧是香港的山脉。骑行者、家庭与下班族在此汇聚，共赏夕阳入海。',
+        description: "A 15-kilometer coastal greenway running along the bay, with views of the Shenzhen skyline and the water — popular with cyclists, families, and the after-work crowd watching the sunset.",
+        descriptionZh: '沿海湾延伸的15公里绿道，可眺望深圳天际线与海湾。骑行者、家庭与下班族在此汇聚，共赏夕阳入海。',
       },
       {
         title: 'Hou Hai Bar District',
@@ -416,73 +413,12 @@ export const southChinaCityGuides: CityGuide[] = [
     ],
     foodHighlight: {
       title: 'Cantonese Breakfast (Yum Cha)',
-      titleZh: '港式早茶',
-      description: "Shenzhen is close enough to Hong Kong and Guangdong that yum cha here is the real thing: bamboo steamers of har gow and char siu bao, loud teahouses, and the ritual of pouring tea for your elders before yourself. Sunday morning dim sum is a full two-hour event.",
-      descriptionZh: '深圳与港粤接壤，这里的早茶是货真价实的：虾饺、叉烧包叠摞于竹笼，茶楼嘈杂热闹，先为长辈斟茶是刻入骨髓的礼节。周日上午的饮茶轻轻松松耗去两小时。',
+      titleZh: '广式早茶',
+      description: "Shenzhen's Cantonese dim sum culture is alive in its teahouses: bamboo steamers of har gow and char siu bao, loud teahouses, and the ritual of pouring tea for your elders before yourself. Sunday morning dim sum is a full two-hour event.",
+      descriptionZh: '深圳的广式早茶文化在茶楼里鲜活延续：虾饺、叉烧包叠摞于竹笼，茶楼嘈杂热闹，先为长辈斟茶是刻入骨髓的礼节。周日上午的饮茶轻轻松松耗去两小时。',
     },
   },
-  {
-    city: 'Hong Kong',
-    cityZh: '香港',
-    heroImage: '/images/places/hongkong-hero-1.jpg',
-    heroAlt: 'Hong Kong Victoria Harbour skyline at night',
-    intro: "Hong Kong is the place where East and West stopped being metaphors and became actual streets, food stalls, and legal systems. 156 years of British rule layered onto Cantonese civilization didn't erase either — it created something genuinely new, which is what makes it impossible to fully describe and worth seeing for yourself.",
-    introZh: '香港是东西方不再是比喻、而是真实街道、食档与法律体系的地方。156年英国管治叠加在粤语文明之上，没有消除任何一方——而是催生出了真正新颖的东西。这正是它难以言说、却值得亲眼目睹的原因。',
-    context: "Hong Kong was ceded to Britain in 1842 after the First Opium War, and returned to China in 1997 under a \"one country, two systems\" arrangement guaranteed until 2047. The result is a city with its own legal system, currency, immigration controls, and a Cantonese-speaking identity that is distinct from mainland China. It is also one of the world's densest urban environments: 7.5 million people on 1,100 square kilometers, with 40% of the land protected as country parks.",
-    contextZh: '香港于1842年第一次鸦片战争后割让予英国，1997年以"一国两制"方式回归，该安排保证至2047年。这座城市由此拥有独立的法律体系、货币、出入境管制，以及有别于中国大陆的粤语文化认同。香港也是全球人口密度最高的城市之一：750万人居于1100平方公里之上，其中40%的土地受保护为郊野公园。',
-    feeling: "Hong Kong moves faster than any city I know, and somehow also slower — a dai pai dong aunty assembles your egg tart with the unhurried precision of a person who has done it 200,000 times. The tram creaks up Garden Road. The star ferry horn echoes off the towers. In Sham Shui Po, you can still find rolls of fabric and components from a different era. The city is layered, dense, and entirely real.",
-    feelingZh: '香港比任何我知道的城市都跑得更快，但又莫名地更慢——大排档的阿姨以一种做了20万次才有的从容手法装好一个蛋挞。叮叮车沿花园道吱呀作响。天星小轮的汽笛声在高楼之间回荡。在深水埗，你仍能找到来自另一个时代的布料卷与零件。这座城市密不透风，层次丰富，而且完全真实。',
-    explore: [
-      {
-        title: 'Victoria Peak',
-        titleZh: '太平山顶',
-        image: '/images/places/hk-victoria-peak-1.jpg',
-        description: "The 552-meter summit above Central, reached by the historic Peak Tram since 1888. The panoramic view over Victoria Harbour — towers on both sides, the harbor in between — is the most reproduced image of Hong Kong, and still worth the queue.",
-        descriptionZh: '中环上方552米的山顶，自1888年起由历史悠久的山顶缆车连接。俯瞰维多利亚港的全景——两岸高楼，海港居中——是香港最经典的影像，排队也值得。',
-      },
-      {
-        title: 'Temple Street Night Market',
-        titleZh: '庙街夜市',
-        image: '/images/places/hk-temple-street-2.jpg',
-        description: 'Old Kowloon compressed into six blocks: fortune tellers with laminated cards, dai pai dong seafood stalls, Cantonese opera performances in the public squares, and the humid energy of a thousand people all doing something at once.',
-        descriptionZh: '旧九龙压缩进六个街区：塑封卡片的算命摊、海鲜大排档、广场上的粤剧表演，以及一千人同时做不同事情的湿热能量。',
-      },
-      {
-        title: 'Sham Shui Po',
-        titleZh: '深水埗',
-        image: '/images/places/hk-sham-shui-po-1.jpg',
-        description: "Hong Kong's densest working-class neighborhood, where electronics component markets, fabric wholesalers, and old-style cha chaan tengs are packed into the same blocks. The antidote to the tourist version of Hong Kong.",
-        descriptionZh: '香港最密集的平民社区，电子零件市场、布料批发商与旧式茶餐厅挤在同一个街区。是旅游版香港的解毒剂。',
-      },
-      {
-        title: 'Star Ferry and Victoria Harbour',
-        titleZh: '天星小轮与维多利亚港',
-        image: '/images/places/hk-star-ferry-1.jpg',
-        description: 'The seven-minute cross-harbour ferry that has connected Kowloon to Hong Kong Island since 1888 — the HKD $2.70 fare is the best value view in Asia. The harbour is the reason the city exists.',
-        descriptionZh: '自1888年以来连接九龙与港岛的七分钟渡轮——2.7港元的船票是亚洲性价比最高的观景票。这片海港，正是这座城市存在的理由。',
-      },
-      {
-        title: 'Tai O Fishing Village',
-        titleZh: '大澳渔村',
-        image: '/images/places/hk-tai-o-1.jpg',
-        description: "A stilt-house fishing community on Lantau Island that has largely resisted development — the Hong Kong that existed before the towers, where the shrimp paste still dries on wooden racks over tidal water.",
-        descriptionZh: '大屿山上的棚屋渔村，基本抵御了城市化浪潮——高楼林立之前的香港样貌，虾膏至今仍在潮水上方的木架上晾晒。',
-      },
-      {
-        title: 'PMQ and Sheung Wan',
-        titleZh: 'PMQ与上环',
-        image: '/images/places/hk-pmq-1.jpg',
-        description: 'A former police married quarters converted into a creative hub in Central-West, surrounded by the antique dealers of Hollywood Road, the dried seafood wholesalers of Wing Lok Street, and the Man Mo Temple at the end of the block.',
-        descriptionZh: '昔日警察已婚宿舍改建的创意园，毗邻荷李活道的古玩商、永乐街的海味批发商，以及街尾的文武庙——上环的气质在此汇聚。',
-      },
-    ],
-    foodHighlight: {
-      title: 'Hong Kong Milk Tea (Silk Stocking Tea)',
-      titleZh: '港式丝袜奶茶',
-      description: 'Brewed through a stocking-like filter with multiple rounds of Ceylon tea blended for bitterness, then cut with evaporated milk — the definitive Hong Kong beverage. A cha chaan teng aunty will make you a better cup than any café.',
-      descriptionZh: '以丝袜状滤网多次冲泡拼配锡兰红茶，再以淡奶调和——这是香港最具代表性的饮品。茶餐厅阿姨冲的一杯，胜过任何精品咖啡馆。',
-    },
-  },
+
 ];
 
 // ─────────────────────────────────────
@@ -501,9 +437,9 @@ export const southChinaTrip: Trip = {
   title: 'Nanyang & Beyond',
   titleZh: '只此南洋',
   subtitle:
-    "A coastal and urban South China route — Xiamen's sea-worn colonial lanes, Chaoshan's ancient Teochew rituals, Shenzhen's speed-built ambition, and Hong Kong's layered East-West intensity. Four cities, four completely different registers of what China can be.",
+    "A coastal and urban South China route — Xiamen's sea-worn colonial lanes, Quanzhou's maritime heritage, Chaoshan's ancient Teochew rituals, and Shenzhen's speed-built ambition. Four cities, four completely different registers of what China can be.",
   subtitleZh:
-    '从厦门的闽南海岸气息、潮汕沉淀千年的茶道与古城，到深圳的速度与创意，再到香港的东西交融——这条路线带你见证中国南方最多元的四种面貌。',
+    '从厦门的闽南海岸气息、泉州的海上丝路、潮汕沉淀千年的茶道与古城，到深圳的速度与创意——这条路线带你见证中国南方最多元的四种面貌。',
   routeName: 'Xiamen → Quanzhou → Chaoshan → Shenzhen',
   routeNameZh: '厦门 → 泉州 → 潮汕 → 深圳',
   status: 'open',
@@ -511,9 +447,9 @@ export const southChinaTrip: Trip = {
   heroImageAlt: 'Quanzhou East Pagoda above city trees',
   heroImageAltZh: '泉州东塔俯瞰城市',
   tagline:
-    "Coastal nostalgia, ancient Teochew civilization, China's fastest-growing city, and a harbour skyline that belongs to no easy category.",
+    "Coastal nostalgia, maritime Silk Road heritage, ancient Teochew culture, and Shenzhen's technology-driven energy.",
   taglineZh:
-    '海边的南洋气息、两千年潮州文明、中国建城速度最快的城市，还有那片说不清属于哪里的维多利亚港。',
+    '海边的南洋气息、泉州海上丝路、两千年潮州文明，以及深圳的科技与创新活力。',
   duration: '10 days',
   durationZh: '10天',
   priceCad: SOUTH_CHINA_PRICE_CAD,
@@ -528,23 +464,22 @@ export const southChinaTrip: Trip = {
     '泉州曾是全球最繁忙的港口。潮州将功夫茶与祭祖礼仪完整保存了千年。厦门望着祖先渡过的那片海。深圳在同一片海岸线上，四十年建起了一座新城。',
   highlights: [
     "Xiamen's colonial Gulangyu Island — 13 former consulates, no cars",
+    'Quanzhou’s maritime Silk Road heritage and diverse faiths',
     'Ancient Chaozhou city and Gongfu tea ceremony',
     'Shantou, the original Teochew diaspora port city',
     'Shenzhen — from fishing village to global tech hub in 40 years',
-    "Hong Kong harbour skyline and East-West urban intensity",
   ],
   highlightsZh: [
     '厦门鼓浪屿——13国领事馆旧址，无机动车小岛',
+    '泉州海上丝路遗产与多元信仰',
     '潮州古城与功夫茶道',
     '汕头——最初的潮汕移民出洋港口城市',
     '深圳——40年从渔村到全球科技中心',
-    '香港维多利亚港与东西交融的城市张力',
   ],
   includes: [
     '4–5 star hotel accommodation in a shared twin-room setup',
-    'In-China transportation for the full route (trains, ferries, border crossing logistics)',
+    'In-China transportation for the full route (trains, ferries and local transfers)',
     'Core attraction tickets and selected group experiences',
-    'Hong Kong–Shenzhen border crossing coordination and briefing',
     'Organizer coordination and on-the-ground support throughout',
     'Language support during logistics-heavy and key cultural moments',
     'Pre-departure setup guide for payments, SIM, and arrival readiness',
@@ -552,24 +487,21 @@ export const southChinaTrip: Trip = {
   ],
   includesZh: [
     '4–5星酒店住宿（默认双人间）',
-    '全程境内交通（高铁、轮渡、深港过境物流协调）',
+    '全程境内交通（高铁、轮渡及市内交通）',
     '核心景点门票与指定团体活动',
-    '深港过境协调与行前说明',
     '全程组织协调与在地执行支持',
     '在关键物流与文化场景中的语言支持',
     '报名确认后的支付、网络与入境准备指南',
     '团队WhatsApp群与行前说明会',
   ],
   excludes: [
-    'International flights to Xiamen and from Hong Kong',
-    'Hong Kong hotel (nights in HK are not included — participants arrange independently or we can assist)',
+    'International flights to Xiamen and from Shenzhen',
     'Travel insurance and personal medical expenses',
     'Visa-related costs if policy changes before departure',
     'Optional room upgrades, personal shopping, and nightlife spending',
   ],
   excludesZh: [
-    '往返国际机票（进出厦门/香港）',
-    '香港住宿（港方住宿需自行安排，可提供建议）',
+    '往返国际机票（厦门入境、深圳返程）',
     '旅行保险与个人医疗支出',
     '如政策变化产生的签证相关费用',
     '单房升级、个人购物与娱乐消费',
@@ -577,19 +509,19 @@ export const southChinaTrip: Trip = {
   faq: [
     {
       q: 'Do Canadians need a visa for this route?',
-      a: `${tourismEntry.text} ${hongKongEntry.text} We will send a full visa briefing after you register.`,
+      a: `${tourismEntry.text} We will send a full visa briefing after you register.`,
     },
     {
-      q: 'How does the Shenzhen–Hong Kong border crossing work?',
-      a: "The proposed crossing is by high-speed rail from Shenzhen to Hong Kong West Kowloon. Confirm your travel documents and departure airport with us before booking. Hong Kong accommodation is not included.",
+      q: 'Where does the route end?',
+      a: "The route ends in Shenzhen. Confirm your flight and airport transfer arrangements with us before booking.",
     },
     {
       q: `What's included in the CAD $${SOUTH_CHINA_PRICE_CAD.toLocaleString()}?`,
-      a: 'The price covers hotels for the mainland China portion of the route (Xiamen, Chaoshan, Shenzhen), all in-China transportation, core attraction tickets, and organizer support throughout. Hong Kong accommodation is arranged independently — we provide vetted recommendations.',
+      a: 'The price covers accommodation throughout the planned mainland route (Xiamen, Quanzhou, Chaoshan and Shenzhen), in-China transportation, core attraction tickets, and organizer support.',
     },
     {
       q: 'Is Chaoshan accessible for non-Chinese speakers?',
-      a: "Chaozhou and Shantou are off the usual tourist trail, which means English is less common than in Xiamen or Hong Kong. This is part of what makes the visit genuine. We provide language support for all key logistics — ordering, transport, check-in — and the experience is entirely doable.",
+      a: "Chaozhou and Shantou are off the usual tourist trail, which means English is less common than in Xiamen or Shenzhen. This is part of what makes the visit genuine. We provide language support for all key logistics — ordering, transport, check-in — and the experience is entirely doable.",
     },
     {
       q: 'How physically demanding is the route?',
@@ -597,7 +529,7 @@ export const southChinaTrip: Trip = {
     },
     {
       q: 'Can I handle dietary restrictions on this route?',
-      a: "Yes. Fujian, Guangdong, and Hong Kong food cultures are all highly varied and accommodate most needs. Vegetarian options are readily available in Buddhist temple areas (South Putuo, Kaiyuan Temple). Halal options exist in larger cities. Let us know your requirements after registering and we will prepare accordingly.",
+      a: "Yes. Fujian and Guangdong food cultures are all highly varied and accommodate most needs. Vegetarian options are readily available in Buddhist temple areas (South Putuo, Kaiyuan Temple). Halal options exist in larger cities. Let us know your requirements after registering and we will prepare accordingly.",
     },
     {
       q: 'What is the group size and who else will be on this trip?',
@@ -615,19 +547,19 @@ export const southChinaTrip: Trip = {
   faqZh: [
     {
       q: '加拿大公民参加此行程需要签证吗？',
-      a: `${tourismEntry.textZh}${hongKongEntry.textZh}报名确认后我们将发送完整的签证说明文件。`,
+      a: `${tourismEntry.textZh}报名确认后我们将发送完整的签证说明文件。`,
     },
     {
-      q: '深圳到香港如何过境？',
-      a: '计划从深圳乘高铁前往香港西九龙站。购票前请核实出行证件及返程机场。费用不含香港住宿。',
+      q: '行程在哪里结束？',
+      a: '行程在深圳结束。购票前请与团队确认航班与送机安排。',
     },
     {
       q: `CAD $${SOUTH_CHINA_PRICE_CAD.toLocaleString()}包含哪些内容？`,
-      a: '价格涵盖大陆段（厦门、潮汕、深圳）住宿、全程境内交通、核心景点门票以及全程组织协调。香港住宿需自行安排，我们会提供经过筛选的酒店推荐。',
+      a: '价格涵盖计划内厦门、泉州、潮汕、深圳全程住宿、境内交通、核心景点门票以及全程组织协调。',
     },
     {
       q: '不会中文，去潮汕没问题吗？',
-      a: '潮州和汕头不在常规旅游线路上，英语普及率低于厦门或香港——这正是这一段体验真实的原因之一。我们为所有关键环节（点餐、交通、入住）提供语言支持，整个行程完全可以顺利完成。',
+      a: '潮州和汕头不在常规旅游线路上，英语普及率低于厦门或深圳——这正是这一段体验真实的原因之一。我们为所有关键环节（点餐、交通、入住）提供语言支持，整个行程完全可以顺利完成。',
     },
     {
       q: '行程的体力要求如何？',
@@ -635,7 +567,7 @@ export const southChinaTrip: Trip = {
     },
     {
       q: '有饮食限制可以吗？',
-      a: '没问题。闽南、广东和香港饮食文化多样，能够满足大多数需求。素食选择在佛教场所附近（南普陀寺、开元寺）尤为丰富，大城市有清真餐厅。报名后请告知饮食需求，我们会提前做好安排。',
+      a: '没问题。闽南和广东饮食文化多样，能够满足大多数需求。素食选择在佛教场所附近（南普陀寺、开元寺）尤为丰富，大城市有清真餐厅。报名后请告知饮食需求，我们会提前做好安排。',
     },
     {
       q: '团队规模如何？同行者是什么背景？',
@@ -661,14 +593,7 @@ export const southChinaTrip: Trip = {
       note: 'The clearest explanation of how Shenzhen went from fishing village to megacity in 40 years — essential context before you arrive.',
       noteZh: '最清晰的深圳崛起叙事：40年从渔村到超级城市的完整逻辑——抵达前必看的背景知识。',
     },
-    {
-      title: 'How 156 years of British rule shaped Hong Kong',
-      titleZh: '香港：地球上独一无二的地方',
-      creator: 'Vox / Johnny Harris',
-      url: 'https://www.youtube.com/watch?v=StW7oGSR_Mg',
-      note: "A deep-dive into Hong Kong's identity — what makes it genuinely different from both mainland China and the West, and why that matters.",
-      noteZh: '深度解析香港的身份认同——是什么让它真正有别于中国大陆与西方世界，以及这种差异的意义。',
-    },
+
   ],
   itinerary: southChinaItinerary,
   cityGuides: southChinaCityGuides,
@@ -704,10 +629,10 @@ export const southChinaTrip: Trip = {
         { src: '/images/places/chaoshan-paifang-street-1.jpg', alt: '潮州牌坊街古石牌楼', caption: '潮汕从未让现代化改变的那条牌坊街' },
         { src: 'https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=600&q=80', alt: '潮汕牛肉火锅', caption: '刚从市场送来的鲜牛肉，涮进清汤里' },
         { src: 'https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=600&q=80', alt: '深圳现代天际线', caption: '三十年前的渔村，如今住着一千七百万人' },
-        { src: 'https://images.unsplash.com/photo-1536240478700-b869ad10e128?auto=format&fit=crop&w=600&q=80', alt: '香港维多利亚港天星小轮', caption: '十一分钟的渡轮，两座截然不同的城市' },
+        { src: '/images/places/south-china-tower-forest.jpg', alt: '泉州开元寺东塔', caption: '宋元海上丝路留下的古城地标' },
       ],
       [
-        { src: 'https://images.unsplash.com/photo-1536240478700-b869ad10e128?auto=format&fit=crop&w=600&q=80', alt: '香港维多利亚港天星小轮', caption: '十一分钟的渡轮，两座截然不同的城市' },
+        { src: '/images/places/south-china-tower-forest.jpg', alt: '泉州开元寺东塔', caption: '宋元海上丝路留下的古城地标' },
         { src: 'https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=600&q=80', alt: '深圳现代天际线', caption: '三十年前的渔村，如今住着一千七百万人' },
         { src: 'https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=600&q=80', alt: '潮汕牛肉火锅', caption: '刚从市场送来的鲜牛肉，涮进清汤里' },
         { src: '/images/places/chaoshan-paifang-street-1.jpg', alt: '潮州牌坊街古石牌楼', caption: '潮汕从未让现代化改变的那条牌坊街' },
@@ -717,8 +642,8 @@ export const southChinaTrip: Trip = {
     ],
   },
   routeIntro: {
-    headline: 'Four cities. Four different Chinas.',
-    headlineZh: '四座城市。四种截然不同的中国。',
+    headline: 'Four stops. Four different Chinas.',
+    headlineZh: '四站旅程。四种截然不同的中国。',
     body: "The South China Route moves through the coast that the world's Chinatowns came from. Xiamen's sea-worn lanes and diaspora nostalgia, Quanzhou — once the world's busiest port — where Mazu temples and stone mosques stand on the same street, Chaoshan's ancient Teochew civilization still running on tea and beef and thousand-year-old rituals, and Shenzhen: forty years old, seventeen million people, still figuring out what it is.",
     bodyZh: '华南线路穿越的，是世界各地唐人街的出发地：厦门的海风与闽南离散情结、泉州——曾经的全球第一大港——妈祖庙与古清真寺并肩而立的地方、潮汕沉积千年的潮州文明，以及深圳，四十年在同一片海岸线上建起了一座一千七百万人的城市。',
     colophonHtml: '10 days &nbsp;&middot;&nbsp; Xiamen &middot; Quanzhou &middot; Chaoshan &middot; Shenzhen',
@@ -769,8 +694,8 @@ export const southChinaTrip: Trip = {
       '这是世界各地唐人街的出发地。如果你认识任何一个海外华人，他们的家族很可能从这里出发。',
     duration: '10 Days',
     durationZh: '10 天',
-    cities: '4 Cities',
-    citiesZh: '4 座城市',
+    cities: '4 Stops',
+    citiesZh: '4 站',
     sealChar: '侨',
     arcTitle: 'The Diaspora Coast',
     arcTitleZh: '侨 · 离散海岸',
@@ -781,7 +706,7 @@ export const southChinaTrip: Trip = {
     scheduleId: 'south-jul',
     formLabel: 'South China Route',
     arrive: 'Xiamen',
-    depart: 'Shenzhen / Hong Kong',
+    depart: 'Shenzhen',
     color: '#2E8B57',
   },
   seo: {
