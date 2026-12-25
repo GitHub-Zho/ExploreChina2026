@@ -6,8 +6,9 @@
     "dev": "astro dev",
     "quality": "node scripts/quality-gate.mjs",
     "check": "astro check",
-    "build": "npm run quality && npm run check && astro build && npm run test:entry",
+    "build": "npm run quality && npm run check && astro build && npm run test:entry && npm run test:visuals",
     "test:entry": "node --test scripts/entry.test.mjs",
+    "test:visuals": "node --test scripts/trip-visuals.test.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

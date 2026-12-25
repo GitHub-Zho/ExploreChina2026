@@ -113,9 +113,24 @@ export interface HighlightStrip {
   zh: HighlightCard[][];
 }
 
+/** Editorial photography: bilingual description, source and author kept with the asset. */
+export interface EditorialPhoto {
+  src: string;
+  alt: string;
+  altZh: string;
+  credit: string;
+  sourceUrl: string;
+  position?: string;
+}
+
+export type ExperiencePhotoKey = 'eat' | 'see' | 'try' | 'goOut';
+
 export interface RouteIntroPanel {
   city: string;
   cityZh: string;
+  tagline?: string;
+  taglineZh?: string;
+  photo?: EditorialPhoto;
   prose: string;
   proseZh: string;
 }
@@ -238,6 +253,7 @@ export interface Trip {
   /** null until the trip has a detail page. */
   highlightStrip: HighlightStrip | null;
   routeIntro: RouteIntro | null;
+  experiencePhotos?: Partial<Record<ExperiencePhotoKey, EditorialPhoto>>;
   priceBreakdown: PriceBreakdownItem[] | null;
   card: TripCardInfo;
   /** null = not selectable in the apply form yet. */

@@ -40,3 +40,10 @@ Owner confirmed July 20–29 is ten days: Xiamen → Quanzhou → Chaoshan (Chao
 
 ## 2026-12-25 — Trip detail hierarchy
 Owner requested that detailed price breakdown appear after the ten-day itinerary; all four open route templates now retain the compact hero price but place the unchanged breakdown just before included/excluded information. No changes to prices, itinerary, imagery, form or production. Local build passed and generated EN/ZH route pages verified order and prices. Visual experience chapter options remain under discussion.
+
+## 2026-12-25 — East China editorial pilot
+- Owner approved releasing the preceding test version to main. Main is at 21c77da, Vercel production deployment confirmed Ready. This subsequent pilot stays on test only.
+- Preserve the signature route intro and ten-day itinerary, price and application facts. Four manual accessible city tabs now switch a concise bilingual city identity, descriptive text and atmospheric real photograph together. The previous timed rotation was removed for East so readers control how long they read.
+- The four existing experience categories now each have one representative photograph, rather than illustrating every itinerary item. The hot-spring experience already described in the arrival itinerary is also surfaced. Photos and localized descriptions are sourced from the existing trip data. South layout remains unchanged pending review.
+- Eight newly sourced editorial photos plus one replacement for the watermarked garden strip photo; original creators and source URLs in docs/IMAGE-CREDITS.md and city/experience credits. No synthetic photos or claimed participant images.
+- Initial full build passed, 57 Astro files checked, 0 errors/0 warnings, 21 pages built and 3/3 existing tests. Added two bilingual route visual structure checks to the build.

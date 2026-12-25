@@ -1,5 +1,12 @@
 ---
-const { lang = 'en', route = 'east' } = Astro.props;
+import type { EditorialPhoto, ExperiencePhotoKey } from '../../data/types';
+interface Props {
+  lang?: 'en' | 'zh';
+  route?: 'east' | 'south';
+  photos?: Partial<Record<ExperiencePhotoKey, EditorialPhoto>>;
+}
+const { lang = 'en', route = 'east', photos } = Astro.props;
+const photoKeys: ExperiencePhotoKey[] = ['eat', 'see', 'try', 'goOut'];
 const zh = lang === 'zh';
 const isSouth = route === 'south';
 
@@ -34,7 +41,7 @@ const eastColumnsZh = [
     cat: '玩',
     bg: '玩',
     tagline: '只有在这里才能体验的事',
-    items: ['高铁（时速350公里）', '逛电车展厅——一堆你从没听过的国产品牌', '茶道体验', '扎染手工艺', '汉服穿着', '中医体验（正骨、针灸——如果你敢的话）'],
+    items: ['高铁（时速350公里）', '温泉泡汤', '逛电车展厅——一堆你从没听过的国产品牌', '茶道体验', '扎染手工艺', '汉服穿着', '中医体验（正骨、针灸——如果你敢的话）'],
     more: '更多待定',
   },
   {
@@ -65,7 +72,7 @@ const eastColumnsEn = [
     cat: 'Try',
     bg: 'T',
     tagline: 'Things you can only do here.',
-    items: ['High-speed rail — 350 km/h', "EV showroom crawl — every brand you've never heard of", 'Tea ceremony', 'Hand tie-dye (zha ran)', 'Hanfu dress-up', 'TCM — bone-setting & acupuncture if you dare'],
+    items: ['High-speed rail — 350 km/h', 'Hot spring soak', "EV showroom crawl — every brand you've never heard of", 'Tea ceremony', 'Hand tie-dye (zha ran)', 'Hanfu dress-up', 'TCM — bone-setting & acupuncture if you dare'],
     more: 'More to be announced',
   },
   {
@@ -173,9 +180,17 @@ const columns = zh
     </div>
 
     <div class="trip-rundown__grid">
-      {columns.map((col) => (
+      {columns.map((col, i) => {
+        const photo = photos?.[photoKeys[i]];
+        return (
         <div class="trip-rundown__col">
           <span class="trip-rundown__bg-word" aria-hidden="true">{col.bg}</span>
+          {photo && (
+            <figure class="trip-rundown__photo">
+              <img src={photo.src} alt={zh ? photo.altZh : photo.alt} loading="lazy" decoding="async" style={{ objectPosition: photo.position || 'center' }} />
+              <figcaption><a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">{photo.credit} / Unsplash</a></figcaption>
+            </figure>
+          )}
           <h3 class="trip-rundown__cat">{col.cat}</h3>
           <p class="trip-rundown__tagline">{col.tagline}</p>
           <ul class="trip-rundown__list">
@@ -185,8 +200,9 @@ const columns = zh
             <li class="trip-rundown__item trip-rundown__item--more">{col.more}</li>
           </ul>
         </div>
-      ))}
+      ); }) }
     </div>
+    {photos && <p class="trip-rundown__photo-note">{zh ? '场景示意摄影，非往届参与者照片。' : 'Representative photography, not photographs of past participants.'}</p>}
 
   </div>
 </section>
@@ -206,3 +222,12 @@ const columns = zh
   }, 3200);
 }());
 </script>
+
+<style>
+.trip-rundown__photo { margin: 0 0 1.15rem; position: relative; }
+.trip-rundown__photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
+.trip-rundown__photo figcaption { margin-top: .4rem; font-size: .68rem; color: rgba(255,255,255,.64); letter-spacing: .02em; }
+.trip-rundown__photo figcaption a { color: inherit; text-decoration: none; }
+.trip-rundown__photo figcaption a:hover { text-decoration: underline; }
+.trip-rundown__photo-note { font-size: .72rem; color: rgba(255,255,255,.65); text-align: right; margin: .8rem 0 0; }
+</style>

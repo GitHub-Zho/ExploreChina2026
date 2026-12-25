@@ -108,7 +108,8 @@ src/
 │   ├── HomeDifference.astro  # "Fruit" interactive section (homepage)
 │   ├── DestinationGrid.astro # Horizontal scroll gallery (wheel → horizontal JS)
 │   ├── Faq.astro             # Homepage FAQ (emotional tone)
-│   ├── TripRundown.astro     # "The experience" section (has own route prop data)
+│   ├── TripRundown.astro     # "The experience" section; optional route editorial photos from trip data
+│   ├── RouteCityGallery.astro # Bilingual manual city tabs, imagery and text from trip data
 │   └── TripPriceBreakdown.astro  # Bar chart; requires price+items props from trip
 ├── components/ApplyForm.jsx  # React island; schedule via props; Google Sheet post
 ├── data/                     # See Data Architecture above
