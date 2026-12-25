@@ -5,6 +5,34 @@ const destinations = [
   { nameEn: 'Forbidden City', nameZh: '北京故宫', image: '/images/highlights/forbidden-city-card.jpg', alt: 'Forbidden City Beijing' },
   { nameEn: 'Humble Administrator\'s Garden', nameZh: '苏州拙政园', image: '/images/highlights/suzhou-humble-garden-card.jpg', alt: 'Suzhou garden' },
   { nameEn: 'West Lake', nameZh: '杭州西湖', image: '/images/highlights/westlake-card.jpg', alt: 'West Lake Hangzhou' },
+  {
+    nameEn: 'Xi’an Bell Tower', nameZh: '西安钟楼',
+    image: '/images/highlights/xian-bell-tower-card.webp', // 1AmFcS · Unsplash kaAx-KhcW6g
+    captionEn: 'An illuminated landmark at the heart of the ancient city.',
+    captionZh: '灯火映照古城中心的标志性建筑',
+  },
+  {
+    nameEn: 'Zhangjiajie', nameZh: '张家界',
+    image: '/images/highlights/zhangjiajie-card.webp', // Robynne O · Unsplash CRvaC071ZXo
+    framing: { objectPosition: '55% center' },
+    captionEn: 'Quartz-sandstone peaks rising through mist.',
+    captionZh: '云雾间层叠的石英砂岩峰林',
+  },
+  {
+    nameEn: 'Xingping, Yangshuo, Guilin', nameZh: '桂林·阳朔兴坪',
+    image: '/images/highlights/xingping-yangshuo-card.webp', // Willian Justen de Vasconcellos · Unsplash 1sXkitO43fM
+    // Frame the peaks and right-hand rafts without the foreground portrait.
+    framing: { objectPosition: 'center bottom', scale: '1.36', transformOrigin: 'right 29%' },
+    captionEn: 'Karst peaks and bamboo rafts along the river.',
+    captionZh: '喀斯特峰林与江边竹筏',
+  },
+  {
+    nameEn: 'Potala Palace, Lhasa, Tibet', nameZh: '西藏拉萨布达拉宫',
+    image: '/images/highlights/potala-palace-card.webp', // Mauricio Manzato · Unsplash T1EmuU0819Y
+    framing: { objectPosition: '19% center' },
+    captionEn: 'The Red Palace rises above tiered white walls.',
+    captionZh: '层层白墙之上，红宫巍然耸立',
+  },
 ];
 ---
 <section class="destinations" id="discovery">
@@ -19,10 +47,11 @@ const destinations = [
       <div id="dest-track" class="dest-scroll js-dest-scroll" tabindex="0" aria-label={isZh ? '目的地横向滚动列表' : 'Destination horizontal list'}>
         {destinations.map((dest) => (
           <article class="dest-card">
-            <img src={dest.image} alt={dest.alt} loading="lazy" width="600" height="800" />
-            <div class="dest-card__overlay">
+            <img src={dest.image} alt={dest.alt ?? ''} style={dest.framing} loading="lazy" width="600" height="800" />
+            <div class:list={['dest-card__overlay', { 'has-caption': dest.captionEn }]}>
               <h3 class="dest-card__name">{dest.nameEn}</h3>
               <p class="dest-card__name-zh">{dest.nameZh}</p>
+              {dest.captionEn && <p class="dest-card__caption">{isZh ? dest.captionZh : dest.captionEn}</p>}
             </div>
           </article>
         ))}
@@ -42,6 +71,21 @@ const destinations = [
 
 <style>
   .dest-gallery { position: relative; }
+  .has-caption {
+    padding: clamp(1rem, 1.9vw, 1.5rem);
+    background: linear-gradient(transparent 40%, rgba(0,0,0,.86) 100%);
+  }
+  .has-caption .dest-card__name {
+    font-size: clamp(1.3rem, 2.35vw, 1.75rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .dest-card__caption {
+    margin-top: .5rem;
+    font-size: clamp(.8125rem, 1.2vw, .9375rem);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
   .dest-controls button {
     position: absolute;
     top: 50%;
