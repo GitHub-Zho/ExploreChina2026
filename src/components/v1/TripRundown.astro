@@ -135,7 +135,7 @@ const rotatorItems = zh ? [
 .experience-row__controls button:hover:not(:disabled) { background: var(--color-red); border-color: var(--color-red); }
 .experience-row__controls button:disabled { opacity: .32; cursor: default; }
 .experience-row__controls button:focus-visible, .experience-row__rail:focus-visible { outline: 2px solid #e5a39f; outline-offset: 3px; }
-.experience-row__rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 24%); gap: clamp(.8rem, 1.5vw, 1.25rem); overflow-x: auto; list-style: none; padding: 0 0 .7rem; margin: 0; scrollbar-color: rgba(255,255,255,.27) transparent; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.experience-row__rail { display: grid; grid-auto-flow: column; grid-auto-columns: 24%; gap: clamp(.8rem, 1.5vw, 1.25rem); overflow-x: auto; list-style: none; padding: 0 0 .7rem; margin: 0; scrollbar-color: rgba(255,255,255,.27) transparent; scrollbar-width: thin; overscroll-behavior-x: contain; }
 .experience-card { min-width: 0; background: #1e1a17; border-bottom: 1px solid rgba(255,255,255,.14); }
 .experience-card img { width: 100%; aspect-ratio: 4 / 3; display: block; object-fit: cover; }
 .experience-card__body { padding: .8rem .8rem .7rem; }
@@ -145,6 +145,6 @@ const rotatorItems = zh ? [
 .experience-card__credit:hover { text-decoration: underline; }
 .experience-row__more { font-size: .8rem; color: rgba(255,255,255,.62); font-style: italic; margin: .5rem 0 0; }
 .experience-photo-note { font-size: .72rem; color: rgba(255,255,255,.65); text-align: right; margin: 1.6rem 0 0; }
-@media (max-width: 900px) { .experience-row__rail { grid-auto-columns: minmax(0, 31%); } }
-@media (max-width: 600px) { .experience-row__rail { grid-auto-columns: minmax(0, 72%); } .experience-row__controls button { width: 2.2rem; height: 2.2rem; } }
+@media (max-width: 900px) { .experience-row__rail { grid-auto-columns: 31%; } }
+@media (max-width: 600px) { .experience-row__rail { grid-auto-columns: 72%; } .experience-row__controls button { width: 2.2rem; height: 2.2rem; } }
 </style>
