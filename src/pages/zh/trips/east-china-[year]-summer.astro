@@ -205,8 +205,6 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
 
   <TripRundown lang="zh" />
 
-  <TripPriceBreakdown lang="zh" price={trip.priceCad!} items={trip.priceBreakdown!} />
-
   <section id="itinerary" class="section card tone-sand">
     <h2 class="section-title">十天行程一览</h2>
     <p class="section-sub" style="margin-bottom:2rem;">点击每一天，探索沿途的城市与景点。</p>
@@ -248,6 +246,8 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
   </section>
 
   <!-- Included / Not Included -->
+  <TripPriceBreakdown lang="zh" price={trip.priceCad!} items={trip.priceBreakdown!} />
+
   <section class="section incl-grid">
     <article class="incl-card incl-card--yes">
       <h2 class="incl-card__title">包含内容</h2>

@@ -206,8 +206,6 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
 
   <TripRundown lang="en" route="south" />
 
-  <TripPriceBreakdown lang="en" price={trip.priceCad!} items={trip.priceBreakdown!} />
-
   <section id="itinerary" class="section card tone-sand">
     <h2 class="section-title">10-day route at a glance</h2>
     <p class="section-sub" style="margin-bottom:2rem;">Click any day to explore the places you'll visit.</p>
@@ -247,6 +245,8 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
       ))}
     </div>
   </section>
+
+  <TripPriceBreakdown lang="en" price={trip.priceCad!} items={trip.priceBreakdown!} />
 
   <section class="section incl-grid">
     <article class="incl-card incl-card--yes">
