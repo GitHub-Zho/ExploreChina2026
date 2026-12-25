@@ -28,3 +28,8 @@ This file holds current project context, material decisions and verification evi
 - Use one derived `COMBO_PRICE_CAD` in the radio/card explanation, static description and running total; preserve existing transition fee, membership logic and deposit calculation. Keep the confirmed recipient in the leaf constant `UTETC_PAYMENT_EMAIL`. No change to the actual policy, route IDs or registration backend.
 - Verification criteria: both apply routes display consistent combo values, recipient matches owner confirmation, selecting both routes shows the same total, and no actual registration/payment is sent. Build and deployed browser verification recorded separately.
 - Local verification at 13:18 ET: `npm run build` exit 0, quality gate passed, Astro 56 files checked (0 errors, 0 warnings, 7 hints), 21 pages built, entry tests 3/3. Parsed both generated apply pages and confirmed the combo display and owner-confirmed .com recipient. Live preview verification follows deployment.
+
+## 2026-12-25 — Summer 2027 preview price proposal
+
+Owner requested a CAD 300 increase for each open route because of changed exchange rates. On test only: East China CAD 2,788; South China CAD 1,988; derived combination CAD 5,176 including the unchanged CAD 400 transition fee. Existing deposit percentage, Yunnan coming-soon status, itinerary dates and registration IDs are unchanged. Use the existing single source of truth in constants.ts; no duplicate price copies. Production remains subject to owner approval.
+- Verified 13:19 ET: full `npm run build` passed, 21 pages generated, 3/3 entry tests; parsed English and Chinese apply and both route pages, confirmed exact revised prices and verified recipient.

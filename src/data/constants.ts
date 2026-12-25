@@ -11,8 +11,8 @@
 // price here and every consumer follows.
 // ─────────────────────────────────────────────────────────────
 
-export const EAST_CHINA_PRICE_CAD = 2488;
-export const SOUTH_CHINA_PRICE_CAD = 1688;
+export const EAST_CHINA_PRICE_CAD = 2788;
+export const SOUTH_CHINA_PRICE_CAD = 1988;
 
 /** Flat fee added on top of both trip prices for the back-to-back combo
  *  (covers the Beijing → Xiamen transition flight + gap-day logistics). */
