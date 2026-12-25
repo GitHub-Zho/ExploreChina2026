@@ -12,6 +12,15 @@
 // touching any existing trip code.
 // ─────────────────────────────────────────────────────────────
 
+export interface DestinationCard {
+  nameEn: string;
+  nameZh: string;
+  image: string;
+  captionEn: string;
+  captionZh: string;
+  framing?: { objectPosition: string; scale?: string; transformOrigin?: string };
+}
+
 export type TripStatus = 'open' | 'coming-soon' | 'closed';
 
 export interface TripDate {

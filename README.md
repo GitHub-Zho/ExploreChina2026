@@ -47,6 +47,8 @@ src/data/
 ├── entry.ts          # Passport guidance + official notices, independent of season.
 ├── entry-review.mjs  # Verified date, next review, expiry dates + build checks.
 ├── apply-schedule.ts # Shared server-side projection for both application pages.
+├── destinations.ts   # Homepage gallery: edit order, bilingual names/captions,
+│                     # local images and optional framing here for both languages.
 ├── site.ts           # Site-wide config: email, both Instagram accounts,
 │                     # WeChat, about-page content. Nothing trip-specific.
 ├── registry.ts       # Assembles TRIPS from trips/*, exposes getTripById /
