@@ -47,7 +47,7 @@ git push origin main          # triggers production deploy
 - After `git push origin test` → `https://explore-china-site-git-test-yuuchennzzz-2451s-projects.vercel.app`
 - After `git push origin main` → `https://www.explorechina.ca`
 
-**This repo stores website code only** — no workspace configs, AGENTS.md, SOUL.md, memory files, etc.
+**This repo stores website code and shared project instructions only** — `AGENTS.md` and `PROJECT_REVIEW.md` are maintained here. Do not add SOUL.md, private memory files, credentials, local hook configuration or unrelated workspace state. Read `AGENTS.md` for binding project rules and `PROJECT_REVIEW.md` for current status and material decisions.
 
 ---
 

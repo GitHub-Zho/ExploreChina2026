@@ -163,7 +163,7 @@ The trip model is one *offering kind*. To add services:
 
 1. Work on `test`, push → verify on the Vercel preview URL
 2. Only after approval: merge `test` → `main` → production deploy
-3. This repo holds website code only — no agent/workspace config files
+3. Website code and shared project guidance (`AGENTS.md`, `CLAUDE.md`, `PROJECT_REVIEW.md`) belong in this repo. Private agent state, machine-specific hooks, credentials and workspace configuration do not.
 
 ```bash
 git checkout test
