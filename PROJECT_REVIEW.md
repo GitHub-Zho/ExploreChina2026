@@ -21,3 +21,10 @@ This file holds current project context, material decisions and verification evi
 - Scope: documentation-only update on test; do not change production or site behavior. Preserve prior rules and link the project review.
 - Check Git diff and remote test revision, then verify Vercel preview deployment if the platform starts one.
 - Separately open a local Codex session with this repository as its actual working directory. Review/approve the local hook definitions if required. Confirm that a real lifecycle event registers this repository, policy digest and the actual user-turn counter; the GitHub commit alone is not proof of hook execution. Local proof must show the expected current project path and event, not a simulated event or unrelated outer workspace. The five- and ten-instruction behaviors should become observable during real use. Do not claim those events have been verified before they actually occur.
+
+## 2026-12-25 — Application pricing and recipient correction
+
+- Browser trial on affef9c showed the actual selected combo and total were correct, but the static summary omitted the transition fee. The payment instruction contained a .ca typo. Owner confirmed the .com recipient.
+- Use one derived `COMBO_PRICE_CAD` in the radio/card explanation, static description and running total; preserve existing transition fee, membership logic and deposit calculation. Keep the confirmed recipient in the leaf constant `UTETC_PAYMENT_EMAIL`. No change to the actual policy, route IDs or registration backend.
+- Verification criteria: both apply routes display consistent combo values, recipient matches owner confirmation, selecting both routes shows the same total, and no actual registration/payment is sent. Build and deployed browser verification recorded separately.
+- Local verification at 13:18 ET: `npm run build` exit 0, quality gate passed, Astro 56 files checked (0 errors, 0 warnings, 7 hints), 21 pages built, entry tests 3/3. Parsed both generated apply pages and confirmed the combo display and owner-confirmed .com recipient. Live preview verification follows deployment.

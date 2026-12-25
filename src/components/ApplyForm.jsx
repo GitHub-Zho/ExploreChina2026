@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 // in every trip's full content, which would bloat this client island's bundle.
 // The trip schedule arrives via the `tripSchedule` prop, derived server-side
 // in apply.astro from the registry — this island never hardcodes trip data.
-import { EAST_CHINA_PRICE_CAD, SOUTH_CHINA_PRICE_CAD, COMBO_TRANSITION_FEE_CAD, FLIGHT_ESTIMATE_RANGE, POLICY } from "../data/constants";
+import { EAST_CHINA_PRICE_CAD, SOUTH_CHINA_PRICE_CAD, COMBO_TRANSITION_FEE_CAD, COMBO_PRICE_CAD, UTETC_PAYMENT_EMAIL, FLIGHT_ESTIMATE_RANGE, POLICY } from "../data/constants";
 
 const DIETARY = ["Omnivore", "Vegetarian", "Vegan", "Halal", "Gluten-free", "Other"];
 
@@ -422,7 +422,7 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail, guideUrl
               <div style={{ padding: "14px 16px", background: "rgba(123,198,126,0.08)", border: "1px solid rgba(123,198,126,0.25)", borderRadius: 10, marginBottom: 14 }}>
                 <p style={{ fontSize: 13, fontWeight: 700, color: "var(--color-text-primary, #1a1a1a)", marginBottom: 6 }}>Combo selected — {comboStart} to {comboEnd} (~{comboDays} days)</p>
                 <p style={{ fontSize: 12, color: "var(--color-text-primary, #1a1a1a)", lineHeight: 1.6, marginBottom: 8 }}>
-                  <strong>Combo price: ${(EAST_CHINA_PRICE_CAD + SOUTH_CHINA_PRICE_CAD + COMBO_TRANSITION_FEE_CAD).toLocaleString()} CAD</strong> (vs ${(EAST_CHINA_PRICE_CAD + SOUTH_CHINA_PRICE_CAD).toLocaleString()} separately — the ${COMBO_TRANSITION_FEE_CAD} difference covers your transition logistics between trips).
+                  <strong>Combo price: ${(COMBO_PRICE_CAD).toLocaleString()} CAD</strong> (vs ${(EAST_CHINA_PRICE_CAD + SOUTH_CHINA_PRICE_CAD).toLocaleString()} separately — the ${COMBO_TRANSITION_FEE_CAD} difference covers your transition logistics between trips).
                 </p>
                 <p style={{ fontSize: 12, color: "var(--color-text-primary, #1a1a1a)", lineHeight: 1.6, marginBottom: 8 }}>
                   <strong>We'll book your Beijing → Xiamen transition flight</strong> (~${COMBO_TRANSITION_FEE_CAD} CAD, included in the combo price). Hotel and transport during the 2-day gap between trips are also covered — you just enjoy the ride.
@@ -445,7 +445,7 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail, guideUrl
             <strong>About international flights (not included in trip price):</strong> A Toronto ↔ China round-trip is typically {FLIGHT_ESTIMATE_RANGE} CAD, though this may be higher depending on fuel surcharges and booking timing. We recommend booking early.
           </p>
           <p style={{ fontSize: 11, color: "var(--color-text-tertiary, #999)", lineHeight: 1.5 }}>
-            Classic Route: ${EAST_CHINA_PRICE_CAD.toLocaleString()} &nbsp;·&nbsp; South China Route: ${SOUTH_CHINA_PRICE_CAD.toLocaleString()} &nbsp;·&nbsp; Combo (same month): ${(EAST_CHINA_PRICE_CAD + SOUTH_CHINA_PRICE_CAD).toLocaleString()}
+            Classic Route: ${EAST_CHINA_PRICE_CAD.toLocaleString()} &nbsp;·&nbsp; South China Route: ${SOUTH_CHINA_PRICE_CAD.toLocaleString()} &nbsp;·&nbsp; Combo (same month, including transition logistics): ${COMBO_PRICE_CAD.toLocaleString()}
           </p>
         </div>
 
@@ -792,7 +792,7 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail, guideUrl
         let total = 0;
 
         if (hasJulCombo) {
-          const comboPrice = EAST_CHINA_PRICE_CAD + SOUTH_CHINA_PRICE_CAD + COMBO_TRANSITION_FEE_CAD;
+          const comboPrice = COMBO_PRICE_CAD;
           items.push({ label: `Combo — Classic + South China (${scheduleMonthsLabel})`, price: comboPrice });
           total += comboPrice;
         } else {
@@ -859,7 +859,7 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail, guideUrl
             E-transfer to:
           </p>
           <div style={{ padding: "8px 12px", background: "var(--color-background-primary, #fff)", border: "1px solid var(--color-border-tertiary, rgba(0,0,0,0.1))", borderRadius: 8, fontFamily: "'Space Mono', monospace", fontSize: 13, fontWeight: 600, color: "var(--color-text-primary, #1a1a1a)", marginBottom: 10 }}>
-            uoft.travelclub@gmail.ca
+            {UTETC_PAYMENT_EMAIL}
           </div>
           <p style={{ fontSize: 12, color: "var(--color-text-primary, #1a1a1a)", lineHeight: 1.6, marginBottom: 8 }}>
             When making your payment, please include in the notes/memo:

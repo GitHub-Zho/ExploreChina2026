@@ -17,6 +17,10 @@ export const SOUTH_CHINA_PRICE_CAD = 1688;
 /** Flat fee added on top of both trip prices for the back-to-back combo
  *  (covers the Beijing → Xiamen transition flight + gap-day logistics). */
 export const COMBO_TRANSITION_FEE_CAD = 400;
+export const COMBO_PRICE_CAD = EAST_CHINA_PRICE_CAD + SOUTH_CHINA_PRICE_CAD + COMBO_TRANSITION_FEE_CAD;
+
+/** Confirmed Interac recipient; keep payment display in sync with this constant. */
+export const UTETC_PAYMENT_EMAIL = 'uoft.travelclub@gmail.com';
 
 /** Prose estimate shown in the apply form for international flights
  *  (not included in trip price). */
