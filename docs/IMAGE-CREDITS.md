@@ -72,3 +72,19 @@ All experience photographs are representative. Each item has bilingual alt text 
 | south / Shenzhen | south-city-shenzhen.jpg | [Charlie fong · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:The_panorama_of_Futian_Shenzhen.jpg) |
 
 License links for licensed Wikimedia adaptations are attached to the entries. Original CC BY-SA images are resized and cropped for web display; derived local copies remain under their respective original licenses. Public-domain material is identified in the credit.
+
+## Candid travel-life refinement — 2026-12-25
+
+New selections favor eye-level walk-through frames, environmental context, and natural social activity. The original item-level archive remains above for provenance; the following replace active photos in trip data. No claim is made these events depict actual Explore China participants.
+
+| Route / activity | New file | Original creator / source / license |
+| --- | --- | --- |
+| east / Hot spring soak | east-life-indoor-hot-springs.jpg | [ZHANG KUN0305 · CC BY-SA 4.0 (resized)](https://commons.wikimedia.org/wiki/File:Yingtai_ecological_hot_spring_resort.jpg) · [License](https://creativecommons.org/licenses/by-sa/4.0/) |
+| east / Night market runs | east-life-yu-garden-night.jpg | [LayG Traveller / Pexels (video still)](https://www.pexels.com/video/vibrant-nightlife-at-yu-garden-shanghai-33923462/) · [License](https://www.pexels.com/license/) |
+| east / Closing party | east-life-club-crowd.jpg | [foto DIAL / Unsplash](https://unsplash.com/photos/crowd-of-people-in-nightclub-tMhhR1ABcu4) · [License](https://unsplash.com/license) |
+| east / Free city days | east-life-free-day.jpg | [LayG Traveller / Pexels (video still)](https://www.pexels.com/video/bustling-shanghai-street-with-crowds-and-landmark-33740595/) · [License](https://www.pexels.com/license/) |
+| east / Student exchange nights | east-life-student-exchange.jpg | [Gary Todd · CC0 (resized)](https://commons.wikimedia.org/wiki/File:Culture_Week_2016_(30675162941).jpg) · [License](https://creativecommons.org/publicdomain/zero/1.0/) |
+| south / Xiamen Zhongshan Road at night | south-life-xiamen-night.jpg | [Bryanken · Pexels](https://www.pexels.com/photo/people-on-street-in-city-at-night-18058835/) · [License](https://www.pexels.com/license/) |
+| south / Shenzhen nightlife | south-life-shenzhen-night.jpg | [LayG Traveller · Pexels (video still)](https://www.pexels.com/video/vibrant-night-at-dongmen-pedestrian-street-shenzhen-35715735/) · [License](https://www.pexels.com/license/) |
+| south / Free city days | south-life-xiamen-free.jpg | [Shawn · Pexels](https://www.pexels.com/photo/a-person-riding-a-bicycle-on-road-7471057/) · [License](https://www.pexels.com/license/) |
+| south / Closing night | south-life-closing-music.jpg | [TurnOnTheNight · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Audience_raising_light_sticks_during_an_idol_performance_in_a_livehouse_in_Shanghai_20251006212444.jpg) · [License](https://creativecommons.org/licenses/by-sa/4.0) |

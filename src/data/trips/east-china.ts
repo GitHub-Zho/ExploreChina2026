@@ -968,13 +968,13 @@ export const eastChinaTrip: Trip = {
           "label": "Hot spring soak",
           "labelZh": "温泉泡汤",
           "photo": {
-            "src": "/images/editorial/east-item-hot-spring-alt.jpg",
-            "alt": "Representative photograph of a woman relaxing in an outdoor hot spring bath",
-            "altZh": "户外温泉泡汤的示意照片",
-            "credit": "光术 山影",
-            "sourceUrl": "https://unsplash.com/photos/woman-relaxing-in-an-outdoor-hot-tub-SJcxDQeMzqI",
-            "position": "50% 40%",
-            "licenseUrl": "https://unsplash.com/license"
+            "src": "/images/editorial/east-life-indoor-hot-springs.jpg",
+            "alt": "Illustrative indoor hot-spring leisure complex at Yingtai Ecological Hot Spring Resort, Tengzhou, China; not the Shanghai booked venue",
+            "altZh": "中国滕州盈泰生态温泉的室内休闲泡汤场景示意（非本团上海预订地点）",
+            "credit": "ZHANG KUN0305 · CC BY-SA 4.0 (resized)",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yingtai_ecological_hot_spring_resort.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "position": "50% 48%"
           }
         },
         {
@@ -1056,52 +1056,52 @@ export const eastChinaTrip: Trip = {
           "label": "Night market runs",
           "labelZh": "夜市夜游",
           "photo": {
-            "src": "/images/editorial/east-item-night-market.jpg",
-            "alt": "People walking through a traditional Shanghai street in the evening",
-            "altZh": "傍晚上海传统街道上的人群",
-            "credit": "Jakub Tomasik",
-            "sourceUrl": "https://unsplash.com/photos/crowd-walking-through-traditional-shanghai-street-xzp3sCbJ_J8",
-            "position": "50% 55%",
-            "licenseUrl": "https://unsplash.com/license"
+            "src": "/images/editorial/east-life-yu-garden-night.jpg",
+            "alt": "Nighttime crowd under brightly illuminated traditional buildings at Yu Garden in Shanghai, travel video still",
+            "altZh": "上海豫园夜游：亮灯的传统建筑与散步的人群，旅行视频画面",
+            "credit": "LayG Traveller / Pexels (video still)",
+            "sourceUrl": "https://www.pexels.com/video/vibrant-nightlife-at-yu-garden-shanghai-33923462/",
+            "licenseUrl": "https://www.pexels.com/license/",
+            "position": "50% 55%"
           }
         },
         {
           "label": "Closing party",
           "labelZh": "结束派对",
           "photo": {
-            "src": "/images/editorial/east-item-party.jpg",
-            "alt": "Representative photograph of friends cheering at a rooftop gathering",
-            "altZh": "朋友在屋顶聚会举杯的示意照片",
-            "credit": "Vitaly Gariev",
-            "sourceUrl": "https://unsplash.com/photos/friends-toasting-drinks-on-a-rooftop-party-JRfALjmzYMw",
-            "position": "50% 50%",
-            "licenseUrl": "https://unsplash.com/license"
+            "src": "/images/editorial/east-life-club-crowd.jpg",
+            "alt": "Representative candid nightclub scene with a crowd dancing amid green light trails and motion blur",
+            "altZh": "真实夜场人群与绿色流光的聚会氛围示意（人物运动模糊）",
+            "credit": "foto DIAL / Unsplash",
+            "sourceUrl": "https://unsplash.com/photos/crowd-of-people-in-nightclub-tMhhR1ABcu4",
+            "licenseUrl": "https://unsplash.com/license",
+            "position": "50% 50%"
           }
         },
         {
           "label": "Free city days",
           "labelZh": "城市自由日",
           "photo": {
-            "src": "/images/editorial/east-item-free-day.jpg",
-            "alt": "A traveler taking a photograph on a Shanghai street corner",
-            "altZh": "在上海街头自由拍照的旅人",
-            "credit": "Onnuri Yi",
-            "sourceUrl": "https://unsplash.com/photos/person-taking-photo-in-shanghai-Z02gDqXMV8Q",
-            "position": "50% 55%",
-            "licenseUrl": "https://unsplash.com/license"
+            "src": "/images/editorial/east-life-free-day.jpg",
+            "alt": "Travelers walking through a busy Shanghai street surrounded by historic buildings, travel video still",
+            "altZh": "上海街头自由漫步的人群与沿街历史建筑，旅行视频画面",
+            "credit": "LayG Traveller / Pexels (video still)",
+            "sourceUrl": "https://www.pexels.com/video/bustling-shanghai-street-with-crowds-and-landmark-33740595/",
+            "licenseUrl": "https://www.pexels.com/license/",
+            "position": "50% 52%"
           }
         },
         {
           "label": "Student exchange nights",
           "labelZh": "学生交流之夜",
           "photo": {
-            "src": "/images/editorial/east-item-student-alt.jpg",
-            "alt": "Representative photograph of young adults talking in a sunlit room",
-            "altZh": "青年学生在室内交流的示意照片",
-            "credit": "david jun",
-            "sourceUrl": "https://unsplash.com/photos/group-of-young-adults-talking-3PXftv5J_gU",
-            "position": "50% 50%",
-            "licenseUrl": "https://unsplash.com/license"
+            "src": "/images/editorial/east-life-student-exchange.jpg",
+            "alt": "Illustrative wide view of the 2016 European Night international cultural exchange performance at Sias International University in Henan, China; not our participants",
+            "altZh": "中国河南西亚斯国际学院2016年国际文化周欧洲之夜演出远景，仅作交流活动示意，非本团活动",
+            "credit": "Gary Todd · CC0 (resized)",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Culture_Week_2016_(30675162941).jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "position": "50% 57%"
           }
         }
       ]

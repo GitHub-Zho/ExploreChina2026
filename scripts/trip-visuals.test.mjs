@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
 const load = path => readFileSync('dist/' + path + '/index.html', 'utf8');
-const sectionCards = html => [...html.matchAll(/<li class="experience-card"[^>]*>\s*<img src="([^"]+)" alt="([^"]+)"/g)];
+const sectionCards = html => [...html.matchAll(/<figure class="experience-preview"[^>]*>\s*<img src="([^"]+)" alt="([^"]+)"/g)];
 const cityCards = html => [...html.matchAll(/<figure class="city-gallery__photo"[^>]*>\s*<img src="([^"]+)" alt="([^"]+)"/g)];
 for (const [route, counts] of [['east', [5,5,7,4]], ['south', [5,5,5,4]]]) {
   test(route + ' has the same photographed experience and city card structure in both languages', () => {
@@ -14,9 +14,17 @@ for (const [route, counts] of [['east', [5,5,7,4]], ['south', [5,5,5,4]]]) {
       assert.equal(items.length, counts.reduce((a,b)=>a+b,0));
       assert.equal(new Set(items.map(m=>m[1])).size, items.length, 'Each experience has its own image');
       assert.equal(cities.length, 4);
-      const rows = [...html.matchAll(/<section class="experience-row"[^>]*data-category="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
+      const rows = [...html.matchAll(/<section class="experience-column"[^>]*data-category="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
       assert.deepEqual(rows.map(m=>m[1]), ['eat','see','try','goOut']);
       assert.deepEqual(rows.map(m=>sectionCards(m[2]).length), counts);
+      for (const [,key,markup] of rows) {
+        const buttons = [...markup.matchAll(/<button[^>]*data-experience-item="([0-9]+)"[^>]*aria-pressed="(true|false)"/g)];
+        const photos = [...markup.matchAll(/<figure[^>]*data-experience-photo="([0-9]+)"[^>]*>/g)];
+        assert.equal(buttons.length, sectionCards(markup).length, key);
+        assert.deepEqual(buttons.map(m=>m[1]), photos.map(m=>m[1]));
+        assert.equal(buttons.filter(m=>m[2]==='true').length, 1);
+        assert.equal(photos.filter(m=>!m[0].includes(' hidden')).length, 1);
+      }
       for (const [,src,alt] of [...items,...cities]) {
         assert.ok(alt.trim()); assert.ok(existsSync('dist' + src), src);
       }

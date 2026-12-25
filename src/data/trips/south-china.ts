@@ -961,52 +961,52 @@ export const southChinaTrip: Trip = {
           "label": "Xiamen Zhongshan Road at night",
           "labelZh": "厦门中山路夜游",
           "photo": {
-            "src": "/images/editorial/south-item-go-zhongshan.jpg",
-            "alt": "Zhongshan Road in Xiamen after dark",
-            "altZh": "厦门中山路夜景",
-            "credit": "Vmenkov · CC BY-SA 3.0",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xiamen_-_Zhongshan_Rd_-_DSCF9914.JPG",
-            "position": "50% 50%",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "src": "/images/editorial/south-life-xiamen-night.jpg",
+            "alt": "Pedestrians and street vendors in the evening in Xiamen (representative street scene)",
+            "altZh": "厦门夜晚街头的行人与沿街摊位（当地街景示意）",
+            "credit": "Bryanken · Pexels",
+            "sourceUrl": "https://www.pexels.com/photo/people-on-street-in-city-at-night-18058835/",
+            "licenseUrl": "https://www.pexels.com/license/",
+            "position": "50% 50%"
           }
         },
         {
           "label": "Shenzhen nightlife",
           "labelZh": "深圳夜生活",
           "photo": {
-            "src": "/images/editorial/south-item-go-nightlife.jpg",
-            "alt": "A late-night food stall in Shenzhen",
-            "altZh": "深圳夜晚的路边食摊",
-            "credit": "Zhen Yao · Unsplash",
-            "sourceUrl": "https://unsplash.com/photos/a-person-sits-in-a-chair-outside-a-food-stall-at-night-fqeDYWrfGk4",
-            "position": "50% 50%",
-            "licenseUrl": "https://unsplash.com/license"
+            "src": "/images/editorial/south-life-shenzhen-night.jpg",
+            "alt": "Walking-video frame of people strolling through Dongmen Pedestrian Street in Shenzhen at night",
+            "altZh": "深圳东门步行街夜游实拍视频画面",
+            "credit": "LayG Traveller · Pexels (video still)",
+            "sourceUrl": "https://www.pexels.com/video/vibrant-night-at-dongmen-pedestrian-street-shenzhen-35715735/",
+            "licenseUrl": "https://www.pexels.com/license/",
+            "position": "50% 50%"
           }
         },
         {
           "label": "Free city days",
           "labelZh": "城市自由日",
           "photo": {
-            "src": "/images/editorial/south-item-go-freeday.jpg",
-            "alt": "Xiamen beach at Zengcuo’an, a possible free-day setting",
-            "altZh": "厦门曾厝垵海滩（自由活动场景示意）",
-            "credit": "rheins · CC BY 3.0",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%9B%BE%E5%8E%9D%E5%9E%B5%E6%B5%B7%E6%BB%A9_-_Zengcuo%E2%80%98an_Beach_-_2015.01_-_panoramio.jpg",
-            "position": "50% 50%",
-            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+            "src": "/images/editorial/south-life-xiamen-free.jpg",
+            "alt": "Pedestrians, cyclists and stalls in a local Xiamen market street",
+            "altZh": "厦门市井街巷中的行人、骑车人与路边小摊",
+            "credit": "Shawn · Pexels",
+            "sourceUrl": "https://www.pexels.com/photo/a-person-riding-a-bicycle-on-road-7471057/",
+            "licenseUrl": "https://www.pexels.com/license/",
+            "position": "50% 50%"
           }
         },
         {
           "label": "Closing night",
           "labelZh": "结营之夜",
           "photo": {
-            "src": "/images/editorial/south-item-go-closing.jpg",
-            "alt": "People toasting together at a dinner table (representative gathering)",
-            "altZh": "朋友聚餐举杯（结营聚会示意）",
-            "credit": "Anky Lau · Unsplash",
-            "sourceUrl": "https://unsplash.com/photos/a-group-of-people-toasting-with-drinks-at-a-dinner-table-vYK48O7HDOU",
-            "position": "50% 50%",
-            "licenseUrl": "https://unsplash.com/license"
+            "src": "/images/editorial/south-life-closing-music.jpg",
+            "alt": "Audience members raising light sticks at a Shanghai livehouse (representative nightlife scene; not an Explore China event)",
+            "altZh": "上海现场音乐演出的观众挥舞荧光棒（夜间聚会示意，非本团活动照片）",
+            "credit": "TurnOnTheNight · CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Audience_raising_light_sticks_during_an_idol_performance_in_a_livehouse_in_Shanghai_20251006212444.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "position": "50% 50%"
           }
         }
       ]

@@ -108,7 +108,7 @@ src/
 │   ├── HomeDifference.astro  # "Fruit" interactive section (homepage)
 │   ├── DestinationGrid.astro # Horizontal scroll gallery (wheel → horizontal JS)
 │   ├── Faq.astro             # Homepage FAQ (emotional tone)
-│   ├── TripRundown.astro     # Four shared horizontal experience rails, bilingual items and photos from trip data
+│   ├── TripRundown.astro     # Four compact experience columns, hover/focus/tap image previews and bilingual item data
 │   ├── TripHighlightStrip.astro # Shared EN/ZH responsive rAF marquee, pause and caption interactions
 │   ├── RouteCityGallery.astro # Bilingual manual city tabs, imagery and text from trip data
 │   └── TripPriceBreakdown.astro  # Bar chart; requires price+items props from trip

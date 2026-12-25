@@ -49,32 +49,36 @@ const rotatorItems = zh ? [
       </div>
     </div>
 
-    <div class="experience-rows">
+    <p class="experience-hint">{zh ? '移到或轻点任一体验，看看身临其境的样子。' : 'Hover or tap any experience to see what it feels like.'}</p>
+    <div class="experience-columns" data-experience-gallery>
       {categories.map((category) => (
-        <section class="experience-row" data-experience-row data-category={category.key} aria-labelledby={`experience-${category.key}`}>
-          <div class="experience-row__heading">
-            <div>
-              <h3 class="trip-rundown__cat" id={`experience-${category.key}`}>{zh ? category.titleZh : category.title}</h3>
-              <p class="experience-row__tagline">{zh ? category.taglineZh : category.tagline}</p>
-            </div>
-            <div class="experience-row__controls">
-              <button type="button" data-experience-prev aria-label={zh ? '向前浏览' : 'Previous experiences'} aria-controls={`experience-rail-${category.key}`} disabled>←</button>
-              <button type="button" data-experience-next aria-label={zh ? '向后浏览' : 'Next experiences'} aria-controls={`experience-rail-${category.key}`}>→</button>
-            </div>
+        <section class="experience-column" data-experience-column data-category={category.key} aria-labelledby={`experience-${category.key}`}>
+          <div class="experience-column__heading">
+            <h3 class="trip-rundown__cat" id={`experience-${category.key}`}>{zh ? category.titleZh : category.title}</h3>
+            <p class="experience-column__tagline">{zh ? category.taglineZh : category.tagline}</p>
           </div>
-          <ul class="experience-row__rail" id={`experience-rail-${category.key}`} tabindex="0" aria-label={zh ? category.titleZh : category.title}>
-            {category.items.map(item => (
-              <li class="experience-card">
+          <div class="experience-column__previews" id={`experience-preview-${category.key}`}>
+            {category.items.map((item, i) => (
+              <figure class="experience-preview" data-experience-photo={i} hidden={i !== 0}>
                 <img src={item.photo.src} alt={zh ? item.photo.altZh : item.photo.alt} loading="lazy" decoding="async" style={{objectPosition: item.photo.position || 'center'}} />
-                <div class="experience-card__body">
-                  <p>{zh ? item.labelZh : item.label}</p>
-                  {/representative|possible free-day/i.test(item.photo.alt) && <span class="experience-card__example">{zh ? '场景示意' : 'Illustrative photo'}</span>}
-                  <a href={item.photo.sourceUrl} target="_blank" rel="noopener noreferrer" class="experience-card__credit">{item.photo.credit}{item.photo.sourceUrl.includes("unsplash.com") && !item.photo.credit.includes("Unsplash") ? " / Unsplash" : ""}</a>{item.photo.licenseUrl && <> · <a class="experience-card__credit" href={item.photo.licenseUrl} target="_blank" rel="noopener noreferrer">{zh ? "授权" : "License"}</a></>}
-                </div>
+                <figcaption class="experience-preview__credit">
+                  {/representative|possible free-day|illustrative/i.test(item.photo.alt) && <span class="experience-preview__example">{zh ? '场景示意 · ' : 'Illustrative · '}</span>}
+                  <a href={item.photo.sourceUrl} target="_blank" rel="noopener noreferrer">{item.photo.credit}{item.photo.sourceUrl.includes("unsplash.com") && !item.photo.credit.includes("Unsplash") ? " / Unsplash" : ""}</a>{item.photo.licenseUrl && <> · <a href={item.photo.licenseUrl} target="_blank" rel="noopener noreferrer">{zh ? "授权" : "License"}</a></>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <ul class="experience-column__list" aria-label={zh ? category.titleZh : category.title}>
+            {category.items.map((item, i) => (
+              <li>
+                <button type="button" class="experience-item" data-experience-item={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`experience-preview-${category.key}`}>
+                  <span class="experience-item__text">{zh ? item.labelZh : item.label}</span>
+                  <span class="experience-item__marker" aria-hidden="true">↗</span>
+                </button>
               </li>
             ))}
           </ul>
-          <p class="experience-row__more">{zh ? category.moreZh : category.more}</p>
+          <p class="experience-column__more">{zh ? category.moreZh : category.more}</p>
         </section>
       ))}
     </div>
@@ -100,51 +104,70 @@ const rotatorItems = zh ? [
 </script>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-experience-row]').forEach(row => {
-    const rail = row.querySelector<HTMLElement>('.experience-row__rail');
-    const prev = row.querySelector<HTMLButtonElement>('[data-experience-prev]');
-    const next = row.querySelector<HTMLButtonElement>('[data-experience-next]');
-    if (!rail || !prev || !next) return;
-    const sync = () => {
-      prev.disabled = rail.scrollLeft <= 2;
-      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+  document.querySelectorAll<HTMLElement>('[data-experience-column]').forEach(column => {
+    const buttons = Array.from(column.querySelectorAll<HTMLButtonElement>('[data-experience-item]'));
+    const photos = Array.from(column.querySelectorAll<HTMLElement>('[data-experience-photo]'));
+    const select = (index: number) => {
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      photos.forEach((photo, i) => { photo.hidden = i !== index; });
     };
-    const move = (dir: number) => {
-      const card = rail.querySelector<HTMLElement>('.experience-card');
-      if (!card) return;
-      const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
-      rail.scrollBy({left: dir * (card.offsetWidth + gap), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-    };
-    prev.addEventListener('click', () => move(-1));
-    next.addEventListener('click', () => move(1));
-    rail.addEventListener('scroll', sync, {passive: true});
-    const observer = new ResizeObserver(sync);
-    observer.observe(rail);
-    sync();
+    buttons.forEach((button, index) => {
+      button.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' || event.pointerType === 'pen') select(index);
+      });
+      button.addEventListener('focus', () => select(index));
+      button.addEventListener('click', () => select(index));
+    });
+    // Warm the other preview images as the column approaches the viewport, rather than
+    // blocking the first paint or loading the whole site's photo catalogue upfront.
+    const warm = () => photos.forEach(photo => {
+      const img = photo.querySelector<HTMLImageElement>('img');
+      if (img) img.loading = 'eager';
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          warm(); observer.disconnect();
+        }
+      }, {rootMargin: '400px'});
+      observer.observe(column);
+      if (column.getBoundingClientRect().top < innerHeight + 400) { warm(); observer.disconnect(); }
+    } else { warm(); }
   });
 </script>
 
 <style>
-.experience-rows { display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
-.experience-row { min-width: 0; border-top: 1px solid rgba(255,255,255,.12); padding-top: clamp(1.1rem, 3vw, 1.8rem); }
-.experience-row__heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.15rem; }
-.experience-row__heading h3 { margin: 0; }
-.experience-row__tagline { color: rgba(255,255,255,.72); font-size: clamp(.84rem, 1.4vw, 1rem); font-style: italic; margin: .35rem 0 0; }
-.experience-row__controls { display: flex; gap: .5rem; flex-shrink: 0; }
-.experience-row__controls button { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff; font-size: 1.1rem; cursor: pointer; }
-.experience-row__controls button:hover:not(:disabled) { background: var(--color-red); border-color: var(--color-red); }
-.experience-row__controls button:disabled { opacity: .32; cursor: default; }
-.experience-row__controls button:focus-visible, .experience-row__rail:focus-visible { outline: 2px solid #e5a39f; outline-offset: 3px; }
-.experience-row__rail { display: grid; grid-auto-flow: column; grid-auto-columns: 24%; gap: clamp(.8rem, 1.5vw, 1.25rem); overflow-x: auto; list-style: none; padding: 0 0 .7rem; margin: 0; scrollbar-color: rgba(255,255,255,.27) transparent; scrollbar-width: thin; overscroll-behavior-x: contain; }
-.experience-card { min-width: 0; background: #1e1a17; border-bottom: 1px solid rgba(255,255,255,.14); }
-.experience-card img { width: 100%; aspect-ratio: 4 / 3; display: block; object-fit: cover; }
-.experience-card__body { padding: .8rem .8rem .7rem; }
-.experience-card__body p { font-size: clamp(.86rem, 1.3vw, 1rem); font-weight: 500; color: #f5f1e9; line-height: 1.45; margin: 0 0 .6rem; }
-.experience-card__example { display: block; font-size: .68rem; color: rgba(255,255,255,.65); margin-bottom: .35rem; }
-.experience-card__credit { font-size: clamp(.62rem, .9vw, .7rem); color: rgba(255,255,255,.64); text-decoration: none; overflow-wrap: anywhere; }
-.experience-card__credit:hover { text-decoration: underline; }
-.experience-row__more { font-size: .8rem; color: rgba(255,255,255,.62); font-style: italic; margin: .5rem 0 0; }
+.experience-hint { color: rgba(255,255,255,.62); font-size: clamp(.8rem,1.15vw,.9rem); margin: 0 0 1.2rem; letter-spacing: .02em; }
+.experience-columns { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(1rem,2.3vw,2rem); align-items: start; border-top: 1px solid rgba(255,255,255,.13); padding-top: clamp(1.2rem,2.5vw,1.9rem); }
+.experience-column { min-width: 0; }
+.experience-column__heading h3 { margin: 0; }
+.experience-column__tagline { color: rgba(255,255,255,.68); line-height: 1.45; font-size: clamp(.8rem,1.15vw,.92rem); font-style: italic; margin: .3rem 0 .85rem; min-height: 2.9em; }
+.experience-column__previews { display: grid; margin-bottom: .9rem; }
+.experience-preview { min-width: 0; margin: 0; grid-area: 1/1; }
+.experience-preview[hidden] { display: none; }
+.experience-preview img { display: block; width: 100%; aspect-ratio: 16 / 11; object-fit: cover; background: #1e1a17; border-radius: 2px; }
+.experience-preview__credit { color: rgba(255,255,255,.54); font-size: clamp(.61rem,.78vw,.7rem); line-height: 1.45; margin-top: .4rem; min-height: 2.9em; overflow-wrap: anywhere; }
+.experience-preview__credit a { color: inherit; text-decoration: none; }
+.experience-preview__credit a:hover { text-decoration: underline; color: #f5f1e9; }
+.experience-column__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid rgba(255,255,255,.1); }
+.experience-column__list li { border-bottom: 1px solid rgba(255,255,255,.1); }
+.experience-item { display: flex; align-items: center; justify-content: space-between; gap: .65rem; width: 100%; text-align: left; padding: .64rem .12rem; border: 0; background: transparent; font-family: var(--font-body); font-size: clamp(.8rem,1.13vw,.95rem); line-height: 1.4; color: rgba(255,255,255,.76); cursor: pointer; transition: color .16s ease; }
+.experience-item__text { min-width: 0; }
+.experience-item__marker { flex-shrink: 0; color: #dc8b88; opacity: 0; font-size: .85rem; transition: opacity .16s ease; }
+.experience-item[aria-pressed="true"] { color: #fff; font-weight: 600; }
+.experience-item[aria-pressed="true"] .experience-item__marker { opacity: 1; }
+.experience-item:focus-visible { outline: 2px solid #e5a39f; outline-offset: -2px; }
+.experience-item:hover { color: #fff; }
+.experience-column__more { color: rgba(255,255,255,.53); font-size: clamp(.72rem,1vw,.8rem); font-style: italic; margin: .85rem 0 0; }
 .experience-photo-note { font-size: .72rem; color: rgba(255,255,255,.65); text-align: right; margin: 1.6rem 0 0; }
-@media (max-width: 900px) { .experience-row__rail { grid-auto-columns: 31%; } }
-@media (max-width: 600px) { .experience-row__rail { grid-auto-columns: 72%; } .experience-row__controls button { width: 2.2rem; height: 2.2rem; } }
+@media (max-width: 900px) { .experience-columns { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 1.3rem; } }
+@media (max-width: 600px) {
+  .experience-columns { grid-template-columns: 1fr; gap: 2rem; }
+  .experience-column + .experience-column { border-top: 1px solid rgba(255,255,255,.13); padding-top: 1.4rem; }
+  .experience-column__tagline { min-height: 0; }
+  .experience-preview img { aspect-ratio: 16/10; }
+  .experience-preview__credit { min-height: 0; }
+  .experience-item { min-height: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .experience-item, .experience-item__marker { transition: none; } }
 </style>
