@@ -88,3 +88,14 @@ New selections favor eye-level walk-through frames, environmental context, and n
 | south / Shenzhen nightlife | south-life-shenzhen-night.jpg | [LayG Traveller · Pexels (video still)](https://www.pexels.com/video/vibrant-night-at-dongmen-pedestrian-street-shenzhen-35715735/) · [License](https://www.pexels.com/license/) |
 | south / Free city days | south-life-xiamen-free.jpg | [Shawn · Pexels](https://www.pexels.com/photo/a-person-riding-a-bicycle-on-road-7471057/) · [License](https://www.pexels.com/license/) |
 | south / Closing night | south-life-closing-music.jpg | [TurnOnTheNight · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Audience_raising_light_sticks_during_an_idol_performance_in_a_livehouse_in_Shanghai_20251006212444.jpg) · [License](https://creativecommons.org/licenses/by-sa/4.0) |
+
+## Candid living-experience revision — 2026-12-25
+
+Reference searches used real Chinese travel/community posts on Xiaohongshu and Bilibili. Unlicensed social posts are not republished; these four illustrative sources have public reuse terms. The student photograph is an AI-assisted privacy-redacted derivative, not a photograph of past Explore China participants.
+
+| Route / activity | New file | Original creator / source / license |
+| --- | --- | --- |
+| east / Tea ceremony | east-life-tea-vlog.jpg | [Gerd Eichmann · CC BY-SA 4.0 (resized)](https://commons.wikimedia.org/wiki/File:Hangzhou-Teeplantage-32-Teeprobe-Zubereitung-2012-gje.jpg) · [License](https://creativecommons.org/licenses/by-sa/4.0/) |
+| east / Hanfu dress-up | east-life-hanfu-vlog.jpg | [Abderrahmane Habibi · Pexels](https://www.pexels.com/photo/traditional-hanfu-costume-in-nanjing-china-35171759/) · [License](https://www.pexels.com/license/) |
+| east / Zhajiang noodles | east-life-zhajiang-vlog.jpg | [nefasth / Flickr · Yiwanju · CC BY-SA 2.0](https://www.flickr.com/photos/nefasth/31724529260/) · [License](https://creativecommons.org/licenses/by-sa/2.0/) |
+| east / Student exchange nights | east-life-student-vlog.jpg | [Gary Todd · CC0 (AI-assisted face redaction)](https://commons.wikimedia.org/wiki/File:International_Culture_Week_2018-_Students_Present_Food_from_Home_Country.jpg) · [License](https://creativecommons.org/publicdomain/zero/1.0/) |

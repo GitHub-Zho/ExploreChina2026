@@ -829,13 +829,13 @@ export const eastChinaTrip: Trip = {
           "label": "Zhajiang noodles",
           "labelZh": "炸酱面",
           "photo": {
-            "src": "/images/editorial/east-item-zhajiang-beijing.jpg",
-            "alt": "Zhajiangmian served at Fangzhuanchang in Beijing",
-            "altZh": "北京方砖厂的炸酱面",
-            "credit": "N509FZ · CC BY-SA 4.0 (resized)",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zhajiangmian_after_stirring_at_Fangzhuanchang_(20210115131416).jpg",
-            "position": "50% 55%",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+            "src": "/images/editorial/east-life-zhajiang-vlog.jpg",
+            "alt": "A shared meal at Yiwanju in Beijing, with traditional noodles, bean paste, and colourful local snacks",
+            "altZh": "北京一碗居的餐桌，摆着传统炸酱面、酱料和色彩丰富的京味小吃",
+            "credit": "nefasth / Flickr · Yiwanju · CC BY-SA 2.0",
+            "sourceUrl": "https://www.flickr.com/photos/nefasth/31724529260/",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "position": "65% 48%"
           }
         },
         {
@@ -994,13 +994,13 @@ export const eastChinaTrip: Trip = {
           "label": "Tea ceremony",
           "labelZh": "茶道体验",
           "photo": {
-            "src": "/images/editorial/east-item-tea-alt.jpg",
-            "alt": "A hand pouring hot water into teacups during a tea ceremony",
-            "altZh": "茶道体验中的沏茶动作",
-            "credit": "五玄土 ORIENTO",
-            "sourceUrl": "https://unsplash.com/photos/person-pouring-hot-water-on-white-cup-gy_DN08336U",
-            "position": "50% 60%",
-            "licenseUrl": "https://unsplash.com/license"
+            "src": "/images/editorial/east-life-tea-vlog.jpg",
+            "alt": "Candid travel photograph of a host preparing Longjing tea for visitors at a Hangzhou tea plantation in 2012; illustrative, not our participants",
+            "altZh": "2012年杭州茶园真实游客茶饮体验：主人为到访游客沏茶（场景示意，非本团成员）",
+            "credit": "Gerd Eichmann · CC BY-SA 4.0 (resized)",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hangzhou-Teeplantage-32-Teeprobe-Zubereitung-2012-gje.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "position": "50% 50%"
           }
         },
         {
@@ -1020,13 +1020,13 @@ export const eastChinaTrip: Trip = {
           "label": "Hanfu dress-up",
           "labelZh": "汉服穿着",
           "photo": {
-            "src": "/images/editorial/east-item-hanfu.jpg",
-            "alt": "Two women in traditional Chinese clothing at Tiger Hill in Suzhou",
-            "altZh": "苏州虎丘身穿传统服饰的两位女子",
-            "credit": "jing ai",
-            "sourceUrl": "https://unsplash.com/photos/two-women-in-traditional-chinese-clothing-in-a-garden-YshzU7xqNCw",
-            "position": "50% 50%",
-            "licenseUrl": "https://unsplash.com/license"
+            "src": "/images/editorial/east-life-hanfu-vlog.jpg",
+            "alt": "Two women dressed in Hanfu taking a handheld camera photo during an outing in Nanjing (representative dress-up experience)",
+            "altZh": "在南京出游的两位汉服体验者用手持相机拍照（换装体验示意）",
+            "credit": "Abderrahmane Habibi · Pexels",
+            "sourceUrl": "https://www.pexels.com/photo/traditional-hanfu-costume-in-nanjing-china-35171759/",
+            "licenseUrl": "https://www.pexels.com/license/",
+            "position": "50% 50%"
           }
         },
         {
@@ -1095,13 +1095,13 @@ export const eastChinaTrip: Trip = {
           "label": "Student exchange nights",
           "labelZh": "学生交流之夜",
           "photo": {
-            "src": "/images/editorial/east-life-student-exchange.jpg",
-            "alt": "Illustrative wide view of the 2016 European Night international cultural exchange performance at Sias International University in Henan, China; not our participants",
-            "altZh": "中国河南西亚斯国际学院2016年国际文化周欧洲之夜演出远景，仅作交流活动示意，非本团活动",
-            "credit": "Gary Todd · CC0 (resized)",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Culture_Week_2016_(30675162941).jpg",
+            "src": "/images/editorial/east-life-student-vlog.jpg",
+            "alt": "Illustrative photo of students sharing food during the 2018 Sias International University culture week in China; AI-assisted face redaction; not our participants",
+            "altZh": "中国西亚斯大学2018年国际文化周学生分享食物的实拍场景（AI辅助人脸遮挡，非本团成员）",
+            "credit": "Gary Todd · CC0 (AI-assisted face redaction)",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:International_Culture_Week_2018-_Students_Present_Food_from_Home_Country.jpg",
             "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-            "position": "50% 57%"
+            "position": "50% 52%"
           }
         }
       ]
