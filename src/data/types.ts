@@ -120,10 +120,26 @@ export interface EditorialPhoto {
   altZh: string;
   credit: string;
   sourceUrl: string;
+  licenseUrl?: string;
   position?: string;
 }
 
 export type ExperiencePhotoKey = 'eat' | 'see' | 'try' | 'goOut';
+export interface ExperienceItem {
+  label: string;
+  labelZh: string;
+  photo: EditorialPhoto;
+}
+export interface ExperienceCategory {
+  key: ExperiencePhotoKey;
+  title: string;
+  titleZh: string;
+  tagline: string;
+  taglineZh: string;
+  more: string;
+  moreZh: string;
+  items: ExperienceItem[];
+}
 
 export interface RouteIntroPanel {
   city: string;
@@ -253,7 +269,7 @@ export interface Trip {
   /** null until the trip has a detail page. */
   highlightStrip: HighlightStrip | null;
   routeIntro: RouteIntro | null;
-  experiencePhotos?: Partial<Record<ExperiencePhotoKey, EditorialPhoto>>;
+  experience?: ExperienceCategory[];
   priceBreakdown: PriceBreakdownItem[] | null;
   card: TripCardInfo;
   /** null = not selectable in the apply form yet. */

@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import HeroSection from '../../components/v1/HeroSection.astro';
 import EntryNotice from '../../components/v1/EntryNotice.astro';
 import ContactFields from '../../components/v1/ContactFields.astro';
+import HomeDifference from '../../components/v1/HomeDifference.astro';
 import DestinationGrid from '../../components/v1/DestinationGrid.astro';
 import Faq from '../../components/v1/Faq.astro';
 import { tripsMeta } from '../../data/registry';
@@ -20,6 +21,8 @@ import { site } from '../../data/site';
 >
   <HeroSection isZh={true} />
   <EntryNotice isZh />
+
+  <HomeDifference isZh cta={{ href: site.instagramLegacyUrl, text: "看看我们的往期旅程 ↗" }} />
 
   <section id="itinerary" class="py-20">
     <div class="container">
@@ -59,35 +62,38 @@ import { site } from '../../data/site';
 
   <DestinationGrid isZh={true} />
 
-<Faq isZh={true} />
+  <Faq isZh={true} />
 
   <section id="apply" class="py-20">
     <div class="container">
-      <p class="section-eyebrow">申请</p>
-      <h2 class="section-title">提交你的申请</h2>
-      <form id="apply-form" class="grid md:grid-cols-2 gap-4 mt-8" action={`https://formsubmit.co/${site.email}`} method="POST">
-        <input type="hidden" name="_subject" value="新申请 — Explore China" />
+      <div style="max-width:44rem; margin:0 auto;">
+      <p class="section-eyebrow">联系</p>
+      <h2 class="section-title" style="text-align:left;">联系我们</h2>
+      <p class="section-sub" style="max-width:none; margin:0 0 2rem;">Explore China 是由学生运营的项目，旅程与各大学的社团及学生组织共同筹划。如果你有兴趣参加旅程，请先联系你所在学校的合作社团。一般咨询可通过此表单发送，我们将在 5 个工作日内回复。</p>
+      <form id="apply-form" class="grid md:grid-cols-2 gap-4" action={`https://formsubmit.co/${site.email}`} method="POST">
+        <input type="hidden" name="_subject" value="新咨询 — Explore China" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" value="https://www.explorechina.ca/zh/#apply" />
         <input type="text" name="_honey" style="display:none" />
         <ContactFields isZh />
-        <button type="button" id="apply-btn" class="md:col-span-2 justify-self-start bg-red-700 text-white px-7 py-3 hover:bg-red-800 transition-colors">提交申请</button>
+        <button type="button" id="apply-btn" class="md:col-span-2 justify-self-start bg-red-700 text-white px-7 py-3 hover:bg-red-800 transition-colors">发送留言</button>
       </form>
 
       <div id="apply-modal" class="apply-modal" style="display:none">
         <div class="apply-modal__backdrop"></div>
         <div class="apply-modal__box">
-          <h3 class="apply-modal__title">确认提交</h3>
-          <p class="apply-modal__text">你的申请将发送给我们的团队，我们会在 5 个工作日内通过邮件回复你。</p>
+          <h3 class="apply-modal__title">确认发送</h3>
+          <p class="apply-modal__text">你的留言将发送给我们的团队，我们会在 5 个工作日内通过邮件回复你。</p>
           <div class="apply-modal__actions">
             <button type="button" id="modal-cancel" class="apply-modal__btn apply-modal__btn--cancel">取消</button>
-            <button type="button" id="modal-confirm" class="apply-modal__btn apply-modal__btn--confirm">发送申请</button>
+            <button type="button" id="modal-confirm" class="apply-modal__btn apply-modal__btn--confirm">发送留言</button>
           </div>
         </div>
       </div>
 
       <div id="apply-toast" class="apply-toast" style="display:none"></div>
+      </div>
     </div>
   </section>
 </Layout>
@@ -184,7 +190,7 @@ import { site } from '../../data/site';
         headers: { 'Accept': 'application/json' }
       }).then(function (res) {
         if (res.ok) {
-          showToast('✓ 申请已发送！我们会在 5 个工作日内联系你。', 'success');
+          showToast('✓ 留言已发送！我们会在 5 个工作日内联系你。', 'success');
           form.reset();
         } else {
           showToast('出了点问题，请重试或直接发邮件给我们。', 'error');
@@ -192,7 +198,7 @@ import { site } from '../../data/site';
       }).catch(function () {
         showToast('网络错误，请检查连接后重试。', 'error');
       }).finally(function () {
-        btn.textContent = '提交申请';
+        btn.textContent = '发送留言';
         btn.disabled = false;
         confirmBtn.disabled = false;
       });

@@ -19,3 +19,56 @@ Each original image was individually reviewed and downloaded from the linked fre
 | east-suzhou-garden.jpg | [Terence Zheng — Lingering Garden](https://unsplash.com/photos/a-beautiful-chinese-garden-with-traditional-architecture-Of8w7PJk1yc) |
 
 The last photo replaced a visibly watermarked legacy image in the active East highlight strip. Older dormant gallery assets need a separate provenance audit before reuse.
+
+## East and South item-level photography — 2026-12-25
+
+All experience photographs are representative. Each item has bilingual alt text and the original creator/source/credit in its owning trip data. Unsplash photos use the [Unsplash License](https://unsplash.com/license); Wikimedia photos retain their listed attribution and license. Web-resolution resized copies are used.
+
+| Route / subject | File | Photographer / source / license |
+| --- | --- | --- |
+| east / Peking duck | east-exp-eat.jpg | [Wenhao Wang](https://unsplash.com/photos/crispy-peking-duck-with-mint-leaves-on-white-plate-tm4Y0NAUA48) |
+| east / Xiaolongbao | east-item-xiaolongbao.jpg | [Jonathan Lim](https://unsplash.com/photos/soup-dumplings-in-bamboo-steamer-brHBuAIS_TU) |
+| east / Zhajiang noodles | east-item-zhajiang-beijing.jpg | [N509FZ · CC BY-SA 4.0 (resized)](https://commons.wikimedia.org/wiki/File:Zhajiangmian_after_stirring_at_Fangzhuanchang_(20210115131416).jpg) |
+| east / Hot pot — late night | east-item-hotpot.jpg | [Leongsan](https://unsplash.com/photos/spicy-hot-pot-broth-with-various-ingredients-on-a-table-U_jfjAxoD4g) |
+| east / Night market snacks | east-item-beijing-snacks.jpg | [Christian Lue](https://unsplash.com/photos/a-person-standing-in-front-of-a-display-of-food-7GO2sU5uSEA) |
+| east / Great Wall — full day | east-exp-see.jpg | [Gabriel Xu](https://unsplash.com/photos/a-group-of-people-walking-up-the-great-wall-of-china-vAKCPNp4-sk) |
+| east / Forbidden City | east-city-beijing.jpg | [Vincent Guth](https://unsplash.com/photos/forbidden-city-H3tr01sfqGg) |
+| east / The Bund at night | east-exp-go-out.jpg | [Jakub Tomasik](https://unsplash.com/photos/crowd-on-the-bund-in-shanghai-6DJdJbtajYo) |
+| east / West Lake, Hangzhou | east-city-hangzhou.jpg | [WU SHANG](https://unsplash.com/photos/traditional-chinese-pavilion-on-a-lake-at-sunset-LsBK1OZFjtU) |
+| east / Classical gardens, Suzhou | east-suzhou-garden.jpg | [Terence Zheng](https://unsplash.com/photos/a-beautiful-chinese-garden-with-traditional-architecture-Of8w7PJk1yc) |
+| east / High-speed rail — 350 km/h | east-exp-try.jpg | [Eric Prouzet](https://unsplash.com/photos/modern-high-speed-train-at-a-station-platform-u_mFUO4V3HI) |
+| east / Hot spring soak | east-item-hot-spring-alt.jpg | [光术 山影](https://unsplash.com/photos/woman-relaxing-in-an-outdoor-hot-tub-SJcxDQeMzqI) |
+| east / EV showroom crawl — every brand you've never heard of | east-item-byd-show.jpg | [JustAnotherCarDesigner · CC0](https://commons.wikimedia.org/wiki/File:BYD_Seal_06_EV_001.jpg) |
+| east / Tea ceremony | east-item-tea-alt.jpg | [五玄土 ORIENTO](https://unsplash.com/photos/person-pouring-hot-water-on-white-cup-gy_DN08336U) |
+| east / Hand tie-dye (zha ran) | east-item-tie-dye-alt.jpg | [Jimmy Liu](https://unsplash.com/photos/wall-display-of-indigo-dyed-fabric-squares-nQX99aOzyXE) |
+| east / Hanfu dress-up | east-item-hanfu.jpg | [jing ai](https://unsplash.com/photos/two-women-in-traditional-chinese-clothing-in-a-garden-YshzU7xqNCw) |
+| east / TCM — bone-setting & acupuncture if you dare | east-item-acupuncture.jpg | [Kyle Hunter · Public domain](https://commons.wikimedia.org/wiki/File:Acupuncture1-1.jpg) |
+| east / Night market runs | east-item-night-market.jpg | [Jakub Tomasik](https://unsplash.com/photos/crowd-walking-through-traditional-shanghai-street-xzp3sCbJ_J8) |
+| east / Closing party | east-item-party.jpg | [Vitaly Gariev](https://unsplash.com/photos/friends-toasting-drinks-on-a-rooftop-party-JRfALjmzYMw) |
+| east / Free city days | east-item-free-day.jpg | [Onnuri Yi](https://unsplash.com/photos/person-taking-photo-in-shanghai-Z02gDqXMV8Q) |
+| east / Student exchange nights | east-item-student-alt.jpg | [david jun](https://unsplash.com/photos/group-of-young-adults-talking-3PXftv5J_gU) |
+| south / Chaoshan beef hotpot — fresh-cut, clear broth | south-item-eat-hotpot.jpg | [Clarayyt · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Chaoshan_Cuisine3.jpg) |
+| south / Yum cha (dim sum) — Cantonese morning tea cart service | south-item-eat-dimsum.jpg | [JIANG Yuting · Unsplash](https://unsplash.com/photos/dim-sum-in-a-bamboo-steamer-with-side-dishes-IhR3WOLuM7M) |
+| south / Xiamen shacha noodles | south-item-eat-noodles.jpg | [Jpatokal · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Mr_Lin_seafood_shachamian.jpg) |
+| south / Oyster omelette | south-item-eat-omelette.jpg | [水餃喵 · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Oyster_omelette_%E8%9A%9D%E7%83%99.jpg) |
+| south / Chaoshan yusheng — raw fish Teochew-style, like a coastal sashimi | south-item-eat-yusheng.jpg | [Pauloleong2002 · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Yusheng_(_in_Shunde,_Guangdong).jpg) |
+| south / Gulangyu Island — no cars, 13 former consulates | south-item-see-gulangyu.jpg | [Jerry Luo · CC BY 2.0](https://commons.wikimedia.org/wiki/File:Gulangyu_street.jpg) |
+| south / Ancient temple complex, Quanzhou | south-item-see-temple.jpg | [Vmenkov · CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Kaiyuan_Temple_-_main_courtyard_-_DSCF8575.JPG) |
+| south / Chaozhou Ancient City & Guangji Bridge | south-item-see-bridge.jpg | [Windmemories · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:20230206_Guangji_Bridge_01.jpg) |
+| south / Shenzhen skyline & Dafen Oil Painting Village | south-item-see-dafen.jpg | [Mx. Granger · CC0](https://commons.wikimedia.org/wiki/File:Artists_at_work_in_Dafen_Oil_Painting_Village.jpg) |
+| south / Subtropical botanical gardens | south-item-see-garden.jpg | [Metacladistics · CC BY 4.0](https://commons.wikimedia.org/wiki/File:Photo_taken_in_the_%22Rainforest%22_area_of_Xiamen_Botanical_Garden,_depicting_artificially_sprayed_mist_across_water.jpg) |
+| south / High-speed rail — 350 km/h | south-item-try-rail.jpg | [ChenSimon · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Fuxing_Train_at_Guangzhou_Railway_Station.jpg) |
+| south / Quanzhou zanhua — flower crown headdress, a Minnan folk dress tradition | south-item-try-zanhua.jpg | [三猎 · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:%E8%9F%B3%E5%9F%94%E5%A5%B31.jpg) |
+| south / E-bike city commute | south-item-try-ebike.jpg | [Dominic Kurniawan Suryaputra · Unsplash](https://unsplash.com/photos/a-group-of-people-riding-scooters-down-a-street-wa9SGzQkTsI) |
+| south / TCM tuina massage therapy | south-item-try-massage.jpg | [Toa Heftiba · Unsplash](https://unsplash.com/photos/person-massaging-the-back-of-a-woman-hBLf2nvp-Yc) |
+| south / Subtropical mountain hiking | south-item-try-hiking.jpg | [Dinkun Chen · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:WUTONG_MOUNTAIN,_SHENZHEN.jpg) |
+| south / Xiamen Zhongshan Road at night | south-item-go-zhongshan.jpg | [Vmenkov · CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Xiamen_-_Zhongshan_Rd_-_DSCF9914.JPG) |
+| south / Shenzhen nightlife | south-item-go-nightlife.jpg | [Zhen Yao · Unsplash](https://unsplash.com/photos/a-person-sits-in-a-chair-outside-a-food-stall-at-night-fqeDYWrfGk4) |
+| south / Free city days | south-item-go-freeday.jpg | [rheins · CC BY 3.0](https://commons.wikimedia.org/wiki/File:%E6%9B%BE%E5%8E%9D%E5%9E%B5%E6%B5%B7%E6%BB%A9_-_Zengcuo%E2%80%98an_Beach_-_2015.01_-_panoramio.jpg) |
+| south / Closing night | south-item-go-closing.jpg | [Anky Lau · Unsplash](https://unsplash.com/photos/a-group-of-people-toasting-with-drinks-at-a-dinner-table-vYK48O7HDOU) |
+| south / Xiamen | south-city-xiamen.jpg | [拍照铺 pjoup · Unsplash](https://unsplash.com/photos/an-aerial-view-of-a-city-and-a-body-of-water-30LZG4gvIE0) |
+| south / Quanzhou | south-city-quanzhou.jpg | [HMGiovanniV · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Xi_Jie_(West_Street),_Quanzhou_Aug_2023.jpg) |
+| south / Chaoshan | south-city-chaoshan.jpg | [SnowyAlex · Unsplash](https://unsplash.com/photos/a-chinese-building-with-red-lanterns-hanging-from-its-roof-w_jl7ZUU2h0) |
+| south / Shenzhen | south-city-shenzhen.jpg | [Charlie fong · CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:The_panorama_of_Futian_Shenzhen.jpg) |
+
+License links for licensed Wikimedia adaptations are attached to the entries. Original CC BY-SA images are resized and cropped for web display; derived local copies remain under their respective original licenses. Public-domain material is identified in the credit.

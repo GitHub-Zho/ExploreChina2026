@@ -3,6 +3,7 @@ import { SEASON_YEAR } from '../../data/season';
 import Layout from '../../layouts/Layout.astro';
 import { eastChinaTrip as trip } from '../../data/registry';
 import TripRundown from '../../components/v1/TripRundown.astro';
+import TripHighlightStrip from '../../components/v1/TripHighlightStrip.astro';
 import RouteCityGallery from '../../components/v1/RouteCityGallery.astro';
 import TripPriceBreakdown from '../../components/v1/TripPriceBreakdown.astro';
 import type { CityGuide, Landmark } from '../../data/types';
@@ -90,42 +91,7 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
     </div>
   </section>
 
-  <!-- Highlights Strip -->
-  <section class="highlights-strip" aria-label="Route highlights">
-    <div class="highlights-strip__header">
-      <p class="highlights-strip__eyebrow">Route Highlights</p>
-      <h2 class="highlights-strip__title">What you'll see</h2>
-    </div>
-    <div class="highlights-strip__stage">
-
-      <!-- Row 1 → left (images 1–9) -->
-      <div class="highlights-strip__row highlights-strip__row--1">
-        <div class="highlights-strip__track">
-          {stripRows[0].map(h => (
-            <div class="highlights-strip__card"><img src={h.src} alt={h.alt} loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
-          ))}
-          <!-- clone for seamless loop -->
-          {stripRows[0].map(h => (
-            <div class="highlights-strip__card" aria-hidden="true"><img src={h.src} alt="" loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Row 2 → right (images 10–18) -->
-      <div class="highlights-strip__row highlights-strip__row--2">
-        <div class="highlights-strip__track">
-          {stripRows[1].map(h => (
-            <div class="highlights-strip__card"><img src={h.src} alt={h.alt} loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
-          ))}
-          <!-- clone for seamless loop -->
-          {stripRows[1].map(h => (
-            <div class="highlights-strip__card" aria-hidden="true"><img src={h.src} alt="" loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
-          ))}
-        </div>
-      </div>
-
-    </div>
-  </section>
+  <TripHighlightStrip rows={stripRows} lang="en" />
 
   <section class="route-intro">
   <div class="route-intro__inner">
@@ -150,7 +116,7 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
 
 
 
-  <TripRundown lang="en" photos={trip.experiencePhotos} />
+  <TripRundown lang="en" categories={trip.experience!} />
 
   <section id="itinerary" class="section card tone-sand">
     <h2 class="section-title">10-day route at a glance</h2>
@@ -341,65 +307,5 @@ document.querySelectorAll('[data-day-toggle]').forEach(btn => {
     body.classList.toggle('is-open', !isOpen);
   });
 });
-
-// ── Highlights marquee (JS rAF — works in Safari) ──────
-(function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  document.querySelectorAll('.highlights-strip__stage').forEach(function (stage) {
-    var rows = stage.querySelectorAll('.highlights-strip__row');
-
-    rows.forEach(function (row, i) {
-      var track = row.querySelector('.highlights-strip__track');
-      if (!track) return;
-
-      // Measure set width from original (non-clone) cards
-      var originals = track.querySelectorAll('.highlights-strip__card:not([aria-hidden="true"])');
-      if (!originals.length) return;
-      var cardW = originals[0].offsetWidth; // 240px from CSS flex basis
-      var gap = 12; // matches CSS gap: 12px
-      var setWidth = originals.length * (cardW + gap); // 9 * 252 = 2268px
-
-      // Row 0 → left (-speed), Row 1 → right (+speed)
-      var isRight = (i === 1);
-      var speed = isRight ? 0.45 : 0.55;
-      var pos = isRight ? -setWidth : 0;
-      var paused = false;
-
-      // Hover: pause this row only
-      row.addEventListener('mouseenter', function () { paused = true; });
-      row.addEventListener('mouseleave', function () { paused = false; });
-
-      // Mobile tap: toggle caption on card
-      row.addEventListener('click', function (e) {
-        var card = e.target.closest('.highlights-strip__card');
-        var allCards = stage.querySelectorAll('.highlights-strip__card');
-        if (card) {
-          var wasActive = card.classList.contains('is-active');
-          allCards.forEach(function (c) { c.classList.remove('is-active'); });
-          if (!wasActive) { card.classList.add('is-active'); paused = true; }
-          else { paused = false; }
-        } else {
-          allCards.forEach(function (c) { c.classList.remove('is-active'); });
-          paused = false;
-        }
-      });
-
-      // Set initial position immediately (row 2 starts at -setWidth)
-      track.style.transform = 'translate3d(' + pos + 'px, 0, 0)';
-
-      function tick() {
-        if (!paused) {
-          pos += isRight ? speed : -speed;
-          if (!isRight && pos <= -setWidth) pos += setWidth;
-          if (isRight  && pos >= 0)         pos  = -setWidth;
-          track.style.transform = 'translate3d(' + pos + 'px, 0, 0)';
-        }
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
-  });
-}());
 
 </script>

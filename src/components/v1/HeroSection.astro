@@ -2,7 +2,7 @@
 import { SEASON_YEAR } from '../../data/season';
 const { isZh = false } = Astro.props;
 ---
-<section class="hero" aria-label="Hero" id="overview">
+<section class="hero" aria-label={isZh ? '探索中国' : 'Hero'} id="overview">
   <div class="hero__bg">
     <img src="/images/places/shanghai-hero-1.jpg" alt="" aria-hidden="true" fetchpriority="high" />
   </div>
@@ -36,7 +36,7 @@ const { isZh = false } = Astro.props;
   </p>
 
   <div class="hero__scroll-hint" aria-hidden="true">
-    <span>Scroll</span>
+    <span>{isZh ? '下滑探索' : 'Scroll'}</span>
     <div class="hero__scroll-line"></div>
   </div>
 </section>

@@ -34,7 +34,7 @@ const isZh = lang === 'zh';
       </div>
     </div>
     <div class="text-sm">
-      <p class="font-semibold mb-1">Contact</p>
+      <p class="font-semibold mb-1">{isZh ? '联系我们' : 'Contact'}</p>
       <a class="text-stone-700" href={`mailto:${site.email}`}>{site.email}</a>
       <p class="mt-1 text-stone-600">{site.instagram}</p>
       <p class="text-stone-600">{site.wechat}</p>

@@ -108,7 +108,8 @@ src/
 │   ├── HomeDifference.astro  # "Fruit" interactive section (homepage)
 │   ├── DestinationGrid.astro # Horizontal scroll gallery (wheel → horizontal JS)
 │   ├── Faq.astro             # Homepage FAQ (emotional tone)
-│   ├── TripRundown.astro     # "The experience" section; optional route editorial photos from trip data
+│   ├── TripRundown.astro     # Four shared horizontal experience rails, bilingual items and photos from trip data
+│   ├── TripHighlightStrip.astro # Shared EN/ZH responsive rAF marquee, pause and caption interactions
 │   ├── RouteCityGallery.astro # Bilingual manual city tabs, imagery and text from trip data
 │   └── TripPriceBreakdown.astro  # Bar chart; requires price+items props from trip
 ├── components/ApplyForm.jsx  # React island; schedule via props; Google Sheet post
@@ -149,7 +150,7 @@ Read README “Updating visa and travel guidance” before changing `entry.ts` o
 
 ### 6. Images
 - All local images in `public/images/` (~34MB), compressed to ≤2000px
-- The ZH south-china highlight strip uses 4 remote `images.unsplash.com` URLs (allowed; only `source.unsplash.com` is banned)
+- The ZH south-china legacy highlight strip uses 4 remote `images.unsplash.com` URLs (allowed; only `source.unsplash.com` is banned)
 - 10 unreferenced `hk-*`/`hongkong-*` images are intentional spares for future HK content
 - Never use `/736x/` Pinterest thumbnails — always `/originals/` resolution
 
@@ -159,7 +160,7 @@ Read README “Updating visa and travel guidance” before changing `entry.ts` o
 
 ### 8. Trip-Page Accordions & Marquees
 - All four trip pages use the `.stop-list` text accordion (the old landmark-carousel was fully removed — markup, JS, and CSS)
-- EN highlight marquees animate via rAF JS; **ZH marquees are static by design** (no `hs-cycle3` CSS exists)
+- Both EN/ZH highlight marquees use the same responsive animation component (owner requested parity); respects reduced motion, and supports hover/tap pause.
 - South China EN and ZH highlight strips intentionally show **different card sets** — do not "sync" them without a content decision
 - Marquee clone cards are rendered by mapping the same data array again with `aria-hidden="true"` — never duplicate the data
 

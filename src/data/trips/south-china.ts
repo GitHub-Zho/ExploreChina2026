@@ -650,31 +650,368 @@ export const southChinaTrip: Trip = {
     colophonHtmlZh: '10天 &nbsp;&middot;&nbsp; 厦门 &middot; 泉州 &middot; 潮汕 &middot; 深圳',
     panels: [
       {
-        city: 'Xiamen',
-        cityZh: '厦门',
-        prose: "The sea arrives before the city does. You smell it first — salt and rain and something faintly sweet that turns out to be incense from the temple at the end of the lane. On Gulangyu the streets are too narrow for cars, which means you hear everything: piano scales from a second-floor window, the clatter of a bicycle, someone's grandmother arguing with a fruit seller. The pace is different here. You will notice it by the end of the first afternoon.",
-        proseZh: '海比城市先到。你先闻到它——盐味、雨气，还有一丝来自巷子尽头庙宇的香烟。鼓浪屿的路窄得不够车过，于是你听见了一切：二楼窗户里的钢琴音阶，自行车经过的声音，有人的阿嬷在和水果摊吵架。节奏在这里不一样，你第一个下午就能感觉到。',
+        "city": "Xiamen",
+        "cityZh": "厦门",
+        "tagline": "Sea breeze and old-world streets.",
+        "taglineZh": "鹭岛海风，闽南老街",
+        "prose": "Xiamen is an island city shaped by sea trade and the journeys of overseas Chinese. On car-free Gulangyu, colonial villas, leafy lanes and the sounds of everyday life mingle. Across the water, Zhongshan Road comes alive as evening falls.",
+        "proseZh": "厦门是一座被海风与侨乡历史塑造的城市。鼓浪屿没有汽车，洋楼、小巷与琴声交织在一起；回到市区，日暮后的中山路又是另一番烟火气。",
+        "photo": {
+          "src": "/images/editorial/south-city-xiamen.jpg",
+          "alt": "Xiamen city and coastal waters from above",
+          "altZh": "俯瞰厦门城景与海岸",
+          "credit": "拍照铺 pjoup · Unsplash",
+          "sourceUrl": "https://unsplash.com/photos/an-aerial-view-of-a-city-and-a-body-of-water-30LZG4gvIE0",
+          "position": "50% 50%",
+          "licenseUrl": "https://unsplash.com/license"
+        }
       },
       {
-        city: 'Quanzhou',
-        cityZh: '泉州',
-        prose: 'Marco Polo called this harbour the finest he had ever seen. That was the thirteenth century. The Tang dynasty mosque still stands. The Song dynasty temple still holds its incense smoke. In the side streets you find stone carvings in Arabic and Tamil alongside Chinese characters — because this was the port the whole world passed through, and it kept the marks. The diaspora that built Chinatowns from Vancouver to Singapore started leaving from docks like these.',
-        proseZh: '马可·波罗说这里是他见过最好的港口，那是十三世纪。唐代清真寺还在。宋代寺庙的香火还在续。街边的石刻上有阿拉伯文、泰米尔文和汉字并排——因为这曾是全世界都要经过的港口，它留下了所有人的痕迹。从温哥华到新加坡，建起唐人街的那批离乡者，就是从这样的码头出发的。',
+        "city": "Quanzhou",
+        "cityZh": "泉州",
+        "tagline": "Where the world once came ashore.",
+        "taglineZh": "海丝古港，万般信仰",
+        "prose": "Quanzhou was a meeting point of the maritime Silk Roads. Its ancient temples, historic mosques and old streets tell stories of centuries of trade and cultural exchange. Walk through the city and you can feel these traditions living side by side.",
+        "proseZh": "泉州曾是海上丝绸之路的重要港口。古寺、清真寺和老街记录着数百年的贸易与文化交流。走过街巷，你会看到不同信仰和传统如何融入这座城市的日常。",
+        "photo": {
+          "src": "/images/editorial/south-city-quanzhou.jpg",
+          "alt": "Quanzhou West Street and Kaiyuan Temple twin pagodas",
+          "altZh": "泉州西街与开元寺双塔",
+          "credit": "HMGiovanniV · CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xi_Jie_(West_Street),_Quanzhou_Aug_2023.jpg",
+          "position": "50% 50%",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
       },
       {
-        city: 'Chaoshan',
-        cityZh: '潮汕',
-        prose: "Chaoshan moves at the speed of tea. A session here is not a tourist activity — it's how people talk. Your host will fill the tiny cup before it empties; refusing means you want to leave. Sit long enough and the conversation finds its own rhythm. The beef at dinner was in a paddock this morning. The noodles were made by hand two hours ago. Everything is closer to its source than you expect.",
-        proseZh: '潮汕按功夫茶的速度运转。在这里，喝茶不是旅游项目，是人们说话的方式。主人会在杯子见底前续满；拒绝意味着你要走了。坐够久，对话会找到自己的节奏。晚饭桌上的牛肉今天早上还在田里，面条两个小时前刚手工做好。一切都比你以为的更靠近它的来处。',
+        "city": "Chaoshan",
+        "cityZh": "潮汕",
+        "tagline": "Tradition, served one cup at a time.",
+        "taglineZh": "功夫茶香，潮州古城",
+        "prose": "Chaoshan keeps its own rhythm: gongfu tea, fresh local food and centuries-old Teochew traditions. In Chaozhou, old lanes lead to the Guangji Bridge across the Han River; in Shantou, the old commercial streets reveal a coastal trading history.",
+        "proseZh": "潮汕有自己的生活节奏：一杯功夫茶、鲜切牛肉与延续至今的潮州传统。潮州古城的小巷通向横跨韩江的广济桥，汕头的老商业街则保留着海港商埠的历史。",
+        "photo": {
+          "src": "/images/editorial/south-city-chaoshan.jpg",
+          "alt": "Traditional Chaozhou building hung with red lanterns",
+          "altZh": "潮州传统建筑与红灯笼",
+          "credit": "SnowyAlex · Unsplash",
+          "sourceUrl": "https://unsplash.com/photos/a-chinese-building-with-red-lanterns-hanging-from-its-roof-w_jl7ZUU2h0",
+          "position": "50% 50%",
+          "licenseUrl": "https://unsplash.com/license"
+        }
       },
       {
-        city: 'Shenzhen',
-        cityZh: '深圳',
-        prose: 'Shenzhen announces itself through scale. The buildings are enormous and new and completely unapologetic about it. There is no nostalgia here — the city is 45 years old and knows it. What you find instead is energy: the electronics market where engineers source components at 8am, the art district that appeared in a former factory compound, the young residents who came from everywhere else and are still figuring out what kind of place this is.',
-        proseZh: '深圳用体量宣告自己。楼很高，很新，毫不道歉。这座城市45岁，它知道。没有怀旧，只有能量：电子市场里清晨八点就来取货的工程师，旧厂房里长出来的艺术区，从四面八方来的年轻人，还在摸索这地方究竟是什么。',
+        "city": "Shenzhen",
+        "cityZh": "深圳",
+        "tagline": "A city still inventing tomorrow.",
+        "taglineZh": "摩登天际线，科技未来",
+        "prose": "Shenzhen is a city of striking contrasts, from futuristic towers to bustling electronics markets and the Dafen art district. Its young energy, new technologies and rapid pace make it a window into how contemporary China is changing.",
+        "proseZh": "深圳的摩天大楼、热闹的电子市场与大芬艺术区形成鲜明对比。这里汇集年轻人、新科技与不断变化的城市生活，也是观察当代中国发展的一扇窗口。",
+        "photo": {
+          "src": "/images/editorial/south-city-shenzhen.jpg",
+          "alt": "Shenzhen Futian skyline, with Ping An Finance Centre",
+          "altZh": "深圳福田天际线与平安金融中心",
+          "credit": "Charlie fong · CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_panorama_of_Futian_Shenzhen.jpg",
+          "position": "50% 50%",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
       },
     ],
   },
+  experience: [
+    {
+      "key": "eat",
+      "title": "Eat",
+      "titleZh": "吃",
+      "tagline": "The food on this route is the destination.",
+      "taglineZh": "这条路线的食物，本身就是目的地",
+      "more": "More along the way",
+      "moreZh": "更多等你发现",
+      "items": [
+        {
+          "label": "Chaoshan beef hotpot — fresh-cut, clear broth",
+          "labelZh": "潮汕牛肉火锅（现切现涮）",
+          "photo": {
+            "src": "/images/editorial/south-item-eat-hotpot.jpg",
+            "alt": "Chaoshan beef hotpot",
+            "altZh": "潮汕牛肉火锅",
+            "credit": "Clarayyt · CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chaoshan_Cuisine3.jpg",
+            "position": "50% 50%",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
+        {
+          "label": "Yum cha (dim sum) — Cantonese morning tea cart service",
+          "labelZh": "广式早茶——正宗点心推车服务",
+          "photo": {
+            "src": "/images/editorial/south-item-eat-dimsum.jpg",
+            "alt": "Dim sum in a bamboo steamer with side dishes",
+            "altZh": "竹蒸笼点心与配菜",
+            "credit": "JIANG Yuting · Unsplash",
+            "sourceUrl": "https://unsplash.com/photos/dim-sum-in-a-bamboo-steamer-with-side-dishes-IhR3WOLuM7M",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Xiamen shacha noodles",
+          "labelZh": "厦门沙茶面",
+          "photo": {
+            "src": "/images/editorial/south-item-eat-noodles.jpg",
+            "alt": "Seafood shacha noodles at a restaurant on Gulangyu, Xiamen",
+            "altZh": "厦门鼓浪屿海鲜沙茶面",
+            "credit": "Jpatokal · CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mr_Lin_seafood_shachamian.jpg",
+            "position": "50% 50%",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
+        {
+          "label": "Oyster omelette",
+          "labelZh": "海蛎煎",
+          "photo": {
+            "src": "/images/editorial/south-item-eat-omelette.jpg",
+            "alt": "Teochew oyster omelette",
+            "altZh": "潮汕蚝烙",
+            "credit": "水餃喵 · CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oyster_omelette_%E8%9A%9D%E7%83%99.jpg",
+            "position": "50% 50%",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
+        {
+          "label": "Chaoshan yusheng — raw fish Teochew-style, like a coastal sashimi",
+          "labelZh": "潮汕鱼生——类似风味刺身的潮式生鱼料理",
+          "photo": {
+            "src": "/images/editorial/south-item-eat-yusheng.jpg",
+            "alt": "Cantonese-style yusheng from Shunde, Guangdong (representative raw-fish dish)",
+            "altZh": "广东顺德鱼生（生鱼料理示意）",
+            "credit": "Pauloleong2002 · CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yusheng_(_in_Shunde,_Guangdong).jpg",
+            "position": "50% 50%",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "see",
+      "title": "See",
+      "titleZh": "看",
+      "tagline": "The places that live up to the photos.",
+      "taglineZh": "那些真的值得来看的地方",
+      "more": "More depending on route",
+      "moreZh": "更多因路线而异",
+      "items": [
+        {
+          "label": "Gulangyu Island — no cars, 13 former consulates",
+          "labelZh": "鼓浪屿——无车小岛，13国领事馆旧址",
+          "photo": {
+            "src": "/images/editorial/south-item-see-gulangyu.jpg",
+            "alt": "Historic street on Gulangyu Island in Xiamen",
+            "altZh": "厦门鼓浪屿历史街巷",
+            "credit": "Jerry Luo · CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gulangyu_street.jpg",
+            "position": "50% 50%",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+          }
+        },
+        {
+          "label": "Ancient temple complex, Quanzhou",
+          "labelZh": "泉州古寺庙群（唐宋遗址）",
+          "photo": {
+            "src": "/images/editorial/south-item-see-temple.jpg",
+            "alt": "Kaiyuan Temple courtyard in Quanzhou",
+            "altZh": "泉州开元寺庭院",
+            "credit": "Vmenkov · CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaiyuan_Temple_-_main_courtyard_-_DSCF8575.JPG",
+            "position": "50% 50%",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
+        {
+          "label": "Chaozhou Ancient City & Guangji Bridge",
+          "labelZh": "潮州古城与广济桥",
+          "photo": {
+            "src": "/images/editorial/south-item-see-bridge.jpg",
+            "alt": "Historic Guangji Bridge across the Han River in Chaozhou",
+            "altZh": "潮州韩江广济桥",
+            "credit": "Windmemories · CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:20230206_Guangji_Bridge_01.jpg",
+            "position": "50% 50%",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
+        {
+          "label": "Shenzhen skyline & Dafen Oil Painting Village",
+          "labelZh": "深圳天际线与大芬油画村",
+          "photo": {
+            "src": "/images/editorial/south-item-see-dafen.jpg",
+            "alt": "Artists working in Dafen Oil Painting Village, Shenzhen",
+            "altZh": "深圳大芬油画村的创作场景",
+            "credit": "Mx. Granger · CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artists_at_work_in_Dafen_Oil_Painting_Village.jpg",
+            "position": "50% 50%",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        },
+        {
+          "label": "Subtropical botanical gardens",
+          "labelZh": "亚热带植物园景观",
+          "photo": {
+            "src": "/images/editorial/south-item-see-garden.jpg",
+            "alt": "Mist over water in Xiamen Botanical Garden rainforest area",
+            "altZh": "厦门植物园雨林区的水面与雾气",
+            "credit": "Metacladistics · CC BY 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Photo_taken_in_the_%22Rainforest%22_area_of_Xiamen_Botanical_Garden,_depicting_artificially_sprayed_mist_across_water.jpg",
+            "position": "50% 50%",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "try",
+      "title": "Try",
+      "titleZh": "玩",
+      "tagline": "Things you can only do here.",
+      "taglineZh": "只有在这里才能体验的事",
+      "more": "More to be announced",
+      "moreZh": "更多待定",
+      "items": [
+        {
+          "label": "High-speed rail — 350 km/h",
+          "labelZh": "高铁（时速350公里）",
+          "photo": {
+            "src": "/images/editorial/south-item-try-rail.jpg",
+            "alt": "Fuxing high-speed train at Guangzhou Railway Station",
+            "altZh": "广州站复兴号高速列车",
+            "credit": "ChenSimon · CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fuxing_Train_at_Guangzhou_Railway_Station.jpg",
+            "position": "50% 50%",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
+        {
+          "label": "Quanzhou zanhua — flower crown headdress, a Minnan folk dress tradition",
+          "labelZh": "泉州簪花——以鲜花编成头冠的闽南传统民俗",
+          "photo": {
+            "src": "/images/editorial/south-item-try-zanhua.jpg",
+            "alt": "Traditional zanhua flower headdress in Xunpu, Quanzhou",
+            "altZh": "泉州蟳埔传统簪花围",
+            "credit": "三猎 · CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%9F%B3%E5%9F%94%E5%A5%B31.jpg",
+            "position": "50% 50%",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
+        {
+          "label": "E-bike city commute",
+          "labelZh": "电动车骑行通勤体验",
+          "photo": {
+            "src": "/images/editorial/south-item-try-ebike.jpg",
+            "alt": "Scooter commuters at a Chinese city crossing (representative transport scene in Shanghai)",
+            "altZh": "城市街头的电动车骑行通勤（上海场景示意）",
+            "credit": "Dominic Kurniawan Suryaputra · Unsplash",
+            "sourceUrl": "https://unsplash.com/photos/a-group-of-people-riding-scooters-down-a-street-wa9SGzQkTsI",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "TCM tuina massage therapy",
+          "labelZh": "中医推拿理疗",
+          "photo": {
+            "src": "/images/editorial/south-item-try-massage.jpg",
+            "alt": "Hands massaging a back (representative massage photograph, not a specified tuina session)",
+            "altZh": "背部按摩（推拿体验场景示意，非具体推拿项目照片）",
+            "credit": "Toa Heftiba · Unsplash",
+            "sourceUrl": "https://unsplash.com/photos/person-massaging-the-back-of-a-woman-hBLf2nvp-Yc",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Subtropical mountain hiking",
+          "labelZh": "亚热带山间徒步",
+          "photo": {
+            "src": "/images/editorial/south-item-try-hiking.jpg",
+            "alt": "Wutong Mountain in Shenzhen (representative subtropical hiking landscape)",
+            "altZh": "深圳梧桐山（亚热带山地风光示意）",
+            "credit": "Dinkun Chen · CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:WUTONG_MOUNTAIN,_SHENZHEN.jpg",
+            "position": "50% 50%",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "goOut",
+      "title": "Go out",
+      "titleZh": "夜场",
+      "tagline": "The parts you'll actually talk about after.",
+      "taglineZh": "你回去之后还会聊的那些",
+      "more": "More depending on what the group finds",
+      "moreZh": "更多等大家一起决定",
+      "items": [
+        {
+          "label": "Xiamen Zhongshan Road at night",
+          "labelZh": "厦门中山路夜游",
+          "photo": {
+            "src": "/images/editorial/south-item-go-zhongshan.jpg",
+            "alt": "Zhongshan Road in Xiamen after dark",
+            "altZh": "厦门中山路夜景",
+            "credit": "Vmenkov · CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xiamen_-_Zhongshan_Rd_-_DSCF9914.JPG",
+            "position": "50% 50%",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
+        {
+          "label": "Shenzhen nightlife",
+          "labelZh": "深圳夜生活",
+          "photo": {
+            "src": "/images/editorial/south-item-go-nightlife.jpg",
+            "alt": "A late-night food stall in Shenzhen",
+            "altZh": "深圳夜晚的路边食摊",
+            "credit": "Zhen Yao · Unsplash",
+            "sourceUrl": "https://unsplash.com/photos/a-person-sits-in-a-chair-outside-a-food-stall-at-night-fqeDYWrfGk4",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Free city days",
+          "labelZh": "城市自由日",
+          "photo": {
+            "src": "/images/editorial/south-item-go-freeday.jpg",
+            "alt": "Xiamen beach at Zengcuo’an, a possible free-day setting",
+            "altZh": "厦门曾厝垵海滩（自由活动场景示意）",
+            "credit": "rheins · CC BY 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%9B%BE%E5%8E%9D%E5%9E%B5%E6%B5%B7%E6%BB%A9_-_Zengcuo%E2%80%98an_Beach_-_2015.01_-_panoramio.jpg",
+            "position": "50% 50%",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+          }
+        },
+        {
+          "label": "Closing night",
+          "labelZh": "结营之夜",
+          "photo": {
+            "src": "/images/editorial/south-item-go-closing.jpg",
+            "alt": "People toasting together at a dinner table (representative gathering)",
+            "altZh": "朋友聚餐举杯（结营聚会示意）",
+            "credit": "Anky Lau · Unsplash",
+            "sourceUrl": "https://unsplash.com/photos/a-group-of-people-toasting-with-drinks-at-a-dinner-table-vYK48O7HDOU",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        }
+      ]
+    }
+  ],
   priceBreakdown: [
     { label: 'Accommodation', labelZh: '住宿', noteHtml: '<strong>4–5★ hotel</strong>, shared double room', noteHtmlZh: '<strong>4–5星酒店</strong>，双人间', pct: 37 },
     { label: 'Food & dining', labelZh: '餐饮', noteHtml: 'Local specialty restaurants daily', noteHtmlZh: '每日特色餐厅', pct: 31 },

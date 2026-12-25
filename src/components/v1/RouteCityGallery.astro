@@ -29,7 +29,7 @@ const zh = lang === 'zh';
         {panel.photo && (
           <figure class="city-gallery__photo">
             <img src={panel.photo.src} alt={zh ? panel.photo.altZh : panel.photo.alt} loading="lazy" decoding="async" style={{ objectPosition: panel.photo.position || 'center' }} />
-            <figcaption><a href={panel.photo.sourceUrl} target="_blank" rel="noopener noreferrer">{panel.photo.credit} / Unsplash</a></figcaption>
+            <figcaption><a href={panel.photo.sourceUrl} target="_blank" rel="noopener noreferrer">{panel.photo.credit}{panel.photo.sourceUrl.includes("unsplash.com") && !panel.photo.credit.includes("Unsplash") ? " / Unsplash" : ""}</a>{panel.photo.licenseUrl && <> · <a href={panel.photo.licenseUrl} target="_blank" rel="noopener noreferrer">{zh ? "授权" : "License"}</a></>}</figcaption>
           </figure>
         )}
       </div>

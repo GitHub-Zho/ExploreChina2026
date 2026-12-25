@@ -31,14 +31,14 @@ const isZh = lang === 'zh';
           <a href={isZh ? '/zh/about' : '/about'} class="navbar__plain-link text-white text-sm">{isZh ? '关于' : 'About'}</a>
           <a href={alternateHref} class="navbar__lang text-white text-sm">{alternateLabel}</a>
           {minimalShowApply && (
-            <a href="/apply" class="btn btn--primary bg-red-700 text-white px-5 py-2 text-sm font-semibold hover:bg-red-800 transition-colors">{isZh ? '立即报名' : 'Apply'}</a>
+            <a href={isZh ? '/zh/apply' : '/apply'} class="btn btn--primary bg-red-700 text-white px-5 py-2 text-sm font-semibold hover:bg-red-800 transition-colors">{isZh ? '立即报名' : 'Apply'}</a>
           )}
         </div>
         <!-- Mobile: lang + hamburger grouped right -->
         <div class="navbar__mobile-right md:hidden flex items-center gap-2">
           <a href={alternateHref} class="navbar__lang navbar__lang--mobile text-sm" style="color:#1a1a1a;">{alternateLabel}</a>
         <!-- Mobile hamburger (minimal) -->
-        <button class="navbar__hamburger md:hidden text-gray-900" id="hamburger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <button class="navbar__hamburger md:hidden text-gray-900" id="hamburger-btn" aria-label={isZh ? '打开菜单' : 'Open menu'} data-label-open={isZh ? '打开菜单' : 'Open menu'} data-label-close={isZh ? '关闭菜单' : 'Close menu'} aria-expanded="false" aria-controls="mobile-menu">
           <svg id="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"/>
             <line x1="3" y1="12" x2="21" y2="12"/>
@@ -53,7 +53,7 @@ const isZh = lang === 'zh';
       </>
     ) : (
       <>
-        <nav class="navbar__links hidden md:flex gap-8 text-sm font-medium tracking-wide text-white" aria-label="Main navigation">
+        <nav class="navbar__links hidden md:flex gap-8 text-sm font-medium tracking-wide text-white" aria-label={isZh ? '主导航' : 'Main navigation'}>
           <a href={isZh ? '/zh/' : '/'}>{isZh ? '首页' : 'Home'}</a>
           <a href={isZh ? '/zh/trips' : '/trips'}>{isZh ? '行程' : 'Trips'}</a>
           <a href={isZh ? '/zh/handbook' : '/handbook'}>{isZh ? '手册' : 'Handbook'}</a>
@@ -61,13 +61,13 @@ const isZh = lang === 'zh';
         </nav>
         <div class="navbar__actions hidden md:flex items-center gap-3">
           <a href={alternateHref} class="navbar__lang text-white text-sm">{alternateLabel}</a>
-          <a href="/apply" class="btn btn--primary bg-red-700 text-white px-5 py-2 text-sm font-semibold hover:bg-red-800 transition-colors">{isZh ? '立即报名' : 'Apply'}</a>
+          <a href={isZh ? '/zh/apply' : '/apply'} class="btn btn--primary bg-red-700 text-white px-5 py-2 text-sm font-semibold hover:bg-red-800 transition-colors">{isZh ? '立即报名' : 'Apply'}</a>
         </div>
         <!-- Mobile: lang + hamburger grouped right -->
         <div class="navbar__mobile-right md:hidden flex items-center gap-2">
           <a href={alternateHref} class="navbar__lang navbar__lang--mobile text-sm" style="color:#1a1a1a;">{alternateLabel}</a>
         <!-- Mobile hamburger (standard) -->
-        <button class="navbar__hamburger md:hidden text-gray-900" id="hamburger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <button class="navbar__hamburger md:hidden text-gray-900" id="hamburger-btn" aria-label={isZh ? '打开菜单' : 'Open menu'} data-label-open={isZh ? '打开菜单' : 'Open menu'} data-label-close={isZh ? '关闭菜单' : 'Close menu'} aria-expanded="false" aria-controls="mobile-menu">
           <svg id="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"/>
             <line x1="3" y1="12" x2="21" y2="12"/>
@@ -89,12 +89,12 @@ const isZh = lang === 'zh';
     class="mobile-menu"
     aria-hidden="true"
   >
-    <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+    <nav class="mobile-menu__nav" aria-label={isZh ? '移动端导航' : 'Mobile navigation'}>
       <a href={isZh ? '/zh/' : '/'} class="mobile-menu__link">{isZh ? '首页' : 'Home'}</a>
       <a href={isZh ? '/zh/trips' : '/trips'} class="mobile-menu__link">{isZh ? '行程' : 'Trips'}</a>
       <a href={isZh ? '/zh/handbook' : '/handbook'} class="mobile-menu__link">{isZh ? '手册' : 'Handbook'}</a>
       <a href={isZh ? '/zh/about' : '/about'} class="mobile-menu__link">{isZh ? '关于' : 'About'}</a>
-      <a href="/apply" class="mobile-menu__link">{isZh ? '立即报名' : 'Apply'}</a>
+      <a href={isZh ? '/zh/apply' : '/apply'} class="mobile-menu__link">{isZh ? '立即报名' : 'Apply'}</a>
     </nav>
   </div>
   <!-- Backdrop -->
@@ -199,6 +199,7 @@ const isZh = lang === 'zh';
     backdrop.classList.add('is-open');
     menu.setAttribute('aria-hidden', 'false');
     btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-label', btn.dataset.labelClose || 'Close menu');
     hamburgerIcon.classList.add('hidden');
     closeIcon.classList.remove('hidden');
   }
@@ -208,6 +209,7 @@ const isZh = lang === 'zh';
     backdrop.classList.remove('is-open');
     menu.setAttribute('aria-hidden', 'true');
     btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', btn.dataset.labelOpen || 'Open menu');
     hamburgerIcon.classList.remove('hidden');
     closeIcon.classList.add('hidden');
   }

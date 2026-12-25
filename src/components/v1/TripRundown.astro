@@ -1,14 +1,11 @@
 ---
-import type { EditorialPhoto, ExperiencePhotoKey } from '../../data/types';
+import type { ExperienceCategory } from '../../data/types';
 interface Props {
-  lang?: 'en' | 'zh';
-  route?: 'east' | 'south';
-  photos?: Partial<Record<ExperiencePhotoKey, EditorialPhoto>>;
+  lang: 'en' | 'zh';
+  categories: ExperienceCategory[];
 }
-const { lang = 'en', route = 'east', photos } = Astro.props;
-const photoKeys: ExperiencePhotoKey[] = ['eat', 'see', 'try', 'goOut'];
+const { lang, categories } = Astro.props;
 const zh = lang === 'zh';
-const isSouth = route === 'south';
 
 const rotatorItems = zh ? [
   { what: '历史',   desc: '塑造历史的思维与交流方式' },
@@ -22,133 +19,6 @@ const rotatorItems = zh ? [
   { what: 'a trip',     desc: 'a chance to feel a world that is genuinely different' },
 ];
 
-const eastColumnsZh = [
-  {
-    cat: '吃',
-    bg: '吃',
-    tagline: '光美食就值这趟旅程',
-    items: ['北京烤鸭', '小笼包', '炸酱面', '深夜火锅', '夜市小吃'],
-    more: '更多等你发现',
-  },
-  {
-    cat: '看',
-    bg: '看',
-    tagline: '那些真的值得来看的地方',
-    items: ['长城（全天）', '故宫', '外滩夜景', '西湖（杭州）', '苏州古典园林'],
-    more: '更多因路线而异',
-  },
-  {
-    cat: '玩',
-    bg: '玩',
-    tagline: '只有在这里才能体验的事',
-    items: ['高铁（时速350公里）', '温泉泡汤', '逛电车展厅——一堆你从没听过的国产品牌', '茶道体验', '扎染手工艺', '汉服穿着', '中医体验（正骨、针灸——如果你敢的话）'],
-    more: '更多待定',
-  },
-  {
-    cat: '夜场',
-    bg: '夜',
-    tagline: '你回去之后还会聊的那些',
-    items: ['夜市夜游', '结束派对', '城市自由日', '学生交流之夜'],
-    more: '更多等大家一起决定',
-  },
-];
-
-const eastColumnsEn = [
-  {
-    cat: 'Eat',
-    bg: 'E',
-    tagline: 'The food alone is worth the trip.',
-    items: ['Peking duck', 'Xiaolongbao', 'Zhajiang noodles', 'Hot pot — late night', 'Night market snacks'],
-    more: 'More along the way',
-  },
-  {
-    cat: 'See',
-    bg: 'S',
-    tagline: 'The places that live up to the photos.',
-    items: ['Great Wall — full day', 'Forbidden City', 'The Bund at night', 'West Lake, Hangzhou', 'Classical gardens, Suzhou'],
-    more: 'More depending on route',
-  },
-  {
-    cat: 'Try',
-    bg: 'T',
-    tagline: 'Things you can only do here.',
-    items: ['High-speed rail — 350 km/h', 'Hot spring soak', "EV showroom crawl — every brand you've never heard of", 'Tea ceremony', 'Hand tie-dye (zha ran)', 'Hanfu dress-up', 'TCM — bone-setting & acupuncture if you dare'],
-    more: 'More to be announced',
-  },
-  {
-    cat: 'Go out',
-    bg: 'G',
-    tagline: "The parts you'll actually talk about after.",
-    items: ['Night market runs', 'Closing party', 'Free city days', 'Student exchange nights'],
-    more: "More depending on what the group finds",
-  },
-];
-
-const southColumnsZh = [
-  {
-    cat: '吃',
-    bg: '吃',
-    tagline: '这条路线的食物，本身就是目的地',
-    items: ['潮汕牛肉火锅（现切现涮）', '广式早茶——正宗点心推车服务', '厦门沙茶面', '海蛎煎', '潮汕鱼生——类似风味刺身的潮式生鱼料理'],
-    more: '更多等你发现',
-  },
-  {
-    cat: '看',
-    bg: '看',
-    tagline: '那些真的值得来看的地方',
-    items: ['鼓浪屿——无车小岛，13国领事馆旧址', '泉州古寺庙群（唐宋遗址）', '潮州古城与广济桥', '深圳天际线与大芬油画村', '亚热带植物园景观'],
-    more: '更多因路线而异',
-  },
-  {
-    cat: '玩',
-    bg: '玩',
-    tagline: '只有在这里才能体验的事',
-    items: ['高铁（时速350公里）', '泉州簪花——以鲜花编成头冠的闽南传统民俗', '电动车骑行通勤体验', '中医推拿理疗', '亚热带山间徒步'],
-    more: '更多待定',
-  },
-  {
-    cat: '夜场',
-    bg: '夜',
-    tagline: '你回去之后还会聊的那些',
-    items: ['厦门中山路夜游', '深圳夜生活', '城市自由日', '结营之夜'],
-    more: '更多等大家一起决定',
-  },
-];
-
-const southColumnsEn = [
-  {
-    cat: 'Eat',
-    bg: 'E',
-    tagline: "The food on this route is the destination.",
-    items: ['Chaoshan beef hotpot — fresh-cut, clear broth', 'Yum cha (dim sum) — Cantonese morning tea cart service', 'Xiamen shacha noodles', 'Oyster omelette', 'Chaoshan yusheng — raw fish Teochew-style, like a coastal sashimi'],
-    more: 'More along the way',
-  },
-  {
-    cat: 'See',
-    bg: 'S',
-    tagline: 'The places that live up to the photos.',
-    items: ['Gulangyu Island — no cars, 13 former consulates', 'Ancient temple complex, Quanzhou', 'Chaozhou Ancient City & Guangji Bridge', 'Shenzhen skyline & Dafen Oil Painting Village', 'Subtropical botanical gardens'],
-    more: 'More depending on route',
-  },
-  {
-    cat: 'Try',
-    bg: 'T',
-    tagline: 'Things you can only do here.',
-    items: ['High-speed rail — 350 km/h', 'Quanzhou zanhua — flower crown headdress, a Minnan folk dress tradition', 'E-bike city commute', 'TCM tuina massage therapy', 'Subtropical mountain hiking'],
-    more: 'More to be announced',
-  },
-  {
-    cat: 'Go out',
-    bg: 'G',
-    tagline: "The parts you'll actually talk about after.",
-    items: ['Xiamen Zhongshan Road at night', 'Shenzhen nightlife', 'Free city days', 'Closing night'],
-    more: "More depending on what the group finds",
-  },
-];
-
-const columns = zh
-  ? (isSouth ? southColumnsZh : eastColumnsZh)
-  : (isSouth ? southColumnsEn : eastColumnsEn);
 ---
 
 <section class="trip-rundown">
@@ -179,30 +49,36 @@ const columns = zh
       </div>
     </div>
 
-    <div class="trip-rundown__grid">
-      {columns.map((col, i) => {
-        const photo = photos?.[photoKeys[i]];
-        return (
-        <div class="trip-rundown__col">
-          <span class="trip-rundown__bg-word" aria-hidden="true">{col.bg}</span>
-          {photo && (
-            <figure class="trip-rundown__photo">
-              <img src={photo.src} alt={zh ? photo.altZh : photo.alt} loading="lazy" decoding="async" style={{ objectPosition: photo.position || 'center' }} />
-              <figcaption><a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">{photo.credit} / Unsplash</a></figcaption>
-            </figure>
-          )}
-          <h3 class="trip-rundown__cat">{col.cat}</h3>
-          <p class="trip-rundown__tagline">{col.tagline}</p>
-          <ul class="trip-rundown__list">
-            {col.items.map(item => (
-              <li class="trip-rundown__item">{item}</li>
+    <div class="experience-rows">
+      {categories.map((category) => (
+        <section class="experience-row" data-experience-row data-category={category.key} aria-labelledby={`experience-${category.key}`}>
+          <div class="experience-row__heading">
+            <div>
+              <h3 class="trip-rundown__cat" id={`experience-${category.key}`}>{zh ? category.titleZh : category.title}</h3>
+              <p class="experience-row__tagline">{zh ? category.taglineZh : category.tagline}</p>
+            </div>
+            <div class="experience-row__controls">
+              <button type="button" data-experience-prev aria-label={zh ? '向前浏览' : 'Previous experiences'} aria-controls={`experience-rail-${category.key}`} disabled>←</button>
+              <button type="button" data-experience-next aria-label={zh ? '向后浏览' : 'Next experiences'} aria-controls={`experience-rail-${category.key}`}>→</button>
+            </div>
+          </div>
+          <ul class="experience-row__rail" id={`experience-rail-${category.key}`} tabindex="0" aria-label={zh ? category.titleZh : category.title}>
+            {category.items.map(item => (
+              <li class="experience-card">
+                <img src={item.photo.src} alt={zh ? item.photo.altZh : item.photo.alt} loading="lazy" decoding="async" style={{objectPosition: item.photo.position || 'center'}} />
+                <div class="experience-card__body">
+                  <p>{zh ? item.labelZh : item.label}</p>
+                  {/representative|possible free-day/i.test(item.photo.alt) && <span class="experience-card__example">{zh ? '场景示意' : 'Illustrative photo'}</span>}
+                  <a href={item.photo.sourceUrl} target="_blank" rel="noopener noreferrer" class="experience-card__credit">{item.photo.credit}{item.photo.sourceUrl.includes("unsplash.com") && !item.photo.credit.includes("Unsplash") ? " / Unsplash" : ""}</a>{item.photo.licenseUrl && <> · <a class="experience-card__credit" href={item.photo.licenseUrl} target="_blank" rel="noopener noreferrer">{zh ? "授权" : "License"}</a></>}
+                </div>
+              </li>
             ))}
-            <li class="trip-rundown__item trip-rundown__item--more">{col.more}</li>
           </ul>
-        </div>
-      ); }) }
+          <p class="experience-row__more">{zh ? category.moreZh : category.more}</p>
+        </section>
+      ))}
     </div>
-    {photos && <p class="trip-rundown__photo-note">{zh ? '场景示意摄影，非往届参与者照片。' : 'Representative photography, not photographs of past participants.'}</p>}
+    <p class="experience-photo-note">{zh ? '场景示意摄影，非往届参与者照片；图像经缩放及页面裁切展示。' : 'Representative photography, not photographs of past participants; images resized and cropped for display.'}</p>
 
   </div>
 </section>
@@ -211,7 +87,7 @@ const columns = zh
 (function () {
   var bigItems   = Array.from(document.querySelectorAll('.trip-rundown__nj-swap--big .trip-rundown__nj-item'));
   var smallItems = Array.from(document.querySelectorAll('.trip-rundown__nj-swap--small .trip-rundown__nj-item'));
-  if (!bigItems.length || !smallItems.length) return;
+  if (!bigItems.length || !smallItems.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var current = 0;
   setInterval(function () {
     bigItems[current].classList.remove('is-active');
@@ -223,11 +99,52 @@ const columns = zh
 }());
 </script>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-experience-row]').forEach(row => {
+    const rail = row.querySelector<HTMLElement>('.experience-row__rail');
+    const prev = row.querySelector<HTMLButtonElement>('[data-experience-prev]');
+    const next = row.querySelector<HTMLButtonElement>('[data-experience-next]');
+    if (!rail || !prev || !next) return;
+    const sync = () => {
+      prev.disabled = rail.scrollLeft <= 2;
+      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+    };
+    const move = (dir: number) => {
+      const card = rail.querySelector<HTMLElement>('.experience-card');
+      if (!card) return;
+      const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+      rail.scrollBy({left: dir * (card.offsetWidth + gap), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    };
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    rail.addEventListener('scroll', sync, {passive: true});
+    const observer = new ResizeObserver(sync);
+    observer.observe(rail);
+    sync();
+  });
+</script>
+
 <style>
-.trip-rundown__photo { margin: 0 0 1.15rem; position: relative; }
-.trip-rundown__photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
-.trip-rundown__photo figcaption { margin-top: .4rem; font-size: .68rem; color: rgba(255,255,255,.64); letter-spacing: .02em; }
-.trip-rundown__photo figcaption a { color: inherit; text-decoration: none; }
-.trip-rundown__photo figcaption a:hover { text-decoration: underline; }
-.trip-rundown__photo-note { font-size: .72rem; color: rgba(255,255,255,.65); text-align: right; margin: .8rem 0 0; }
+.experience-rows { display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
+.experience-row { min-width: 0; border-top: 1px solid rgba(255,255,255,.12); padding-top: clamp(1.1rem, 3vw, 1.8rem); }
+.experience-row__heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.15rem; }
+.experience-row__heading h3 { margin: 0; }
+.experience-row__tagline { color: rgba(255,255,255,.72); font-size: clamp(.84rem, 1.4vw, 1rem); font-style: italic; margin: .35rem 0 0; }
+.experience-row__controls { display: flex; gap: .5rem; flex-shrink: 0; }
+.experience-row__controls button { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff; font-size: 1.1rem; cursor: pointer; }
+.experience-row__controls button:hover:not(:disabled) { background: var(--color-red); border-color: var(--color-red); }
+.experience-row__controls button:disabled { opacity: .32; cursor: default; }
+.experience-row__controls button:focus-visible, .experience-row__rail:focus-visible { outline: 2px solid #e5a39f; outline-offset: 3px; }
+.experience-row__rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 24%); gap: clamp(.8rem, 1.5vw, 1.25rem); overflow-x: auto; list-style: none; padding: 0 0 .7rem; margin: 0; scrollbar-color: rgba(255,255,255,.27) transparent; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.experience-card { min-width: 0; background: #1e1a17; border-bottom: 1px solid rgba(255,255,255,.14); }
+.experience-card img { width: 100%; aspect-ratio: 4 / 3; display: block; object-fit: cover; }
+.experience-card__body { padding: .8rem .8rem .7rem; }
+.experience-card__body p { font-size: clamp(.86rem, 1.3vw, 1rem); font-weight: 500; color: #f5f1e9; line-height: 1.45; margin: 0 0 .6rem; }
+.experience-card__example { display: block; font-size: .68rem; color: rgba(255,255,255,.65); margin-bottom: .35rem; }
+.experience-card__credit { font-size: clamp(.62rem, .9vw, .7rem); color: rgba(255,255,255,.64); text-decoration: none; overflow-wrap: anywhere; }
+.experience-card__credit:hover { text-decoration: underline; }
+.experience-row__more { font-size: .8rem; color: rgba(255,255,255,.62); font-style: italic; margin: .5rem 0 0; }
+.experience-photo-note { font-size: .72rem; color: rgba(255,255,255,.65); text-align: right; margin: 1.6rem 0 0; }
+@media (max-width: 900px) { .experience-row__rail { grid-auto-columns: minmax(0, 31%); } }
+@media (max-width: 600px) { .experience-row__rail { grid-auto-columns: minmax(0, 72%); } .experience-row__controls button { width: 2.2rem; height: 2.2rem; } }
 </style>

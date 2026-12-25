@@ -789,12 +789,324 @@ export const eastChinaTrip: Trip = {
       },
     ],
   },
-  experiencePhotos: {
-    eat: { src: "/images/editorial/east-exp-eat.jpg", alt: "Crispy sliced Peking duck served on a plate", altZh: "切片北京烤鸭", credit: "Wenhao Wang", sourceUrl: "https://unsplash.com/photos/crispy-peking-duck-with-mint-leaves-on-white-plate-tm4Y0NAUA48", position: "50% 50%" },
-    see: { src: "/images/editorial/east-exp-see.jpg", alt: "Visitors walking along the Great Wall of China", altZh: "游客走在长城上", credit: "Gabriel Xu", sourceUrl: "https://unsplash.com/photos/a-group-of-people-walking-up-the-great-wall-of-china-vAKCPNp4-sk", position: "50% 50%" },
-    try: { src: "/images/editorial/east-exp-try.jpg", alt: "Passengers at a high-speed rail platform in Beijing", altZh: "北京高铁站台与旅客", credit: "Eric Prouzet", sourceUrl: "https://unsplash.com/photos/modern-high-speed-train-at-a-station-platform-u_mFUO4V3HI", position: "50% 50%" },
-    goOut: { src: "/images/editorial/east-exp-go-out.jpg", alt: "Crowd on the Bund in Shanghai at night", altZh: "上海外滩夜间人群", credit: "Jakub Tomasik", sourceUrl: "https://unsplash.com/photos/crowd-on-the-bund-in-shanghai-6DJdJbtajYo", position: "50% 50%" },
-  },
+  experience: [
+    {
+      "key": "eat",
+      "title": "Eat",
+      "titleZh": "吃",
+      "tagline": "The food alone is worth the trip.",
+      "taglineZh": "光美食就值这趟旅程",
+      "more": "More along the way",
+      "moreZh": "更多等你发现",
+      "items": [
+        {
+          "label": "Peking duck",
+          "labelZh": "北京烤鸭",
+          "photo": {
+            "src": "/images/editorial/east-exp-eat.jpg",
+            "alt": "Crispy sliced Peking duck served at a table",
+            "altZh": "切片北京烤鸭",
+            "credit": "Wenhao Wang",
+            "sourceUrl": "https://unsplash.com/photos/crispy-peking-duck-with-mint-leaves-on-white-plate-tm4Y0NAUA48",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Xiaolongbao",
+          "labelZh": "小笼包",
+          "photo": {
+            "src": "/images/editorial/east-item-xiaolongbao.jpg",
+            "alt": "Steamed xiaolongbao in a bamboo basket",
+            "altZh": "竹蒸笼里的小笼包",
+            "credit": "Jonathan Lim",
+            "sourceUrl": "https://unsplash.com/photos/soup-dumplings-in-bamboo-steamer-brHBuAIS_TU",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Zhajiang noodles",
+          "labelZh": "炸酱面",
+          "photo": {
+            "src": "/images/editorial/east-item-zhajiang-beijing.jpg",
+            "alt": "Zhajiangmian served at Fangzhuanchang in Beijing",
+            "altZh": "北京方砖厂的炸酱面",
+            "credit": "N509FZ · CC BY-SA 4.0 (resized)",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zhajiangmian_after_stirring_at_Fangzhuanchang_(20210115131416).jpg",
+            "position": "50% 55%",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "label": "Hot pot — late night",
+          "labelZh": "深夜火锅",
+          "photo": {
+            "src": "/images/editorial/east-item-hotpot.jpg",
+            "alt": "A bubbling Chinese hot pot with ingredients",
+            "altZh": "红汤火锅与配菜",
+            "credit": "Leongsan",
+            "sourceUrl": "https://unsplash.com/photos/spicy-hot-pot-broth-with-various-ingredients-on-a-table-U_jfjAxoD4g",
+            "position": "50% 55%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Night market snacks",
+          "labelZh": "夜市小吃",
+          "photo": {
+            "src": "/images/editorial/east-item-beijing-snacks.jpg",
+            "alt": "A vendor preparing candied fruit skewers in Beijing at night",
+            "altZh": "北京夜市商贩准备糖葫芦",
+            "credit": "Christian Lue",
+            "sourceUrl": "https://unsplash.com/photos/a-person-standing-in-front-of-a-display-of-food-7GO2sU5uSEA",
+            "position": "50% 55%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        }
+      ]
+    },
+    {
+      "key": "see",
+      "title": "See",
+      "titleZh": "看",
+      "tagline": "The places that live up to the photos.",
+      "taglineZh": "那些真的值得来看的地方",
+      "more": "More depending on route",
+      "moreZh": "更多因路线而异",
+      "items": [
+        {
+          "label": "Great Wall — full day",
+          "labelZh": "长城（全天）",
+          "photo": {
+            "src": "/images/editorial/east-exp-see.jpg",
+            "alt": "Visitors walking along the Great Wall",
+            "altZh": "游客漫步长城",
+            "credit": "Gabriel Xu",
+            "sourceUrl": "https://unsplash.com/photos/a-group-of-people-walking-up-the-great-wall-of-china-vAKCPNp4-sk",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Forbidden City",
+          "labelZh": "故宫",
+          "photo": {
+            "src": "/images/editorial/east-city-beijing.jpg",
+            "alt": "Hall of Supreme Harmony in the Forbidden City",
+            "altZh": "故宫太和殿",
+            "credit": "Vincent Guth",
+            "sourceUrl": "https://unsplash.com/photos/forbidden-city-H3tr01sfqGg",
+            "position": "50% 72%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "The Bund at night",
+          "labelZh": "外滩夜景",
+          "photo": {
+            "src": "/images/editorial/east-exp-go-out.jpg",
+            "alt": "Crowds on the Bund at night in Shanghai",
+            "altZh": "上海外滩夜间人群",
+            "credit": "Jakub Tomasik",
+            "sourceUrl": "https://unsplash.com/photos/crowd-on-the-bund-in-shanghai-6DJdJbtajYo",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "West Lake, Hangzhou",
+          "labelZh": "西湖（杭州）",
+          "photo": {
+            "src": "/images/editorial/east-city-hangzhou.jpg",
+            "alt": "Traditional pavilion on West Lake at sunset",
+            "altZh": "杭州西湖落日亭台",
+            "credit": "WU SHANG",
+            "sourceUrl": "https://unsplash.com/photos/traditional-chinese-pavilion-on-a-lake-at-sunset-LsBK1OZFjtU",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Classical gardens, Suzhou",
+          "labelZh": "苏州古典园林",
+          "photo": {
+            "src": "/images/editorial/east-suzhou-garden.jpg",
+            "alt": "The Lingering Garden in Suzhou, a classical Chinese garden",
+            "altZh": "苏州留园的古典园林",
+            "credit": "Terence Zheng",
+            "sourceUrl": "https://unsplash.com/photos/a-beautiful-chinese-garden-with-traditional-architecture-Of8w7PJk1yc",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        }
+      ]
+    },
+    {
+      "key": "try",
+      "title": "Try",
+      "titleZh": "玩",
+      "tagline": "Things you can only do here.",
+      "taglineZh": "只有在这里才能体验的事",
+      "more": "More to be announced",
+      "moreZh": "更多待定",
+      "items": [
+        {
+          "label": "High-speed rail — 350 km/h",
+          "labelZh": "高铁（时速350公里）",
+          "photo": {
+            "src": "/images/editorial/east-exp-try.jpg",
+            "alt": "Travelers and a high-speed train on a Beijing station platform",
+            "altZh": "北京高铁站台与旅客",
+            "credit": "Eric Prouzet",
+            "sourceUrl": "https://unsplash.com/photos/modern-high-speed-train-at-a-station-platform-u_mFUO4V3HI",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Hot spring soak",
+          "labelZh": "温泉泡汤",
+          "photo": {
+            "src": "/images/editorial/east-item-hot-spring-alt.jpg",
+            "alt": "Representative photograph of a woman relaxing in an outdoor hot spring bath",
+            "altZh": "户外温泉泡汤的示意照片",
+            "credit": "光术 山影",
+            "sourceUrl": "https://unsplash.com/photos/woman-relaxing-in-an-outdoor-hot-tub-SJcxDQeMzqI",
+            "position": "50% 40%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "EV showroom crawl — every brand you've never heard of",
+          "labelZh": "逛电车展厅——一堆你从没听过的国产品牌",
+          "photo": {
+            "src": "/images/editorial/east-item-byd-show.jpg",
+            "alt": "BYD Seal 06 electric vehicle exhibited at Auto Shanghai 2025",
+            "altZh": "2025上海车展展出的比亚迪海豹06纯电汽车",
+            "credit": "JustAnotherCarDesigner · CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_EV_001.jpg",
+            "position": "50% 52%",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        },
+        {
+          "label": "Tea ceremony",
+          "labelZh": "茶道体验",
+          "photo": {
+            "src": "/images/editorial/east-item-tea-alt.jpg",
+            "alt": "A hand pouring hot water into teacups during a tea ceremony",
+            "altZh": "茶道体验中的沏茶动作",
+            "credit": "五玄土 ORIENTO",
+            "sourceUrl": "https://unsplash.com/photos/person-pouring-hot-water-on-white-cup-gy_DN08336U",
+            "position": "50% 60%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Hand tie-dye (zha ran)",
+          "labelZh": "扎染手工艺",
+          "photo": {
+            "src": "/images/editorial/east-item-tie-dye-alt.jpg",
+            "alt": "Indigo tie-dyed fabric patterns displayed on a wall",
+            "altZh": "墙上展示的蓝染扎染布纹",
+            "credit": "Jimmy Liu",
+            "sourceUrl": "https://unsplash.com/photos/wall-display-of-indigo-dyed-fabric-squares-nQX99aOzyXE",
+            "position": "50% 48%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Hanfu dress-up",
+          "labelZh": "汉服穿着",
+          "photo": {
+            "src": "/images/editorial/east-item-hanfu.jpg",
+            "alt": "Two women in traditional Chinese clothing at Tiger Hill in Suzhou",
+            "altZh": "苏州虎丘身穿传统服饰的两位女子",
+            "credit": "jing ai",
+            "sourceUrl": "https://unsplash.com/photos/two-women-in-traditional-chinese-clothing-in-a-garden-YshzU7xqNCw",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "TCM — bone-setting & acupuncture if you dare",
+          "labelZh": "中医体验（正骨、针灸——如果你敢的话）",
+          "photo": {
+            "src": "/images/editorial/east-item-acupuncture.jpg",
+            "alt": "Representative close-up of traditional acupuncture on a hand",
+            "altZh": "手部针灸操作示意照片",
+            "credit": "Kyle Hunter · Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acupuncture1-1.jpg",
+            "position": "50% 50%"
+          }
+        }
+      ]
+    },
+    {
+      "key": "goOut",
+      "title": "Go out",
+      "titleZh": "夜场",
+      "tagline": "The parts you'll actually talk about after.",
+      "taglineZh": "你回去之后还会聊的那些",
+      "more": "More depending on what the group finds",
+      "moreZh": "更多等大家一起决定",
+      "items": [
+        {
+          "label": "Night market runs",
+          "labelZh": "夜市夜游",
+          "photo": {
+            "src": "/images/editorial/east-item-night-market.jpg",
+            "alt": "People walking through a traditional Shanghai street in the evening",
+            "altZh": "傍晚上海传统街道上的人群",
+            "credit": "Jakub Tomasik",
+            "sourceUrl": "https://unsplash.com/photos/crowd-walking-through-traditional-shanghai-street-xzp3sCbJ_J8",
+            "position": "50% 55%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Closing party",
+          "labelZh": "结束派对",
+          "photo": {
+            "src": "/images/editorial/east-item-party.jpg",
+            "alt": "Representative photograph of friends cheering at a rooftop gathering",
+            "altZh": "朋友在屋顶聚会举杯的示意照片",
+            "credit": "Vitaly Gariev",
+            "sourceUrl": "https://unsplash.com/photos/friends-toasting-drinks-on-a-rooftop-party-JRfALjmzYMw",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Free city days",
+          "labelZh": "城市自由日",
+          "photo": {
+            "src": "/images/editorial/east-item-free-day.jpg",
+            "alt": "A traveler taking a photograph on a Shanghai street corner",
+            "altZh": "在上海街头自由拍照的旅人",
+            "credit": "Onnuri Yi",
+            "sourceUrl": "https://unsplash.com/photos/person-taking-photo-in-shanghai-Z02gDqXMV8Q",
+            "position": "50% 55%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Student exchange nights",
+          "labelZh": "学生交流之夜",
+          "photo": {
+            "src": "/images/editorial/east-item-student-alt.jpg",
+            "alt": "Representative photograph of young adults talking in a sunlit room",
+            "altZh": "青年学生在室内交流的示意照片",
+            "credit": "david jun",
+            "sourceUrl": "https://unsplash.com/photos/group-of-young-adults-talking-3PXftv5J_gU",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        }
+      ]
+    }
+  ],
   priceBreakdown: [
     { label: 'Accommodation', labelZh: '住宿', noteHtml: '<strong>4–5★ hotel</strong>, shared double room', noteHtmlZh: '<strong>4–5星酒店</strong>，双人间', pct: 32 },
     { label: 'Food & dining', labelZh: '餐饮', noteHtml: 'Local specialty restaurants daily', noteHtmlZh: '每日特色餐厅', pct: 26 },

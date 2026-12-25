@@ -1,53 +1,57 @@
 ---
-const { cta = null } = Astro.props;
+const { cta = null, isZh = false } = Astro.props;
 const fruits = [
   {
     id: 'people',
     label: 'Professional tour guide with local UofT co-leads',
+    labelZh: '专业双语导游与当地 UofT 学生同行',
     size: 172,
     left: '5%',
     top: '60px',
     pips: [
-      { text: 'Your co-lead actually lives there.\nThey know the city the way locals do —\nthat\'s the culture itself.', x: 240, y: -110 },
-      { text: 'Not a tour group dynamic.\nMore like a friend\nwho happens to know everything.', x: 390, y: 20 },
-      { text: 'Professional bilingual guides throughout —\nso nothing gets lost.', x: 310, y: 145 },
-      { text: 'Your co-lead grew up here —\nfrom how people pay to how they eat,\nthey walk you into the culture\nfrom the inside.', x: 155, y: 245 },
+      { text: 'Your co-lead actually lives there.\nThey know the city the way locals do —\nthat\'s the culture itself.', textZh: '同行的学生伙伴就生活在那里。\n他们熟悉当地的城市和日常，\n文化也蕴藏在这些细节里。', x: 240, y: -110 },
+      { text: 'Not a tour group dynamic.\nMore like a friend\nwho happens to know everything.', textZh: '不是传统的旅行团。\n更像和一位熟悉当地的朋友同行。', x: 390, y: 20 },
+      { text: 'Professional bilingual guides throughout —\nso nothing gets lost.', textZh: '全程专业双语导游，\n不让语言成为体验的障碍。', x: 310, y: 145 },
+      { text: 'Your co-lead grew up here —\nfrom how people pay to how they eat,\nthey walk you into the culture\nfrom the inside.', textZh: '同行的伙伴熟悉当地如何支付、如何吃饭，\n带你从日常生活走进真实的文化。', x: 155, y: 245 },
     ],
   },
   {
     id: 'culture',
     label: 'Every layer of the culture',
+    labelZh: '感受文化的每个层面',
     size: 158,
     left: '28%',
     top: '210px',
     pips: [
-      { text: 'Designed by people who\'ve felt\nthe same cultural gap —\nthey know what\'s worth slowing down for.', x: -260, y: -120 },
-      { text: 'Architecture, history, food culture, nightlife —\neverything has a story here,\nand you\'ll know it.', x: 240, y: -105 },
-      { text: 'Hang out with local university students —\nthe way people actually connect here.', x: 250, y: 115 },
+      { text: 'Designed by people who\'ve felt\nthe same cultural gap —\nthey know what\'s worth slowing down for.', textZh: '路线由同样经历过文化差异的人设计，\n他们知道什么值得慢下来体验。', x: -260, y: -120 },
+      { text: 'Architecture, history, food culture, nightlife —\neverything has a story here,\nand you\'ll know it.', textZh: '建筑、历史、美食、夜生活，\n每一处都有自己的故事。', x: 240, y: -105 },
+      { text: 'Hang out with local university students —\nthe way people actually connect here.', textZh: '和当地大学生一起相处，\n感受这里的人如何真正建立联系。', x: 250, y: 115 },
     ],
   },
   {
     id: 'live',
     label: 'For ten days, you\'re not a tourist.',
+    labelZh: '这十天，你不只是游客。',
     size: 184,
     left: '55%',
     top: '28px',
     pips: [
-      { text: 'No cash. Scan for anything.\nMove like you\'ve always been here.', x: -290, y: -85 },
-      { text: 'Time built in to wander.\nGet a little lost.\nDraw your own map as you go.', x: 215, y: -75 },
-      { text: 'By the end, you\'re not\npassing through —\nyou\'re part of it.', x: -270, y: 115 },
+      { text: 'No cash. Scan for anything.\nMove like you\'ve always been here.', textZh: '体验扫码支付和数字生活，\n像当地人一样在城市中穿行。', x: -290, y: -85 },
+      { text: 'Time built in to wander.\nGet a little lost.\nDraw your own map as you go.', textZh: '留些时间自由探索，\n偶尔迷路也无妨，走出自己的路线。', x: 215, y: -75 },
+      { text: 'By the end, you\'re not\npassing through —\nyou\'re part of it.', textZh: '到最后，你不再只是路过，\n而是真正融入其中。', x: -270, y: 115 },
     ],
   },
   {
     id: 'memory',
     label: 'What happens between the stops.',
+    labelZh: '景点之间的那些时刻',
     size: 162,
     left: '75%',
     top: '172px',
     pips: [
-      { text: 'The Friday night\nthat wasn\'t in the itinerary', x: -310, y: -110 },
-      { text: 'Day one strangers.\nFriends by day ten.', x: -430, y: 35 },
-      { text: 'You can\'t go back\nto a time like this —\nthis is the only moment it exists.', x: -310, y: 155 },
+      { text: 'The Friday night\nthat wasn\'t in the itinerary', textZh: '那个不在行程表里的星期五夜晚。', x: -310, y: -110 },
+      { text: 'Day one strangers.\nFriends by day ten.', textZh: '第一天是陌生人，\n第十天已成为朋友。', x: -430, y: 35 },
+      { text: 'You can\'t go back\nto a time like this —\nthis is the only moment it exists.', textZh: '这样的时光无法重来，\n正因为它只发生在这一刻。', x: -310, y: 155 },
     ],
   },
 ];
@@ -55,8 +59,8 @@ const fruits = [
 
 <section class="hdiff">
   <div class="hdiff__intro">
-    <p class="hdiff__eyebrow">What makes this different</p>
-    <p class="hdiff__lead">Not just a trip. A chance to feel a world that is genuinely different.</p>
+    <p class="hdiff__eyebrow">{isZh ? '我们的不同之处' : 'What makes this different'}</p>
+    <p class="hdiff__lead">{isZh ? '不只是旅行。真正感受一个截然不同的世界。' : 'Not just a trip. A chance to feel a world that is genuinely different.'}</p>
   </div>
 
   <div class="hdiff__stage" id="hdiff-stage">
@@ -66,8 +70,8 @@ const fruits = [
         data-fruit-id={fruit.id}
         style={`--fruit-size:${fruit.size}px;--fruit-left:${fruit.left};--fruit-top:${fruit.top};`}
       >
-        <button class="hdiff__core" aria-label={fruit.label}>
-          <span class="hdiff__core-text">{fruit.label}</span>
+        <button class="hdiff__core" aria-label={isZh ? fruit.labelZh : fruit.label}>
+          <span class="hdiff__core-text">{isZh ? fruit.labelZh : fruit.label}</span>
           <span class="hdiff__core-ring" aria-hidden="true"></span>
         </button>
         {fruit.pips.map((pip, i) => (
@@ -76,7 +80,7 @@ const fruits = [
             aria-hidden="true"
             style={`--px:${pip.x}px;--py:${pip.y}px;--pip-delay:${i * 0.07}s;`}
           >
-            {pip.text}
+            {isZh ? pip.textZh : pip.text}
           </div>
         ))}
       </div>
@@ -92,7 +96,7 @@ const fruits = [
 
 <!-- Mobile fullscreen overlay -->
 <div class="hdiff__overlay" id="hdiff-overlay" role="dialog" aria-modal="true" aria-hidden="true">
-  <button class="hdiff__overlay-close" id="hdiff-close" aria-label="Close">✕</button>
+  <button class="hdiff__overlay-close" id="hdiff-close" aria-label={isZh ? '关闭' : 'Close'}>✕</button>
   <p class="hdiff__overlay-title" id="hdiff-overlay-title"></p>
   <div class="hdiff__overlay-pips" id="hdiff-overlay-pips"></div>
 </div>
