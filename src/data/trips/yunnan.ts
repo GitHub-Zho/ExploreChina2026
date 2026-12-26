@@ -33,48 +33,48 @@ const photos: Record<string, EditorialPhoto> = {
     "position": "50% 50%"
   },
   "eat-noodles": {
-    "src": "/images/places/yunnan-eat-noodles-editorial.jpg",
-    "alt": "Chopsticks lift rice noodles from a traditional blue-and-white bowl of crossing-the-bridge noodles in Mengzi",
-    "altZh": "蒙自过桥米线，筷子从青花大碗中夹起米线",
-    "credit": "鹿苑 · CC BY-SA 4.0 (downloaded preview)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crossing_Bridge_Rice-noodles_in_Xiangqi_Yuan%2C_Mengzi_3.jpg",
+    "src": "/images/places/yunnan-eat-noodles-signature.jpg",
+    "alt": "Mengzi crossing-the-bridge rice noodles: a large bowl of piping-hot broth, noodles and separate dishes of greens, meat and eggs arranged on a small wooden bridge",
+    "altZh": "蒙自过桥米线：青花大汤碗、单独的米线，以及桥形木托上分装的肉片、蔬菜、鹌鹑蛋",
+    "credit": "瑞丽江的河水 · CC BY-SA 4.0 (resized)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%92%99%E8%87%AA%E8%BF%87%E6%A1%A5%E7%B1%B3%E7%BA%BF_-_%E6%9D%A8%E7%A6%8F%E5%8F%8B%E8%80%81%E9%A5%AD%E5%BA%84_-_2023-07-01.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "position": "50% 50%"
   },
   "eat-mushrooms": {
-    "src": "/images/places/yunnan-eat-mushrooms-editorial.jpg",
-    "alt": "A wild-mushroom hotpot with assorted mushrooms and greens",
-    "altZh": "一锅煮着各式菌菇和青菜的野生菌火锅",
-    "credit": "Hyuki · CC0 (downloaded preview)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%87%8E%E7%94%9F%E8%8F%8C%E7%81%AB%E9%94%85-1813888.jpg",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "src": "/images/places/yunnan-eat-mushrooms-signature.jpg",
+    "alt": "A Yunnan restaurant’s brass hotpot of clear stock with a spread of assorted fresh mushrooms laid out before cooking",
+    "altZh": "云南菌菇火锅：铜锅鲜汤搭配分盘摆好的各式新鲜菌菇，待充分煮熟后食用",
+    "credit": "Hhhlx · CC BY 4.0 (cropped)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mushroom_hot_pot_in_Yunnan.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "position": "50% 50%"
   },
   "eat-rushan": {
-    "src": "/images/places/yunnan-eat-rushan-editorial.jpg",
-    "alt": "A Dali street vendor grilling rushan cheese in an alley",
-    "altZh": "大理街巷中摊主正在烤乳扇",
-    "credit": "tak.wing · CC BY-SA 2.0 (downloaded preview)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%90%86%E8%A1%97%E8%BE%B9%E7%9A%84%E7%83%A4%E4%B9%B3%E6%89%87.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "src": "/images/places/yunnan-eat-rushan-signature.jpg",
+    "alt": "A Dali street vendor roasting a thin rushan cheese sheet filled with brown sugar over charcoal, with ungrilled milk sheets beside it",
+    "altZh": "大理街边，摊主在炭火上烤夹红糖的薄乳扇，旁边摆着尚未烤制的乳扇",
+    "credit": "rduta · CC BY 2.0 (cropped)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dali_Rushan.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "position": "50% 50%"
   },
   "eat-flowercake": {
-    "src": "/images/places/yunnan-eat-flowercake.jpg",
-    "alt": "Fresh rose flower cakes lined up on a tray at a Dali Old Town shop",
-    "altZh": "大理古城店家托盘中摆好的玫瑰鲜花饼",
-    "credit": "Liuxingy · CC BY-SA 4.0 (resized)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E%E7%8E%AB%E7%91%B0%E9%B2%9C%E8%8A%B1%E9%A5%BC.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "src": "/images/places/yunnan-eat-flowercake-signature.jpg",
+    "alt": "Golden flaky Yunnan flower cakes, one broken open to show the distinctive rose-petal filling",
+    "altZh": "云南鲜花饼：金黄酥皮掰开后露出玫瑰花瓣馅",
+    "credit": "Hyuki · CC0 (resized)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8D%97%E7%8E%AB%E7%91%B0%E9%B2%9C%E8%8A%B1%E9%A5%BC-2164122.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "position": "50% 50%"
   },
   "see-greenlake": {
-    "src": "/images/places/yunnan-see-greenlake-editorial.jpg",
-    "alt": "White magnolias and rich tiled roofs at Kunming’s Green Lake Park",
-    "altZh": "昆明翠湖公园的白玉兰与层叠彩瓦屋顶（春季实景）",
-    "credit": "Garry RY · Unsplash License",
-    "sourceUrl": "https://unsplash.com/photos/traditional-chinese-temple-roofs-with-blooming-white-flowers-Qw4TNSUXsfQ",
-    "licenseUrl": "https://unsplash.com/license",
+    "src": "/images/places/yunnan-see-greenlake-signature.jpg",
+    "alt": "A small boat on Kunming’s Green Lake, framed by drooping willow branches and green reflections",
+    "altZh": "昆明翠湖：小船驶过垂柳掩映的水面，绿意倒映湖中",
+    "credit": "xiquinhosilva · CC BY 2.0 (resized)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:55408-Kunming-Green-Lake-Park.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "position": "50% 50%"
   },
   "see-canals": {
@@ -96,13 +96,13 @@ const photos: Record<string, EditorialPhoto> = {
     "position": "50% 50%"
   },
   "see-erhai": {
-    "src": "/images/places/yunnan-see-erhai-editorial.jpg",
-    "alt": "A lone boat crossing the still blue-gray waters of Erhai Lake, Dali",
-    "altZh": "一艘小船驶过大理洱海平静的蓝灰色水面",
-    "credit": "Cuvii · Unsplash License",
-    "sourceUrl": "https://unsplash.com/photos/a-lone-boat-travels-across-a-calm-vast-lake-VkcnZ_CJgZ4",
-    "licenseUrl": "https://unsplash.com/license",
-    "position": "50% 58%"
+    "src": "/images/places/yunnan-see-erhai-signature.jpg",
+    "alt": "The Cangshan mountain ridge highlighted by warm clouds across the deep-blue waters of Erhai Lake",
+    "altZh": "苍山洱海：暖金色云层勾勒苍山山脊，前方是深蓝色洱海",
+    "credit": "pony96 · CC0 (resized)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%8B%8D%E5%B1%B1%E6%B4%B1%E6%B5%B7-1804795.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "position": "50% 50%"
   },
   "try-tea": {
     "src": "/images/places/yunnan-try-tea-editorial.jpg",
@@ -114,12 +114,12 @@ const photos: Record<string, EditorialPhoto> = {
     "position": "50% 50%"
   },
   "try-tiedye": {
-    "src": "/images/places/yunnan-try-tiedye-editorial.jpg",
-    "alt": "A Dali craft seller surrounded by traditional patterned tie-dye fabrics",
-    "altZh": "大理的手艺人身旁挂着蓝白与红色的传统扎染布",
-    "credit": "Jo Schmaltz · CC BY-SA 2.0 (downloaded preview)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dali%2C_Yunnan_Province%2C_China_-_2560935842.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "src": "/images/places/yunnan-try-tiedye-signature.jpg",
+    "alt": "Three finished Bai indigo tie-dye cloths with white flower, fish and geometric resist-dyed motifs, documented in Dali",
+    "altZh": "大理白族靛蓝扎染成品：蓝底白色花卉、鱼纹和几何防染图案清晰可见",
+    "credit": "Fan et al. (2018), Fig. 4 · CC BY 4.0",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262949/#Fig4",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "position": "50% 50%"
   },
   "try-dongba": {
@@ -193,6 +193,15 @@ const photos: Record<string, EditorialPhoto> = {
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tea_shop_Kunming.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "position": "50% 50%"
+  },
+  "itinerary-tiedye-process": {
+    "src": "/images/places/yunnan-itinerary-tiedye-process-signature.jpg",
+    "alt": "Two Bai women in Dali stitch pattern-resist knots into white fabric (Zahua), with finished indigo cloth beside their hands",
+    "altZh": "大理两位白族手艺人正在缝扎布料（扎花），桌旁可见蓝白扎染成品",
+    "credit": "Fan et al. (2018), Fig. 3 · CC BY 4.0",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262949/#Fig3",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "position": "50% 50%"
   }
 };
 const photo = (key: string): EditorialPhoto => {
@@ -208,7 +217,7 @@ const experience: ExperienceCategory[] = [
     more: 'Local bakeries, seasonal ingredients and market snacks along the way.', moreZh: '还有街巷里的小吃、应季食材与本地小店。',
     items: [
       experienceItem('eat-noodles','Crossing-the-bridge rice noodles','过桥米线'),
-      experienceItem('eat-mushrooms','Seasonal mushrooms at a local restaurant','尝尝当地餐厅的应季菌菇'),
+      experienceItem('eat-mushrooms','Seasonal Yunnan mushroom hotpot','云南应季菌菇火锅'),
       experienceItem('eat-rushan','Dali’s Bai-style rushan cheese','大理白族乳扇'),
       experienceItem('eat-flowercake','Yunnan fresh-flower cakes','云南鲜花饼'),
     ],
@@ -310,7 +319,7 @@ const itinerary: ItineraryDay[] = [
     'Visit Xizhou, wander around its market and courtyards, and head toward Zhoucheng to explore Bai indigo tie-dye. A hands-on session is proposed, subject to workshop availability.',
     '走访喜洲市集与传统院落，再前往周城了解白族扎染工艺。拟安排动手体验，具体以作坊接待及最终行程为准。',
     [landmark('Xizhou','喜洲古镇','go-freeday','Xizhou offers historic Bai residential architecture, markets and local food such as Xizhou baba.','喜洲有白族传统民居、集市与喜洲粑粑等本地小吃。'),
-     landmark('Bai tie-dye','白族扎染','try-tiedye','Indigo tie-dye remains a living craft in the Dali region, with workshop production and contemporary applications.','蓝靛扎染在大理地区延续至今，从传统布艺到现代生活用品都能见到。')]),
+     landmark('Bai tie-dye','白族扎染','itinerary-tiedye-process','Indigo tie-dye remains a living craft in the Dali region, with workshop production and contemporary applications.','蓝靛扎染在大理地区延续至今，从传统布艺到现代生活用品都能见到。')]),
   day(8,'Dali','大理','Erhai at your own pace','洱海边的自由与慢生活',
     'A relaxed lakeside walk or optional easy cycling on a suitable route, weather and safety permitting. Enjoy lunch, visit small cafés and leave part of the afternoon unplanned.',
     '在洱海边散步，或在天气与安全条件允许时体验轻松骑行。一起吃午饭、逛小店，将部分下午留给自由探索。',
@@ -341,11 +350,12 @@ const cityGuides: CityGuide[] = panels.map(panel => ({
 
 const highlightRows = [
  ['city-kunming','see-canals','see-snowmountain','city-dali','see-erhai'],
- ['eat-noodles','try-tea','try-tiedye','go-lijiang','go-dali'],
+ ['eat-noodles','try-tea','itinerary-tiedye-process','go-lijiang','go-dali'],
 ];
 const highlights = (zh: boolean): HighlightCard[][] => highlightRows.map(row => row.map(key => {
   const p = photo(key);
-  return {src:p.src, alt:zh?p.altZh:p.alt, caption:zh?p.altZh:p.alt};
+  const caption = (zh?p.altZh:p.alt) + (key === 'itinerary-tiedye-process' ? ' · Fan et al. (2018), Fig. 3 · CC BY 4.0' : '');
+  return {src:p.src, alt:zh?p.altZh:p.alt, caption};
 }));
 const hero = photo('city-lijiang');
 const routeName = 'Kunming → Lijiang → Dali → Kunming';

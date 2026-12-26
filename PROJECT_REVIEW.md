@@ -80,3 +80,30 @@ Owner rejected staged Student Exchange, tea, Hanfu and noodle visuals. Replaced 
 - Replaced 16 weak city/experience selections with real destination-specific photos and licensed travel-video frames from Unsplash, Pexels and Commons. Kept flower cakes, the precise Old Town canal, and the Dongba practitioner. Preserved two exact itinerary-only illustrations where the editorial replacements depict a broader region. The summer route has illustrative winter/spring views; no guaranteed blossoms or snow visibility. All revised bilingual alt text, source links, credits and framing live in the canonical trip file; credits ledger synchronized. The original revision is recoverable from Git. No template, trip facts, East/South content, price, dates, booking availability or production changes.
 - Future editorial checks: inspect the actual wide hero/city composition and compact experience crop, not only file presence or matching keywords; compare against the owner-approved earlier route images before shipping.
 - Local verification: project quality gate, Astro check (62 files; 0 errors, 0 warnings, 7 legacy hints), 23-page build and 8/8 regression tests passed. Every canonical photo's local bytes match the generated build; both Yunnan pages contain the 19 designated city/experience photos. Live verification is a separate step.
+
+## 2026-12-25 — Semantic-first experience photography correction
+
+Owner found the previous imagery attractive in isolation but too weak at explaining the actual experience. In particular, a bowl of assembled noodles is not sufficient for crossing-the-bridge noodles, and crowded textiles do not explain Bai tie-dye. The durable editorial workflow is **understand → define distinctive visible cues → search for those cues and verify context/permission → inspect the actual desktop/mobile crop → choose for authenticity and appeal**. A correct search caption or source title is not proof that those cues are visible. Use the same workflow for all future route imagery, not just Yunnan. Prefer culturally legible subjects and genuine local scenes over generic scenic/food stock; show the distinguishing preparation, ingredients, artifact or action at the actual card size. Keep good existing images; no forced changes for change's sake. Never invent a scene, guarantee an unconfirmed activity or identify unconfirmed ingredients/species.
+
+| Yunnan item | Distinctive visual cue at display size | Decision |
+|---|---|---|
+| Crossing-the-bridge rice noodles | Separate very hot broth, rice noodles, raw toppings/side dishes added at table; bridge-shaped wooden tray in a genuine Mengzi meal (not an ordinary noodle bowl; hot stone vessels are one serving variant) | Replace |
+| Seasonal Yunnan mushroom hotpot | Shared broth vessel plus clearly different whole/cut fresh mushrooms set out for cooking; separate plates in the actual restaurant photo, not a claim that raw fungi are safe to eat | Replace; preserve pot and variety in crop |
+| Rushan | Thin fan-like milk-cheese sheet and hands roasting over coals, not a generic grilled snack | Replace |
+| Flower cakes | Broken flaky pastry with visible rose-petal filling, not an anonymous tray of round cakes | Replace |
+| Green Lake | Actual urban lake, willows, boat and water reflections, rather than a generic roof | Replace |
+| Lijiang canals | Old-town stone bridge, canal, traditional houses with people | Retain |
+| Jade Dragon Snow Mountain | Identifiable snow mountain above traditional Black Dragon Pool pavilion and water | Retain |
+| Cangshan / Erhai | Both Cangshan ridge and lake visibly dominate, rather than an indistinct horizon and lone speck of a boat | Replace |
+| Tea | Traditional Bai tea preparation, culturally recognizable dress/tea vessels; representative of Yunnan tea traditions, not a guaranteed specific ceremony | Retain |
+| Bai tie-dye | Clearly visible indigo-white resist patterns (flower, fish, geometry); additional real Zahua hand-stitching photograph in the scrolling highlights and day 7 data, with finished fabric on table | Replace and add precise process illustration |
+| Naxi Dongba | Practitioner actually writing pictographs; recognizable marks on paper | Retain |
+| Erhai cycling | Real visitors riding/walking on the lakeside greenway, not parked bikes | Retain |
+| Kunming food stalls | A real vendor preparing street food, sign/tool/food in frame | Retain |
+| Lijiang evening | Actual warm-lit old-town restaurant street scene | Retain |
+| Dali markets / cafés | Real people browsing Dali night-market stalls, rather than a staged portrait | Retain |
+| Free afternoon | Actual small group exploring a local Xizhou bakery, a plausible free-day activity | Retain |
+
+The three atmospheric city panels were also reviewed: retain Kunming evening street life, Lijiang rooftop/snow mountain pairing and Dali white lakefront village. Seven experience assets replaced and one craft-process asset added to the scrolling highlights and day 7 data (the itinerary renders text only); actual photo credits and bilingual alt text updated in canonical trip data and IMAGE-CREDITS.md. For the two craft photographs, original published fieldwork [Fan et al., J Ethnobiol Ethnomed (2018), Figs. 3–4](https://doi.org/10.1186/s13002-018-0274-z) documents the resist-stitch step and finished indigo motifs, CC BY 4.0. No changes to layout, schedule, price, registration, existing East/South assets or production.
+
+- Local verification: quality gate and Astro check passed (62 files, 0 errors/0 warnings, 7 existing hints); 23 pages built, 8/8 tests passed; all 22 canonical source/build photo bytes matched, all 20 visibly rendered references (including eight new images) present in both EN/ZH routes. Live test deployment checked separately.
