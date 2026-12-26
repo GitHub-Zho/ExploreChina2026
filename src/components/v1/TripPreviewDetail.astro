@@ -1,0 +1,142 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import type { Trip } from '../../data/types';
+import { tripJsonLd } from '../../data/seo';
+import TripRundown from './TripRundown.astro';
+import RouteCityGallery from './RouteCityGallery.astro';
+import TripHighlightStrip from './TripHighlightStrip.astro';
+
+interface Props { trip: Trip; lang: 'en' | 'zh' }
+const { trip, lang } = Astro.props;
+const zh = lang === 'zh';
+const routeIntro = trip.routeIntro!;
+const rows = zh ? trip.highlightStrip!.zh : trip.highlightStrip!.en;
+const faq = zh ? trip.faqZh : trip.faq;
+const facts = [
+  [zh ? '路线' : 'Route', zh ? trip.routeNameZh : trip.routeName],
+  [zh ? '出发时间' : 'Departure', zh ? trip.departureWindowZh : trip.departureWindow],
+  [zh ? '费用' : 'Price', zh ? trip.priceDisplayZh : trip.priceDisplay],
+  [zh ? '团队人数' : 'Group', zh ? trip.groupSizeZh : trip.groupSize],
+  [zh ? '报名状态' : 'Registration', zh ? trip.applicationDeadlineZh : trip.applicationDeadline],
+];
+---
+<Layout title={zh ? trip.seo.titleZh : trip.seo.title}
+  description={zh ? trip.seo.descriptionZh : trip.seo.description}
+  lang={lang} canonical={zh ? trip.urlZh : trip.url}
+  alternateHref={zh ? trip.url : trip.urlZh} alternateLabel={zh ? 'English' : '中文'}
+  ogImage={trip.heroImage} structuredData={tripJsonLd(trip, lang)} darkNav={true} noindex={trip.status !== 'open'}>
+  <div class="trip-hero">
+    <img src={trip.heroImage} alt={zh ? trip.heroImageAltZh : trip.heroImageAlt} class="trip-hero__img" />
+    <div class="trip-hero__overlay">
+      <p class="trip-hero__badge">{zh ? '路线预览 · 暂未开放报名' : 'Route preview · registration not yet open'}</p>
+      <h1 class="trip-hero__title">{zh ? trip.titleZh : trip.title}</h1>
+      <p class="trip-hero__sub">{zh ? trip.summaryZh : trip.summary}</p>
+    </div>
+  </div>
+
+  <section id="overview" class="trip-strip">
+    <div class="trip-strip__inner">
+      <div class="trip-strip__facts">
+        {facts.map(([label,value], idx) => <div class="trip-strip__fact"><span class="trip-strip__label">{label}</span><span class:list={['trip-strip__val', idx===2 && 'trip-strip__val--price']}>{value}</span></div>)}
+      </div>
+      <div class="trip-strip__actions"><a class="trip-cta" href="#itinerary">{zh ? '查看拟定行程' : 'Explore the itinerary'}</a></div>
+    </div>
+  </section>
+
+  <TripHighlightStrip rows={rows} lang={lang} />
+  <section class="route-intro">
+    <div class="route-intro__inner">
+      <div class="route-intro__rule"></div>
+      <p class="route-intro__headline">{zh ? routeIntro.headlineZh : routeIntro.headline}</p>
+      <div class="route-intro__body"><p>{zh ? routeIntro.bodyZh : routeIntro.body}</p></div>
+      <RouteCityGallery panels={routeIntro.panels} lang={lang} />
+      <p class="route-intro__colophon" set:html={zh ? routeIntro.colophonHtmlZh : routeIntro.colophonHtml}></p>
+    </div>
+  </section>
+
+  <TripRundown lang={lang} categories={trip.experience!} />
+
+  <section id="itinerary" class="section card tone-sand">
+    <h2 class="section-title">{zh ? '十天行程一览' : '10-day route at a glance'}</h2>
+    <p class="section-sub" style="margin-bottom:2rem;">{zh ? '点击每一天查看景点与活动。以下为拟定安排，具体以最终确认为准。' : 'Tap any day to explore the proposed stops. Final transport, availability and safety arrangements are still to be confirmed.'}</p>
+    <div class="itinerary-accordion">
+      {trip.itinerary.map((d, idx) => (
+        <div class:list={['itinerary-day', (idx===0 || trip.itinerary[idx-1].city !== d.city) && 'itinerary-day--city-start']} data-day-idx={idx}>
+          <button class="itinerary-day__header" data-day-toggle aria-expanded="false" aria-controls={'preview-day-'+idx}>
+            <span class="itinerary-day__number">{zh ? d.dayZh : d.day}</span>
+            <span class="itinerary-day__dot"></span>
+            <div class="itinerary-day__meta">
+              <span class="itinerary-day__city">{zh ? d.cityZh : d.city}</span>
+              <h3 class="itinerary-day__title">{zh ? d.titleZh : d.title}</h3>
+              <p class="itinerary-day__plan">{zh ? d.planZh : d.plan}</p>
+            </div>
+            <span class="itinerary-day__toggle-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="itinerary-day__body" data-day-body id={'preview-day-'+idx}>
+            <div class="itinerary-day__body-inner">
+              {d.landmarks.length > 0 && <ul class="stop-list">
+                {d.landmarks.map(lm => <li class="stop-list__item"><span class="stop-list__name">{zh ? lm.nameZh : lm.name}</span><p class="stop-list__desc">{zh ? lm.backgroundZh : lm.background}</p></li>)}
+              </ul>}
+              {d.landmarks.length === 0 && <p class="stop-list__desc">{zh ? d.planZh : d.plan}</p>}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section card tone-blue" aria-label={zh ? '费用与报名信息' : 'Price and registration'}>
+    <h2 class="section-title">{zh ? '费用与出发日期' : 'Price and dates'}</h2>
+    <p class="section-sub">{zh ? '价格、出发时间、住宿、交通、门票和具体包含项目将在最终行程及供应商确认后公布。本页为线路预览，暂不收取报名或定金。' : 'Price, departure dates, accommodation, transport, admission tickets and package inclusions will be announced once the route and arrangements are confirmed. This preview is not accepting applications or deposits.'}</p>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="container">
+      <div class="section-header"><p class="section-eyebrow">FAQ</p><h2 class="section-title">{zh ? '常见问题' : 'Frequently Asked Questions'}</h2></div>
+      <div class="faq__list">
+        {faq.map((f,i) => <div class="faq__item" id={'preview-faq-'+i}>
+          <button class="faq__q" aria-expanded="false" aria-controls={'preview-faq-answer-'+i}>
+            <span>{f.q}</span><svg class="faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq__a" id={'preview-faq-answer-'+i} role="region" aria-labelledby={'preview-faq-'+i}><div class="faq__a-inner">{f.a}</div></div>
+        </div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="route-apply" id="interest">
+    <div class="container" style="text-align:center; padding-top:0; padding-bottom:0;">
+      <p class="section-eyebrow" style="color:rgba(255,255,255,.6);">{zh ? '保持联系' : 'Stay in touch'}</p>
+      <h2 class="section-title" style="color:#fff; margin-bottom:1rem;">{zh ? '想和我们一起去云南？' : 'Want to explore Yunnan with us?'}</h2>
+      <p class="preview-interest-copy">{zh ? '如果你对这条路线感兴趣，欢迎通过一般咨询联系我们。正式开放报名后再决定，不需要现在付款。' : 'If this sounds like your kind of trip, send us a general inquiry. Decide when the confirmed route opens; no payment is needed now.'}</p>
+      <a class="trip-cta" style="display:inline-block" href={zh ? '/zh/#apply' : '/#apply'}>{zh ? '联系我们 →' : 'Get in touch →'}</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+.trip-hero {position:relative; height:clamp(480px,65vh,720px); overflow:hidden;}
+.trip-hero__img {width:100%; height:100%; object-fit:cover; object-position:center;}
+.trip-hero__overlay {position:absolute; inset:0; background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,.65)); display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:clamp(1.25rem,5vw,2.5rem); text-align:center;}
+.trip-hero__title {color:#fff; font-size:clamp(2rem,5vw,3.5rem); font-weight:700; font-family:var(--font-display); line-height:1.1; margin-bottom:.75rem;}
+.trip-hero__sub {color:rgba(255,255,255,.9); font-size:clamp(.95rem,1.9vw,1.1rem); max-width:640px; line-height:1.7;}
+.trip-hero__badge {color:#fff; border:1px solid rgba(255,255,255,.6); font-size:clamp(.65rem,1.1vw,.78rem); letter-spacing:.12em; text-transform:uppercase; padding:.4rem .75rem; margin-bottom:.8rem;}
+.preview-interest-copy {color:rgba(255,255,255,.75); font-size:clamp(.95rem,2vw,1.05rem); line-height:1.75; max-width:480px; margin:0 auto 1.5rem;}
+</style>
+<script>
+document.querySelectorAll<HTMLElement>('.faq__item').forEach(item => {
+  const btn = item.querySelector<HTMLButtonElement>('.faq__q');
+  const ans = item.querySelector<HTMLElement>('.faq__a');
+  btn?.addEventListener('click', () => {
+    const open = item.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+    if (ans) ans.style.maxHeight = open ? ans.scrollHeight+'px' : '0';
+  });
+});
+document.querySelectorAll<HTMLElement>('.itinerary-day').forEach(item => {
+  const btn=item.querySelector<HTMLButtonElement>('[data-day-toggle]');
+  const body=item.querySelector<HTMLElement>('[data-day-body]');
+  if (!btn || !body) return;
+  btn.addEventListener('click', () => btn.setAttribute('aria-expanded', String(body.classList.toggle('is-open'))));
+});
+</script>

@@ -9,8 +9,8 @@ const { panels, lang } = Astro.props;
 const zh = lang === 'zh';
 ---
 <div class="city-gallery" data-city-gallery>
-  <div class="city-gallery__label">{zh ? '沿途四座城市' : 'Four cities along the way'}</div>
-  <div class="city-gallery__tabs" role="tablist" aria-label={zh ? '城市选择' : 'Choose a city'}>
+  <div class="city-gallery__label">{panels.length === 4 ? (zh ? '沿途四座城市' : 'Four cities along the way') : (zh ? '沿途城市' : 'Cities along the way')}</div>
+  <div class="city-gallery__tabs" style={panels.length === 4 ? undefined : {"--city-count": panels.length}} role="tablist" aria-label={zh ? '城市选择' : 'Choose a city'}>
     {panels.map((panel, i) => (
       <button type="button" id={`city-tab-${i}`} role="tab" aria-controls={`city-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
         <span class="city-gallery__number">0{i + 1}</span>
@@ -64,7 +64,7 @@ const zh = lang === 'zh';
 <style>
   .city-gallery { margin-top: clamp(2rem, 5vw, 3.5rem); }
   .city-gallery__label { color: var(--color-red); font-size: .68rem; text-transform: uppercase; letter-spacing: .18em; font-weight: 700; margin-bottom: .85rem; }
-  .city-gallery__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid #d7d0c5; }
+  .city-gallery__tabs { display: grid; grid-template-columns: repeat(var(--city-count, 4), minmax(0, 1fr)); border-bottom: 1px solid #d7d0c5; }
   .city-gallery__tabs button { font-family: var(--font-body); min-width: 0; background: transparent; border: 0; border-bottom: 2px solid transparent; color: #6c655e; padding: .9rem .25rem .8rem; margin-bottom: -1px; text-align: left; cursor: pointer; display: flex; align-items: baseline; gap: .55rem; font-size: clamp(.75rem, 1.6vw, .95rem); transition: color .2s, border-color .2s; }
   .city-gallery__tabs button[aria-selected="true"] { color: var(--color-ink); font-weight: 700; border-color: var(--color-red); }
   .city-gallery__tabs button:hover { color: var(--color-red); }

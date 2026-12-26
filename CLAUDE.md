@@ -3,10 +3,10 @@
 ## What This Is
 Student-led China travel program website for Canadian university students (UofT).
 Live site: `www.explorechina.ca`
-Two routes configured for Summer 2027, one staged:
+Two routes open for Summer 2027, one detailed route preview:
 - 10-day **East China** (Shanghai/Suzhou/Hangzhou/Beijing) — open, Jul 8
 - 10-day **South China** (Xiamen/Quanzhou/Chaoshan/Shenzhen) — open, Jul 20
-- 10-day **Yunnan** (Kunming → Lijiang → Dali) — `status: 'coming-soon'` stub in `src/data/trips/yunnan.ts`
+- 10-day **Yunnan** (Kunming → Lijiang → Dali → Kunming) — bilingual detail preview, `status: 'coming-soon'`, no price, confirmed dates or application option; `src/data/trips/yunnan.ts`
 
 **Tone:** Summer camp, not a tour group. Conversational, confident, slightly irreverent. Talk like a friend who organized an amazing trip. No corporate speak.
 **Audience:** Canadian university students 18–25, many first-timers to China.
@@ -84,7 +84,7 @@ Rules:
 2. **Change season** → `src/data/season.ts` and update `vercel.json` redirects per README. **Change dates/route/copy** → the trip's file in `src/data/trips/`. Cards, sitemap, and ApplyForm options derive from it.
 3. **ApplyForm island imports `constants.ts`, never the registry** — the registry drags every trip's prose into client JS (38KB→167KB when tried). Both application pages pass props computed in `src/data/apply-schedule.ts`.
 4. **Keep `form.scheduleId` stable** — selection and combo logic use it. For selected routes the Sheet and backup email receive the route label, full date range including year, and price.
-5. **Adding a trip / product family** → follow the README playbooks ("How to add a new trip", "How to add a new product family"). Yunnan launch = fill its stub + copy the SC page pair.
+5. **Adding a trip / product family** → follow the README playbooks ("How to add a new trip", "How to add a new product family"). Yunnan preview uses a bilingual shared TripPreviewDetail and two thin route files. Do not switch its status to open or expose a form until dates, price and operating arrangements are confirmed by Jo. The card projection exposes a detail link separately from registration status.
 
 ## Applications Dashboard (internal)
 `src/pages/dash-8bc20e.astro` is an UNLISTED admin page for managing
@@ -111,6 +111,7 @@ src/
 │   ├── TripRundown.astro     # Four compact experience columns, hover/focus/tap image previews and bilingual item data
 │   ├── TripHighlightStrip.astro # Shared EN/ZH responsive rAF marquee, pause and caption interactions
 │   ├── RouteCityGallery.astro # Bilingual manual city tabs, imagery and text from trip data
+│   ├── TripPreviewDetail.astro # Shared bilingual coming-soon detail shell; no booking or price promise
 │   └── TripPriceBreakdown.astro  # Bar chart; requires price+items props from trip
 ├── components/ApplyForm.jsx  # React island; schedule via props; Google Sheet post
 ├── data/                     # See Data Architecture above
@@ -183,7 +184,7 @@ Page `<script>` blocks are type-checked. Use type annotations and non-null asser
 | Priority | Task | Notes |
 |----------|------|-------|
 | High | Activate analytics before running ads | Scaffold is wired; paste GA4 + Meta Pixel IDs into `site.ts` `analytics` — steps in docs/ANALYTICS-AND-TRACKING.md |
-| High | Yunnan route launch | Stub exists (`trips/yunnan.ts`, status coming-soon); follow README "How to add a new trip" |
+| High | Yunnan route launch | Bilingual detail preview available on test; date, price, vendor/safety arrangements and application option pending owner approval |
 | Medium | ApplyForm Chinese translation | ~900 strings; form is EN even at `/zh/apply` |
 | Medium | About page team photos | Currently uses initial avatars — needs real photos |
 | Medium | South China Xiamen video | Placeholder card was removed; add one real `Video` entry in `trips/south-china.ts` when a URL exists |

@@ -30,7 +30,7 @@ import { site } from '../../data/site';
       <h2 class="section-title">选择你的中国</h2>
       <div class="home-trip-grid mt-8">
         {tripsMeta.map((trip) => (
-          trip.status === 'open' ? (
+          trip.status === 'open' || trip.hasDetails ? (
             <a href={trip.hrefZh} class="home-trip-card">
               <div class="home-trip-card__img">
                 {trip.image && <img src={trip.image} alt={trip.imageAltZh} loading="lazy" />}
@@ -39,7 +39,7 @@ import { site } from '../../data/site';
                 <p class="home-trip-card__arc">{trip.arcTitleZh}</p>
                 <h3 class="home-trip-card__title">{trip.titleZh}</h3>
                 <p class="home-trip-card__focus">{trip.culturalFocusZh}</p>
-                <span class="home-trip-card__cta">查看行程 →</span>
+                <span class="home-trip-card__cta">{trip.status === 'open' ? '查看行程 →' : '预览行程 · 即将开放 →'}</span>
               </div>
             </a>
           ) : (
