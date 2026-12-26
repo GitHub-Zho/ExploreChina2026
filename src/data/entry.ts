@@ -83,8 +83,8 @@ export function entryTopics(zh: boolean) {
     hongKong: {
       title: zh ? '中国大陆和香港可以一起游览吗？' : 'Can I visit mainland China and Hong Kong on one trip?',
       answer: zh ? hongKongEntry.textZh : hongKongEntry.text,
-      detail: zh ? '如计划参加华南线，先向组织者确认跨境安排、住宿和返程机场，再购买不可退改的机票。'
-        : 'For the South China trip, confirm the border crossing, accommodation and departure airport with us before buying non-refundable tickets.',
+      detail: zh ? '若你自行安排前往香港，请在购买不可退改机票前核实跨境行程、住宿、返程机场及返回中国大陆的资格。'
+        : 'If you independently plan to visit Hong Kong, check your border crossings, accommodation, departure airport and any mainland re-entry requirements before buying non-refundable flights.',
       refs: [ref('hongKong', 'Hong Kong Immigration Department', '香港入境事务处')],
     },
     arrival: {
