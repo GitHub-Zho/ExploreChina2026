@@ -3,6 +3,7 @@
 // The shared page, gallery, registry cards and application filtering consume this record.
 import type { Trip, EditorialPhoto, ExperienceItem, ExperienceCategory, ItineraryDay, Landmark, RouteIntroPanel, CityGuide, HighlightCard } from '../types';
 import { SEASON_YEAR, summerRoute } from '../season';
+import { tangquanExperience } from '../shared-experiences';
 
 const photos: Record<string, EditorialPhoto> = {
   "city-kunming": {
@@ -287,6 +288,7 @@ const experience: ExperienceCategory[] = [
       experienceItem('try-tiedye','Bai indigo tie-dye craft','白族扎染手作'),
       experienceItem('try-dongba','Discover Naxi Dongba heritage','了解纳西族东巴文化'),
       experienceItem('try-cycle','An easy lakeside walk or cycle','洱海边轻松骑行或散步'),
+      tangquanExperience('yunnan'),
     ],
   },
   {

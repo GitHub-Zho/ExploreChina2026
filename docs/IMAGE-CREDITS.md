@@ -152,3 +152,7 @@ Real location photographs approved as visual direction; subject, composition and
 | East / Hot spring soak — fresh fruit buffet | east-spa-fruit-buffet-concept.jpg | Original AI-generated **illustrative concept**, not documentary venue or participant photography. Experience referenced by [Shuiguo official Wujiaochang venue page](https://xshhotels.com/sgtq_shwjc) and [Shanghai municipal tourism news](https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260421/7b108876c4b54081a29f2aec3e8616d1.html). Official photos and third-party video frames not copied because reuse permission unverified. |
 
 Test-only concept; exact venue, buffet inclusions and specific fruit availability are unconfirmed. Obtain permission for any actual venue promotional photography before substituting it for this concept or publishing a venue guarantee.
+
+## Shared tangquan experience — 2026-12-26
+
+The same explicitly labeled original concept image is now a shared cultural experience across East, South and Yunnan, not a portrait of three venues. Route-specific reference links are centralized in `src/data/shared-experiences.ts`: Shanghai Shuiguo official venue, [Xiamen Wanyuehui tangquan traveler listing](https://hk.trip.com/moments/poi-wanyuehui-hot-spring-151347833/), and [Kunming Yunshangquan spa buffet listing](https://gs.ctrip.com/html5/you/foods/fooddetail/29/25044654.html). These establish plausible local experience options, not bookings; South and Yunnan are marked optional. No new external images are copied.

@@ -14,6 +14,7 @@ import type { Trip, CityGuide, ItineraryDay } from '../types';
 import { SOUTH_CHINA_PRICE_CAD, POLICY } from '../constants';
 import { SEASON_YEAR, summerRoute, summerSchedule } from '../season';
 import { tourismEntry } from '../entry';
+import { tangquanExperience } from '../shared-experiences';
 
 export const southChinaItinerary: ItineraryDay[] = [
   {
@@ -21,8 +22,8 @@ export const southChinaItinerary: ItineraryDay[] = [
     city: 'Xiamen', cityZh: '厦门',
     title: 'Arrival and first breath of sea air',
     titleZh: '抵达厦门，感受海边节奏',
-    plan: 'Arrival at Xiamen Gaoqi International Airport. Airport pickup, hotel check-in, SIM card and Alipay/WeChat Pay setup. Evening orientation walk along Zhongshan Road — the century-old pedestrian street — and first local dinner.',
-    planZh: '抵达厦门高崎国际机场，接机、入住酒店、办理SIM卡与支付设置。傍晚沿中山路步行区漫步，感受百年老街的闽南氛围，享用本地特色晚餐。',
+    plan: 'Arrival at Xiamen Gaoqi International Airport. Airport pickup, hotel check-in, SIM card and Alipay/WeChat Pay setup. If energy allows, a relaxed evening orientation walk along Zhongshan Road — the century-old pedestrian street — and first local dinner. An optional local bathhouse visit can be considered subject to availability.',
+    planZh: '抵达厦门高崎国际机场，接机、入住酒店、办理SIM卡与支付设置。视抵达时间及体力，傍晚轻松漫步中山路百年步行街，享用本地特色晚餐。如当地接待条件允许，可自选汤泉休息体验。',
     landmarks: [
       {
         name: 'Zhongshan Road',
@@ -894,6 +895,7 @@ export const southChinaTrip: Trip = {
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
           }
         },
+        tangquanExperience('south'),
         {
           "label": "Quanzhou zanhua — flower crown headdress, a Minnan folk dress tradition",
           "labelZh": "泉州簪花——以鲜花编成头冠的闽南传统民俗",

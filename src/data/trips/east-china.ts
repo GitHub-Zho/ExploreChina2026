@@ -12,6 +12,7 @@
 import type { Trip, CityGuide, ItineraryDay } from '../types';
 import { EAST_CHINA_PRICE_CAD, POLICY } from '../constants';
 import { SEASON_YEAR, summerRoute, summerSchedule } from '../season';
+import { tangquanExperience } from '../shared-experiences';
 
 export const eastChinaCityGuides: CityGuide[] = [
   {
@@ -964,18 +965,7 @@ export const eastChinaTrip: Trip = {
             "licenseUrl": "https://unsplash.com/license"
           }
         },
-        {
-          "label": "Hot spring soak — fresh fruit buffet",
-          "labelZh": "汤泉泡汤 · 水果自助",
-          "photo": {
-            "src": "/images/editorial/east-spa-fruit-buffet-concept.jpg",
-            "alt": "Illustrative AI concept of a Shanghai-style tangquan bathhouse, with visitors in spa clothing choosing fresh fruit from a self-service counter beside a relaxation lounge; not a photograph of a booked venue",
-            "altZh": "AI 场景示意：上海式汤泉休闲馆，穿着浴衣的客人在休闲区旁自选新鲜水果；并非实际预订场所实拍",
-            "credit": "AI visual concept · Shuiguo official reference / 水裹官网",
-            "sourceUrl": "https://xshhotels.com/sgtq_shwjc",
-            "position": "50% 55%"
-          }
-        },
+        tangquanExperience('east'),
         {
           "label": "EV showroom crawl — every brand you've never heard of",
           "labelZh": "逛电车展厅——一堆你从没听过的国产品牌",

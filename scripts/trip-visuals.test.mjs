@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 const load = path => readFileSync('dist/' + path + '/index.html', 'utf8');
 const sectionCards = html => [...html.matchAll(/<figure class="experience-preview"[^>]*>\s*<img src="([^"]+)" alt="([^"]+)"/g)];
 const cityCards = html => [...html.matchAll(/<figure class="city-gallery__photo"[^>]*>\s*<img src="([^"]+)" alt="([^"]+)"/g)];
-for (const [route, counts, cityCount] of [['east', [5,5,7,4], 4], ['south', [5,5,5,4], 4], ['yunnan', [4,4,4,4], 3]]) {
+for (const [route, counts, cityCount] of [['east', [5,5,7,4], 4], ['south', [5,5,6,4], 4], ['yunnan', [4,4,5,4], 3]]) {
   test(route + ' has the same photographed experience and city card structure in both languages', () => {
     const path = 'trips/' + route + (route === 'yunnan' ? '-2027-summer' : '-china-2027-summer');
     const en = load(path), zh = load('zh/' + path);
@@ -36,6 +36,10 @@ for (const [route, counts, cityCount] of [['east', [5,5,7,4], 4], ['south', [5,5
       assert.ok(html.indexOf('data-city-gallery') < html.indexOf('class="trip-rundown"'));
       assert.ok(html.indexOf('class="trip-rundown"') < html.indexOf('id="itinerary"'));
       assert.ok(!html.includes('/images/highlights/ec-suzhou-garden.jpg'));
+    }
+    for (const html of [en, zh]) {
+      assert.equal(sectionCards(html).filter(m=>m[1].endsWith('east-spa-fruit-buffet-concept.jpg')).length, 1, 'One shared bathhouse experience per route');
+      assert.match(html, /AI visual concept/);
     }
     assert.deepEqual(sectionCards(en).map(m=>m[1]), sectionCards(zh).map(m=>m[1]));
     assert.deepEqual(cityCards(en).map(m=>m[1]), cityCards(zh).map(m=>m[1]));
