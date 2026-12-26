@@ -42,12 +42,12 @@ const photos: Record<string, EditorialPhoto> = {
     "position": "50% 50%"
   },
   "eat-mushrooms": {
-    "src": "/images/places/yunnan-eat-mushrooms-signature.jpg",
-    "alt": "A Yunnan restaurant’s brass hotpot of clear stock with a spread of assorted fresh mushrooms laid out before cooking",
-    "altZh": "云南菌菇火锅：铜锅鲜汤搭配分盘摆好的各式新鲜菌菇，待充分煮熟后食用",
-    "credit": "Hhhlx · CC BY 4.0 (cropped)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mushroom_hot_pot_in_Yunnan.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "src": "/images/places/yunnan-eat-mushrooms-fullpot.jpg",
+    "alt": "A Yunnan mushroom hotpot filled with richly colored mushrooms of different shapes in broth, with scallions",
+    "altZh": "云南菌菇火锅里满满是不同颜色与形状的菌菇和葱段，需充分煮熟后食用",
+    "credit": "Hyuki · CC0 (cropped/resized)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%87%8E%E7%94%9F%E8%8F%8C%E7%81%AB%E9%94%85-1813888.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "position": "50% 50%"
   },
   "eat-rushan": {
@@ -96,12 +96,12 @@ const photos: Record<string, EditorialPhoto> = {
     "position": "50% 50%"
   },
   "see-erhai": {
-    "src": "/images/places/yunnan-see-erhai-signature.jpg",
-    "alt": "The Cangshan mountain ridge highlighted by warm clouds across the deep-blue waters of Erhai Lake",
-    "altZh": "苍山洱海：暖金色云层勾勒苍山山脊，前方是深蓝色洱海",
-    "credit": "pony96 · CC0 (resized)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%8B%8D%E5%B1%B1%E6%B4%B1%E6%B5%B7-1804795.jpg",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "src": "/images/places/yunnan-see-erhai-scenic.jpg",
+    "alt": "White lakeside homes beside Erhai’s blue waters against a sweeping mountain backdrop",
+    "altZh": "苍山洱海：白色湖岸民居、广阔蓝色湖面与绵延山影",
+    "credit": "Doing Be · Pexels License",
+    "sourceUrl": "https://www.pexels.com/photo/scenic-view-of-erhai-lake-and-dali-architecture-36552433/",
+    "licenseUrl": "https://www.pexels.com/license/",
     "position": "50% 50%"
   },
   "try-tea": {
@@ -114,12 +114,12 @@ const photos: Record<string, EditorialPhoto> = {
     "position": "50% 50%"
   },
   "try-tiedye": {
-    "src": "/images/places/yunnan-try-tiedye-signature.jpg",
-    "alt": "Three finished Bai indigo tie-dye cloths with white flower, fish and geometric resist-dyed motifs, documented in Dali",
-    "altZh": "大理白族靛蓝扎染成品：蓝底白色花卉、鱼纹和几何防染图案清晰可见",
-    "credit": "Fan et al. (2018), Fig. 4 · CC BY 4.0",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262949/#Fig4",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "src": "/images/places/yunnan-try-tiedye-courtyard.jpg",
+    "alt": "Blue-and-white patterned indigo tie-dye fabrics hang over a sunlit Dali courtyard where a traveler walks among the shops",
+    "altZh": "大理阳光下的院落挂满蓝白扎染织物和传统花纹，游客穿行在店铺间",
+    "credit": "LayG Traveller · Pexels License (video frame)",
+    "sourceUrl": "https://www.pexels.com/video/colorful-street-market-in-dali-yunnan-40479510/",
+    "licenseUrl": "https://www.pexels.com/license/",
     "position": "50% 50%"
   },
   "try-dongba": {
@@ -141,12 +141,12 @@ const photos: Record<string, EditorialPhoto> = {
     "position": "50% 50%"
   },
   "go-kunming": {
-    "src": "/images/places/yunnan-go-kunming-editorial.jpg",
-    "alt": "A Kunming street-food vendor prepares a fresh snack",
-    "altZh": "昆明街头小摊正在制作小吃",
-    "credit": "YiChuan Li · Unsplash License",
-    "sourceUrl": "https://unsplash.com/photos/a-person-preparing-food-at-a-street-stall-6NZRC4mS6n8",
-    "licenseUrl": "https://unsplash.com/license",
+    "src": "/images/places/yunnan-go-kunming-skewers.jpg",
+    "alt": "A food-stall cook brushes sauce on grilled skewers while diners eat in the Kunming market behind the counter",
+    "altZh": "昆明街头市场，摊主正给炭烤串刷酱，身后的食客坐在桌边用餐",
+    "credit": "LayG Traveller · Pexels License (video frame)",
+    "sourceUrl": "https://www.pexels.com/video/grilling-skewers-at-kunming-street-food-market-40793637/",
+    "licenseUrl": "https://www.pexels.com/license/",
     "position": "50% 50%"
   },
   "go-lijiang": {
@@ -202,6 +202,51 @@ const photos: Record<string, EditorialPhoto> = {
     "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6262949/#Fig3",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "position": "50% 50%"
+  },
+  "see-stoneforest": {
+    "src": "/images/places/yunnan-see-stoneforest-scenic.jpg",
+    "alt": "Tall limestone pinnacles rising from green woodland in the Stone Forest near Kunming",
+    "altZh": "昆明石林：灰白色喀斯特石峰从翠绿林地拔地而起",
+    "credit": "pierre matile · Pexels License",
+    "sourceUrl": "https://www.pexels.com/photo/stunning-karst-landscapes-of-stone-forest-36907620/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "position": "50% 50%"
+  },
+  "see-bluemoon": {
+    "src": "/images/places/yunnan-see-bluemoon-scenic.jpg",
+    "alt": "Blue Moon Valley’s pale terraced cascades and turquoise water beneath forested slopes",
+    "altZh": "蓝月谷：碧蓝水面、白色层叠水台与浓绿山林",
+    "credit": "fei wang · Pexels License",
+    "sourceUrl": "https://www.pexels.com/photo/waterfall-beside-the-green-mountain-14320994/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "position": "50% 50%"
+  },
+  "see-bluemoon-mountain": {
+    "src": "/images/places/yunnan-see-bluemoon-mountain-scenic.jpg",
+    "alt": "Blue Moon Valley’s blue lake, cascading water and the towering Jade Dragon Snow Mountain range",
+    "altZh": "蓝月谷碧蓝湖面、层叠水瀑与高耸的玉龙雪山",
+    "credit": "Richard L · Pexels License",
+    "sourceUrl": "https://www.pexels.com/photo/stunning-view-of-jade-dragon-snow-mountain-and-blue-moon-valley-38718349/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "position": "50% 50%"
+  },
+  "see-sprucemeadow": {
+    "src": "/images/places/yunnan-see-sprucemeadow-scenic.jpg",
+    "alt": "A winter clearing at Spruce Meadow framed by spruce forest and the rocky peaks of Jade Dragon Snow Mountain",
+    "altZh": "云杉坪开阔的高山草甸、环绕的云杉林与玉龙雪山岩峰（冬季实景）",
+    "credit": "Caitriana Nicholson · CC BY-SA 2.0 (downloaded preview)",
+    "sourceUrl": "https://www.flickr.com/photos/caitriana/28602035427/",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "position": "50% 60%"
+  },
+  "see-erhai-boat": {
+    "src": "/images/places/yunnan-see-erhai-boat-scenic.jpg",
+    "alt": "A boat crosses the vast blue waters of Erhai, with a wide mountain ridge beyond",
+    "altZh": "一艘船划过苍山下广阔的蓝色洱海",
+    "credit": "Doing Be · Pexels License",
+    "sourceUrl": "https://www.pexels.com/photo/scenic-view-of-erhai-lake-and-mountains-in-dali-36552383/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "position": "50% 50%"
   }
 };
 const photo = (key: string): EditorialPhoto => {
@@ -214,7 +259,7 @@ const experience: ExperienceCategory[] = [
   {
     key: 'eat', title: 'Eat', titleZh: '吃 · Eat',
     tagline: 'A province you can taste, one shared table at a time.', taglineZh: '一张桌、一碗粉，吃出云南的山野与日常。',
-    more: 'Local bakeries, seasonal ingredients and market snacks along the way.', moreZh: '还有街巷里的小吃、应季食材与本地小店。',
+    more: 'Local bakeries, market snacks and seasonal ingredients; mushrooms must be cooked thoroughly by reputable restaurants.', moreZh: '还有街巷里的小吃、应季食材与本地小店；菌菇选择可靠餐厅并充分煮熟。',
     items: [
       experienceItem('eat-noodles','Crossing-the-bridge rice noodles','过桥米线'),
       experienceItem('eat-mushrooms','Seasonal Yunnan mushroom hotpot','云南应季菌菇火锅'),
@@ -224,12 +269,12 @@ const experience: ExperienceCategory[] = [
   },
   {
     key: 'see', title: 'See', titleZh: '看 · See',
-    tagline: 'From the Spring City to snow-capped peaks and a lake that looks like a sea.', taglineZh: '春城的绿、丽江的雪山、大理的海。',
-    more: 'Look closely at courtyards, markets and water systems, not just the landmarks.', moreZh: '不只看地标，也看看院落、水系和当地人的生活。',
+    tagline: 'Snow peaks, turquoise pools, alpine meadows and a lake that feels like a sea.', taglineZh: '雪山、碧蓝的湖水、高山草甸与苍山洱海。',
+    more: 'Stone Forest, ancient canals and village courtyards are part of the journey too. Mountain visits depend on weather and ticket availability.', moreZh: '还有石林、古城水巷与白族院落。雪山景区活动依天气与票务灵活安排。',
     items: [
-      experienceItem('see-greenlake','Green Lake, Kunming','昆明翠湖'),
-      experienceItem('see-canals','Lijiang Old Town canals','丽江古城水巷'),
-      experienceItem('see-snowmountain','Jade Dragon Snow Mountain landscape','玉龙雪山风光'),
+      experienceItem('see-snowmountain','Jade Dragon Snow Mountain','玉龙雪山'),
+      experienceItem('see-bluemoon','Blue Moon Valley','蓝月谷'),
+      experienceItem('see-sprucemeadow','Spruce Meadow, alpine trails','云杉坪高山草甸'),
       experienceItem('see-erhai','Erhai Lake and the Cangshan backdrop','苍山洱海'),
     ],
   },
@@ -262,22 +307,22 @@ const panels: RouteIntroPanel[] = [
     city: 'Kunming', cityZh: '昆明',
     tagline: 'Spring City, everyday Yunnan', taglineZh: '春城：云南日常的第一眼',
     photo: photo('city-kunming'),
-    prose: 'Start where Yunnan comes together. Around Green Lake, people walk, chat and spend unhurried mornings in the park. In the old streets and flower markets, you can see how a modern provincial capital keeps its own rhythm. It is the perfect introduction before we head up into the mountains.',
-    proseZh: '从云南的日常开始。翠湖边散步的人、老街里的米线铺、鲜花市场的热闹，构成了这座现代省会自己的生活节奏。在走向雪山和古镇之前，先认识一座真实的昆明。',
+    prose: 'Start where Yunnan comes together. Around Green Lake, people walk, chat and spend unhurried mornings in the park. In the old streets and flower markets, you can see how a modern provincial capital keeps its own rhythm. Beyond the city, the limestone spires of the Stone Forest reveal another side of Yunnan.',
+    proseZh: '从云南的日常开始。翠湖边散步的人、老街里的米线铺、鲜花市场的热闹，构成了这座现代省会自己的生活节奏。走出市区，石林的喀斯特岩峰则是另一番天地。',
   },
   {
     city: 'Lijiang', cityZh: '丽江',
     tagline: 'Stone lanes, flowing water, distant snow', taglineZh: '丽江：水巷、古镇与远处的雪山',
     photo: photo('city-lijiang'),
-    prose: 'Lijiang is where the old Tea Horse Road leaves its traces in the stone lanes, wooden courtyards and canals. We will explore the Naxi cultural heritage of the town and its quieter surrounding settlements, then take in the mountain landscape near Jade Dragon Snow Mountain. There is more to it than the postcard.',
-    proseZh: '丽江的石板路、木构院落和流动的水巷，都留下了茶马古道的痕迹。走进纳西文化与周边更安静的村镇，再抬头看看玉龙雪山，让这里不只是一张明信片。',
+    prose: 'Lijiang is where the old Tea Horse Road leaves its traces in the stone lanes, wooden courtyards and canals. We will explore the Naxi cultural heritage of the town and its quieter surrounding settlements, then head toward Jade Dragon Snow Mountain: turquoise pools in Blue Moon Valley, forest boardwalks and the open alpine meadow at Yunshanping. There is more to it than the postcard.',
+    proseZh: '丽江的石板路、木构院落和流动的水巷，都留下了茶马古道的痕迹。走进纳西文化与周边更安静的村镇，再走向玉龙雪山，看看蓝月谷的碧水、云杉林间的木栈道与开阔的高山草甸，让这里不只是一张明信片。',
   },
   {
     city: 'Dali', cityZh: '大理',
     tagline: 'Between the mountains and the water', taglineZh: '大理：苍山与洱海之间的生活',
     photo: photo('city-dali'),
-    prose: 'Dali is a place to slow down. Discover Bai architecture in the old town, the blue-and-white cloth of local tie-dye workshops, and market food around Xizhou. Walk or ride beside Erhai, find a café, and spend an afternoon making the trip your own.',
-    proseZh: '在大理慢下来：古城里的白族建筑、扎染作坊的蓝白布匹、喜洲的市集和小吃，再沿着洱海散步或骑车。找一家小咖啡馆，把一个下午留给自己。',
+    prose: 'Dali is a place to slow down. Discover Bai architecture in the old town, the blue-and-white cloth of local tie-dye workshops, and market food around Xizhou. Walk or ride the lakeside greenway past Bai villages, take in the vast expanse of Erhai and the Cangshan ridge, find a café, and spend an afternoon making the trip your own.',
+    proseZh: '在大理慢下来：古城里的白族建筑、扎染作坊的蓝白布匹、喜洲的市集和小吃，再沿洱海生态廊道散步或骑车，经过湖边白族村落，望向苍山与水天相接的湖面。找一家小咖啡馆，把一个下午留给自己。',
   },
 ];
 
@@ -293,24 +338,25 @@ const itinerary: ItineraryDay[] = [
     'Arrive in Kunming, settle in, go through the practical arrival and safety briefing, and meet the group over an informal local dinner. Keep the first evening easy.',
     '抵达昆明，入住后进行行前安全及生活便利介绍，和伙伴们一起吃顿本地晚餐。第一晚不赶行程，适应高原环境。',
     [landmark('Kunming food streets','昆明美食街巷','go-kunming','The provincial capital has a lively street-food culture. Start with something familiar or try a regional dish together.','云南的省会拥有丰富的街头饮食文化，从一顿简单的本地饭开始认识彼此。')]),
-  day(2,'Kunming','昆明','Green Lake and a market day','翠湖、老街与鲜花市场',
-    'Walk around Green Lake and nearby old streets. Try a local rice-noodle lunch, then browse a tea or flower market (timing depends on opening). Plenty of time to notice everyday city life.',
-    '沿翠湖与周边老街散步，午餐尝试米线；随后探访茶叶或鲜花市场（按营业时间安排），感受昆明真实的日常。',
-    [landmark('Green Lake Park','翠湖公园','see-greenlake','Green Lake is a popular urban meeting place around gardens, water and walking paths.','翠湖是昆明市区的公共休闲空间，湖边花木、步道和居民的日常活动相伴。'),
-     landmark('Yunnan tea and flower markets','云南茶叶与鲜花市场','itinerary-kunming-teashop','The markets show the everyday trade and hospitality behind Yunnan’s regional products.','市场里能看到云南地方物产如何进入日常交易与待客文化。')]),
+  day(2,'Kunming','昆明','Stone Forest and Kunming old streets','石林奇景与昆明老街',
+    'A proposed half-day at the Stone Forest to walk among towering karst limestone formations. Return to Kunming for crossing-the-bridge noodles and an evening old-street walk. Green Lake or a market is an alternative if weather or transport changes the plan.',
+    '拟前往石林半日游，在喀斯特岩峰间漫步。返回昆明品尝过桥米线，傍晚逛老街。如天气或交通影响安排，可改为翠湖或市场的城市漫步。',
+    [landmark('Stone Forest (Shilin)','石林','see-stoneforest','Part of the South China Karst World Heritage property; walk on designated paths among distinctive limestone pinnacles.','中国南方喀斯特世界遗产的一部分，沿指定步道欣赏形态独特的石灰岩峰林。'),
+     landmark('Green Lake and old streets','翠湖与老街','see-greenlake','An alternative lower-effort city visit with local cafés, gardens and public life.','轻松的城市备选，绿荫、园林、老街与市民日常。')]),
   day(3,'Lijiang','丽江','Into the mountains','乘火车走向雪山',
     'Travel to Lijiang by rail, subject to the final timetable. Check in, explore the old town’s canals and stone lanes, and enjoy a relaxed evening together.',
     '拟乘火车前往丽江（以最终车次为准），入住后探索古城水巷与石板路，傍晚一起漫步、用餐。',
     [landmark('Lijiang Old Town','丽江古城','see-canals','A UNESCO World Heritage site, the old town developed along trading routes, with canals and traditional courtyard architecture.','丽江古城是世界文化遗产，沿古代商贸路线发展，保存着独特的水系与传统院落。')]),
-  day(4,'Lijiang','丽江','Beyond the old town','去白沙与束河，读懂纳西文化',
-    'Explore the quieter Baisha or Shuhe area and learn about Naxi heritage and Dongba writing through locally available cultural sites. Leave time for tea, photography and an unhurried walk.',
-    '走访白沙或束河，结合当地开放的文化场所了解纳西族历史与东巴文字，留时间喝茶、拍照、在古村漫步。',
-    [landmark('Baisha and Shuhe','白沙与束河','try-dongba','These historic settlement areas form part of the Lijiang World Heritage site. The visit focuses on living culture, not staged performances.','白沙、束河是丽江世界文化遗产的组成部分，重点了解正在延续的在地文化，而非刻意摆拍。'),
-     landmark('Dongba heritage','东巴文化','try-dongba','Dongba writing and cultural traditions are part of Naxi heritage. Interpret them respectfully through a local site or guide when available.','东巴文字与文化传统是纳西族文化的重要组成部分，视当地接待安排参观或讲解。')]),
-  day(5,'Lijiang','丽江','Snow mountain scenery','玉龙雪山脚下的高原风光',
-    'A mountain landscape day near Jade Dragon Snow Mountain, with a gentle scenic walk and possible Blue Moon Valley visit, subject to weather, tickets and personal comfort at altitude. No summit ascent is planned.',
-    '玉龙雪山周边观景，安排轻松步行及视情况探访蓝月谷。以天气、景区票务和个人高原适应状况为准，不安排登顶。',
-    [landmark('Jade Dragon Snow Mountain area','玉龙雪山景区周边','see-snowmountain','The mountain range dominates the Lijiang landscape. Weather and altitude call for a flexible, low-exertion visit.','玉龙雪山是丽江的标志性山地景观，天气和海拔决定实际活动安排，以低强度观景为主。')]),
+  day(4,'Lijiang','丽江','Black Dragon Pool and Naxi villages','黑龙潭、白沙与纳西文化',
+    'Take a gentle morning walk at Black Dragon Pool, with its iconic snow-mountain view when the skies are clear. Continue to Baisha or Shuhe for courtyards, Dongba heritage and tea. Keep the pace easy before the highland day.',
+    '早上轻松漫步黑龙潭，晴天时可远眺经典的玉龙雪山倒影。再走访白沙或束河，了解院落、东巴文化并喝茶。保持轻松节奏，为高原观景日做好准备。',
+    [landmark('Black Dragon Pool','黑龙潭','see-snowmountain','Traditional bridges and pavilions frame the Jade Dragon range on clear days.','晴朗时可从传统亭桥与水面远眺玉龙雪山。'),
+     landmark('Baisha or Shuhe and Dongba heritage','白沙或束河与东巴文化','try-dongba','These historic settlements are part of Lijiang’s World Heritage site, with a focus on living Naxi culture.','白沙、束河是丽江世界文化遗产的组成部分，重点了解在地纳西文化与东巴文字。')]),
+  day(5,'Lijiang','丽江','Jade Dragon Snow Mountain, Spruce Meadow and Blue Moon Valley','玉龙雪山、云杉坪与蓝月谷',
+    'Proposed mountain day: take the Spruce Meadow cableway if tickets, weather and individual altitude tolerance allow. Walk the forest boardwalks and open alpine meadow at around 3,200 metres, then descend to Blue Moon Valley for turquoise pools and cascades. Blue Moon Valley alone is the lower-altitude alternative; no glacier-platform or summit ascent is required. Days 4 and 5 may be swapped for weather.',
+    '拟安排雪山风光一日：在票务、天气及个人高原适应允许的情况下，乘云杉坪小索道，在约3200米海拔的森林栈道与高山草甸轻松漫步；随后下到蓝月谷看碧蓝湖水和层叠瀑布。仅游蓝月谷可作为较低海拔备选，不要求上冰川观景平台或登顶。第4、5天可根据天气调整顺序。',
+    [landmark('Spruce Meadow (Yunshanping)','云杉坪','see-sprucemeadow','An alpine clearing surrounded by spruce forest with views of the mountain in clear weather; still a high-altitude site.','雪山脚下环绕云杉林的高山草甸，晴天可望见山峰；仍属高海拔景区。'),
+     landmark('Blue Moon Valley','蓝月谷','see-bluemoon','A series of blue-green pools and pale stepped cascades on the eastern slopes of Jade Dragon Snow Mountain; water colour and visibility vary with weather.','玉龙雪山东麓的碧蓝水潭与白色层叠水台，湖水颜色与观景效果随天气变化。')]),
   day(6,'Dali','大理','From mountain lanes to lake life','前往大理，慢下来的第一天',
     'Travel to Dali, settle in, and explore its old-town streets beneath Cangshan. Try Bai-style local food and leave the evening for cafés or a group walk.',
     '前往大理入住，沿苍山脚下的古城街巷探索，品尝白族特色食物。晚上可一起散步或找家咖啡馆坐坐。',
@@ -321,12 +367,12 @@ const itinerary: ItineraryDay[] = [
     [landmark('Xizhou','喜洲古镇','go-freeday','Xizhou offers historic Bai residential architecture, markets and local food such as Xizhou baba.','喜洲有白族传统民居、集市与喜洲粑粑等本地小吃。'),
      landmark('Bai tie-dye','白族扎染','itinerary-tiedye-process','Indigo tie-dye remains a living craft in the Dali region, with workshop production and contemporary applications.','蓝靛扎染在大理地区延续至今，从传统布艺到现代生活用品都能见到。')]),
   day(8,'Dali','大理','Erhai at your own pace','洱海边的自由与慢生活',
-    'A relaxed lakeside walk or optional easy cycling on a suitable route, weather and safety permitting. Enjoy lunch, visit small cafés and leave part of the afternoon unplanned.',
-    '在洱海边散步，或在天气与安全条件允许时体验轻松骑行。一起吃午饭、逛小店，将部分下午留给自由探索。',
+    'Follow a section of the Erhai ecological corridor around Caicun or Panxi for lake and Cangshan views, with an optional easy ride where conditions permit. Pause in lakeside Bai villages for lunch, cafés and photos; leave part of the afternoon unplanned.',
+    '沿才村或磻溪一带的洱海生态廊道慢走，天气与安全条件允许时可轻松骑行，欣赏苍山洱海。在湖边白族村落吃午饭、喝咖啡、拍照，将部分下午留给自由探索。',
     [landmark('Erhai Lake','洱海','see-erhai','The lake and mountain backdrop are central to Dali’s landscape. Respect protected shoreline areas and local traffic rules.','苍山洱海构成大理的核心自然景观，活动遵守湖岸保护与当地交通规定。')]),
   day(9,'Kunming','昆明','Back to Kunming and a final evening','返回昆明，旅程的最后一晚',
-    'Return to Kunming by rail. Depending on the timetable, enjoy free time for snacks, souvenirs or a last market walk, then share a closing dinner and reflect on what surprised us most.',
-    '乘火车返回昆明。根据车次安排自由活动，买小吃伴手礼或逛市场，晚上一起吃告别晚餐，分享这十天改变了什么想法。',
+    'Return to Kunming by rail. Depending on the timetable, explore Green Lake, the flower market or old streets, then share a closing dinner and reflect on what surprised us most.',
+    '乘火车返回昆明。根据车次安排，探访翠湖、鲜花市场或昆明老街，晚上一起吃告别晚餐，分享这十天改变了什么想法。',
     [landmark('Kunming free time','昆明自由活动','go-kunming','A final afternoon to revisit everyday life, buy a locally made snack and say goodbye to the group.','最后一个下午再看看城市日常、买一点本地小吃，与伙伴们好好告别。')]),
   day(10,'Kunming','昆明','Departure','从昆明返程',
     'Check out and depart from Kunming Changshui International Airport according to individual flights. Final airport transfer arrangements will be confirmed with the route.',
@@ -349,19 +395,19 @@ const cityGuides: CityGuide[] = panels.map(panel => ({
 }));
 
 const highlightRows = [
- ['city-kunming','see-canals','see-snowmountain','city-dali','see-erhai'],
- ['eat-noodles','try-tea','itinerary-tiedye-process','go-lijiang','go-dali'],
+ ['see-stoneforest','see-canals','see-snowmountain','see-sprucemeadow','see-bluemoon-mountain','see-bluemoon','see-erhai','see-erhai-boat'],
+ ['eat-noodles','eat-mushrooms','try-tea','try-tiedye','itinerary-tiedye-process','go-kunming','go-lijiang','go-dali'],
 ];
 const highlights = (zh: boolean): HighlightCard[][] => highlightRows.map(row => row.map(key => {
   const p = photo(key);
-  const caption = (zh?p.altZh:p.alt) + (key === 'itinerary-tiedye-process' ? ' · Fan et al. (2018), Fig. 3 · CC BY 4.0' : '');
+  const caption = (zh?p.altZh:p.alt) + (key === 'itinerary-tiedye-process' || key === 'see-sprucemeadow' ? ' · '+p.credit : '');
   return {src:p.src, alt:zh?p.altZh:p.alt, caption};
 }));
 const hero = photo('city-lijiang');
 const routeName = 'Kunming → Lijiang → Dali → Kunming';
 const routeNameZh = '昆明 → 丽江 → 大理 → 昆明';
-const summary = 'Ten days across the highlands: city markets, old Tea Horse Road towns, mountain landscapes and Bai and Naxi everyday culture. A slower side of China, shared with people who want to explore it together.';
-const summaryZh = '十天穿行在云南高原：春城的市集、茶马古道的古镇、雪山洱海与白族、纳西族的日常。和一群愿意慢下来探索的人，一起认识中国的另一面。';
+const summary = 'Ten days across the highlands: limestone forests, turquoise mountain pools, Erhai’s lakeside villages, old Tea Horse Road towns and Bai and Naxi everyday culture. A slower side of China, shared with people who want to explore it together.';
+const summaryZh = '十天穿行在云南高原：石林奇峰、雪山草甸与蓝月谷的碧蓝湖水、苍山洱海、茶马古道与白族、纳西族的日常。和一群愿意慢下来探索的人，一起认识中国的另一面。';
 export const yunnanTrip: Trip = {
   kind:'trip', ...summerRoute('yunnan'),
   title:'South of the Clouds', titleZh:'彩云之南',

@@ -128,3 +128,19 @@ Reference searches used real Chinese travel/community posts on Xiaohongshu and B
 | yunnan-city-dali.jpg | Dali Old Town streets and Bai-style rooftops beneath the mountains | [chensiyuan · CC BY-SA 4.0 (resized)](https://commons.wikimedia.org/wiki/File:1_dali_old_town_yunnan_2012.jpg) · [License](https://creativecommons.org/licenses/by-sa/4.0) |
 | yunnan-try-tea.jpg | Shelves of locally sold tea in a Kunming tea shop | [Lucas Bergstrom · CC BY 2.0 (resized)](https://commons.wikimedia.org/wiki/File:Tea_shop_Kunming.jpg) · [License](https://creativecommons.org/licenses/by/2.0) |
 | yunnan-itinerary-tiedye-process-signature.jpg | Two Bai women in Dali stitch pattern-resist knots into white fabric (Zahua), with finished indigo cloth beside their hands | [Fan et al. (2018), Fig. 3 · CC BY 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC6262949/#Fig3) · [License](https://creativecommons.org/licenses/by/4.0) |
+
+## Yunnan scenic itinerary revision — 2026-12-26
+
+Real location photographs approved as visual direction; subject, composition and source/permission are checked together. The existing Jade Dragon Snow Mountain / Black Dragon Pool image remains. The previous dark Erhai image is superseded by the brighter lakeside settlement photograph. Seasonal scenes (including the winter Spruce Meadow photo) are illustrative, not guarantees of summer weather or visibility.
+
+| Local asset | Subject | Photographer / source / license |
+| --- | --- | --- |
+| yunnan-see-stoneforest-scenic.jpg | Stone Forest limestone spires rising above green woodland | [pierre matile · Pexels](https://www.pexels.com/photo/stunning-karst-landscapes-of-stone-forest-36907620/) · [License](https://www.pexels.com/license/) |
+| yunnan-see-bluemoon-scenic.jpg | Blue Moon Valley cascades and forest backdrop | [fei wang · Pexels](https://www.pexels.com/photo/waterfall-beside-the-green-mountain-14320994/) · [License](https://www.pexels.com/license/) |
+| yunnan-see-bluemoon-mountain-scenic.jpg | Blue Moon Valley and the mountains above its blue water | [Richard L · Pexels](https://www.pexels.com/photo/stunning-view-of-jade-dragon-snow-mountain-and-blue-moon-valley-38718349/) · [License](https://www.pexels.com/license/) |
+| yunnan-see-sprucemeadow-scenic.jpg | Spruce Meadow / 云杉坪, winter meadow, forest and rocky snow-mountain peaks | [Caitriana Nicholson · CC BY-SA 2.0 (downloaded preview)](https://www.flickr.com/photos/caitriana/28602035427/) · [License](https://creativecommons.org/licenses/by-sa/2.0/) |
+| yunnan-see-erhai-scenic.jpg | White lakeside homes, broad Erhai and mountains | [Doing Be · Pexels](https://www.pexels.com/photo/scenic-view-of-erhai-lake-and-dali-architecture-36552433/) · [License](https://www.pexels.com/license/) |
+| yunnan-see-erhai-boat-scenic.jpg | A boat on Erhai beneath a mountain ridge | [Doing Be · Pexels](https://www.pexels.com/photo/scenic-view-of-erhai-lake-and-mountains-in-dali-36552383/) · [License](https://www.pexels.com/license/) |
+| yunnan-try-tiedye-courtyard.jpg | Real Dali courtyard with hanging blue-and-white indigo-patterned textiles, traveler and shops | [LayG Traveller · Pexels video frame](https://www.pexels.com/video/colorful-street-market-in-dali-yunnan-40479510/) · [License](https://www.pexels.com/license/) |
+| yunnan-go-kunming-skewers.jpg | Real Kunming food-stall cook brushing skewers, diners at the tables behind | [LayG Traveller · Pexels video frame](https://www.pexels.com/video/grilling-skewers-at-kunming-street-food-market-40793637/) · [License](https://www.pexels.com/license/) |
+| yunnan-eat-mushrooms-fullpot.jpg | A full wild-mushroom hotpot with varied richly colored mushroom shapes and scallions | [Hyuki · CC0](https://commons.wikimedia.org/wiki/File:%E9%87%8E%E7%94%9F%E8%8F%8C%E7%81%AB%E9%94%85-1813888.jpg) · [License](https://creativecommons.org/publicdomain/zero/1.0/) · [Credited cropped copy](https://otcchinatravel.com/destinations/yunnan/) |
