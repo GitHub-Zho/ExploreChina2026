@@ -965,16 +965,15 @@ export const eastChinaTrip: Trip = {
           }
         },
         {
-          "label": "Hot spring soak",
-          "labelZh": "温泉泡汤",
+          "label": "Hot spring soak — fresh fruit buffet",
+          "labelZh": "汤泉泡汤 · 水果自助",
           "photo": {
-            "src": "/images/editorial/east-life-indoor-hot-springs.jpg",
-            "alt": "Illustrative indoor hot-spring leisure complex at Yingtai Ecological Hot Spring Resort, Tengzhou, China; not the Shanghai booked venue",
-            "altZh": "中国滕州盈泰生态温泉的室内休闲泡汤场景示意（非本团上海预订地点）",
-            "credit": "ZHANG KUN0305 · CC BY-SA 4.0 (resized)",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yingtai_ecological_hot_spring_resort.jpg",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-            "position": "50% 48%"
+            "src": "/images/editorial/east-spa-fruit-buffet-concept.jpg",
+            "alt": "Illustrative AI concept of a Shanghai-style tangquan bathhouse, with visitors in spa clothing choosing fresh fruit from a self-service counter beside a relaxation lounge; not a photograph of a booked venue",
+            "altZh": "AI 场景示意：上海式汤泉休闲馆，穿着浴衣的客人在休闲区旁自选新鲜水果；并非实际预订场所实拍",
+            "credit": "AI visual concept · Shuiguo official reference / 水裹官网",
+            "sourceUrl": "https://xshhotels.com/sgtq_shwjc",
+            "position": "50% 55%"
           }
         },
         {

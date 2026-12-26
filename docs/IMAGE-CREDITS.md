@@ -144,3 +144,11 @@ Real location photographs approved as visual direction; subject, composition and
 | yunnan-try-tiedye-courtyard.jpg | Real Dali courtyard with hanging blue-and-white indigo-patterned textiles, traveler and shops | [LayG Traveller · Pexels video frame](https://www.pexels.com/video/colorful-street-market-in-dali-yunnan-40479510/) · [License](https://www.pexels.com/license/) |
 | yunnan-go-kunming-skewers.jpg | Real Kunming food-stall cook brushing skewers, diners at the tables behind | [LayG Traveller · Pexels video frame](https://www.pexels.com/video/grilling-skewers-at-kunming-street-food-market-40793637/) · [License](https://www.pexels.com/license/) |
 | yunnan-eat-mushrooms-fullpot.jpg | A full wild-mushroom hotpot with varied richly colored mushroom shapes and scallions | [Hyuki · CC0](https://commons.wikimedia.org/wiki/File:%E9%87%8E%E7%94%9F%E8%8F%8C%E7%81%AB%E9%94%85-1813888.jpg) · [License](https://creativecommons.org/publicdomain/zero/1.0/) · [Credited cropped copy](https://otcchinatravel.com/destinations/yunnan/) |
+
+## East China tangquan fruit-buffet preview — 2026-12-26
+
+| Route / subject | Active asset | Provenance |
+| --- | --- | --- |
+| East / Hot spring soak — fresh fruit buffet | east-spa-fruit-buffet-concept.jpg | Original AI-generated **illustrative concept**, not documentary venue or participant photography. Experience referenced by [Shuiguo official Wujiaochang venue page](https://xshhotels.com/sgtq_shwjc) and [Shanghai municipal tourism news](https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260421/7b108876c4b54081a29f2aec3e8616d1.html). Official photos and third-party video frames not copied because reuse permission unverified. |
+
+Test-only concept; exact venue, buffet inclusions and specific fruit availability are unconfirmed. Obtain permission for any actual venue promotional photography before substituting it for this concept or publishing a venue guarantee.
