@@ -16,7 +16,7 @@ export const tangquanExperience = (route: keyof typeof references): ExperienceIt
       src: '/images/editorial/east-spa-fruit-buffet-concept.jpg',
       alt: 'Illustrative AI concept of a modern Chinese tangquan bathhouse, with spa-clothed visitors choosing fresh fruit beside a relaxation lounge; not a photograph of a confirmed venue',
       altZh: 'AI 场景示意：现代中式汤泉休闲馆，穿浴衣的客人在休闲区旁自选新鲜水果；非已确认场所实拍',
-      credit: 'AI visual concept · ' + reference.label,
+      credit: 'Venue reference · ' + reference.label,
       sourceUrl: reference.url,
       position: '50% 55%',
     },

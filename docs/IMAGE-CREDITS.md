@@ -163,3 +163,5 @@ The same explicitly labeled original concept image is now a shared cultural expe
 | Route / activity | New file | Origin / disclosure |
 | --- | --- | --- |
 | East / Student exchange nights | east-student-social-night-concept.jpg | Original AI-generated illustrative scene with entirely fictional adults and venue; no actual participant likeness or private reference photo is published. Existing historical licensed assets are retained for provenance. |
+
+Follow-up: current East student exchange visual is `east-student-social-night-blurred.jpg`, an AI-assisted soft-blur revision of the same entirely fictional original concept. Retain the generated origin in metadata and this archive; no original member photo. On the website a single shared section-level illustration disclosure replaces repeated card prefixes; real source/license credits remain.

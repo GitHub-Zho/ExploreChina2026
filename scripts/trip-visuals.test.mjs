@@ -39,15 +39,17 @@ for (const [route, counts, cityCount] of [['east', [5,5,7,4], 4], ['south', [5,5
     }
     for (const html of [en, zh]) {
       assert.equal(sectionCards(html).filter(m=>m[1].endsWith('east-spa-fruit-buffet-concept.jpg')).length, 1, 'One shared bathhouse experience per route');
-      assert.match(html, /AI visual concept/);
+      assert.doesNotMatch(html, /class="experience-preview__example"/);
+      assert.equal([...html.matchAll(/class="experience-photo-note"/g)].length, 1);
+      assert.match(html, /Illustrative imagery, including fictional scenes|图片为体验示意（含虚构场景）/);
     }
     assert.deepEqual(sectionCards(en).map(m=>m[1]), sectionCards(zh).map(m=>m[1]));
     assert.deepEqual(cityCards(en).map(m=>m[1]), cityCards(zh).map(m=>m[1]));
     if (route === 'east') {
       for (const html of [en, zh]) {
-        assert.equal(sectionCards(html).filter(m=>m[1].endsWith('east-student-social-night-concept.jpg')).length, 1);
+        assert.equal(sectionCards(html).filter(m=>m[1].endsWith('east-student-social-night-blurred.jpg')).length, 1);
         assert.doesNotMatch(html, /east-life-student-vlog.jpg/);
-        assert.match(html, /AI visual concept \/ AI 场景示意/);
+        assert.doesNotMatch(html, /AI visual concept \/ AI 场景示意/);
       }
     }
     if (route === 'south') {

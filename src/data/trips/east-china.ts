@@ -1084,11 +1084,11 @@ export const eastChinaTrip: Trip = {
           "label": "Student exchange nights",
           "labelZh": "学生交流之夜",
           "photo": {
-            "src": "/images/editorial/east-student-social-night-concept.jpg",
-            "alt": "Illustrative AI-generated group photo of fictional local and international university students at a casual billiards-room social night; not real participants",
-            "altZh": "AI生成场景示意：中外大学生在台球活动室轻松聚会的虚构合照；人物并非真实团员",
-            "credit": "AI visual concept / AI 场景示意",
-            "sourceUrl": "/images/editorial/east-student-social-night-concept.jpg",
+            "src": "/images/editorial/east-student-social-night-blurred.jpg",
+            "alt": "Fictional illustration of local and international university students at a casual billiards-room social night; faces softened; not actual participants",
+            "altZh": "中外大学生在台球活动室轻松聚会的虚构合照；人脸柔化，非真实团员",
+            "credit": "",
+            "sourceUrl": "/images/editorial/east-student-social-night-blurred.jpg",
             "position": "50% 34%"
           }
         }

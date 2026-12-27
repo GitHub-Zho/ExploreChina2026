@@ -62,8 +62,7 @@ const rotatorItems = zh ? [
               <figure class="experience-preview" data-experience-photo={i} hidden={i !== 0}>
                 <img src={item.photo.src} alt={zh ? item.photo.altZh : item.photo.alt} loading="lazy" decoding="async" style={{objectPosition: item.photo.position || 'center'}} />
                 <figcaption class="experience-preview__credit">
-                  {/representative|possible free-day|illustrative/i.test(item.photo.alt) && <span class="experience-preview__example">{zh ? '场景示意 · ' : 'Illustrative · '}</span>}
-                  <a href={item.photo.sourceUrl} target="_blank" rel="noopener noreferrer">{item.photo.credit}{item.photo.sourceUrl.includes("unsplash.com") && !item.photo.credit.includes("Unsplash") ? " / Unsplash" : ""}</a>{item.photo.licenseUrl && <> · <a href={item.photo.licenseUrl} target="_blank" rel="noopener noreferrer">{zh ? "授权" : "License"}</a></>}
+                  {item.photo.credit && <a href={item.photo.sourceUrl} target="_blank" rel="noopener noreferrer">{item.photo.credit}{item.photo.sourceUrl.includes("unsplash.com") && !item.photo.credit.includes("Unsplash") ? " / Unsplash" : ""}</a>}{item.photo.licenseUrl && <> · <a href={item.photo.licenseUrl} target="_blank" rel="noopener noreferrer">{zh ? "授权" : "License"}</a></>}
                 </figcaption>
               </figure>
             ))}
@@ -82,7 +81,7 @@ const rotatorItems = zh ? [
         </section>
       ))}
     </div>
-    <p class="experience-photo-note">{zh ? '参考摄影及明确标注的概念示意图，非往届参与者照片；图像经缩放及页面裁切展示。' : 'Representative photography and clearly labelled concept illustrations, not photographs of past participants; images resized and cropped for display.'}</p>
+    <p class="experience-photo-note">{zh ? '图片为体验示意（含虚构场景），非往届团员实拍。' : 'Illustrative imagery, including fictional scenes; not photos of past participants.'}</p>
 
   </div>
 </section>
