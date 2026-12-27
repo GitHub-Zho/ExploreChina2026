@@ -43,6 +43,18 @@ for (const [route, counts, cityCount] of [['east', [5,5,7,4], 4], ['south', [5,5
     }
     assert.deepEqual(sectionCards(en).map(m=>m[1]), sectionCards(zh).map(m=>m[1]));
     assert.deepEqual(cityCards(en).map(m=>m[1]), cityCards(zh).map(m=>m[1]));
+    if (route === 'east') {
+      for (const html of [en, zh]) {
+        assert.equal(sectionCards(html).filter(m=>m[1].endsWith('east-student-social-night-concept.jpg')).length, 1);
+        assert.doesNotMatch(html, /east-life-student-vlog.jpg/);
+        assert.match(html, /AI visual concept \/ AI 场景示意/);
+      }
+    }
+    if (route === 'south') {
+      for (const html of [en, zh]) assert.doesNotMatch(html, /Gaoqi International Airport|厦门高崎国际机场/);
+      assert.match(en, /Airport or railway station meeting details will be confirmed/);
+      assert.match(zh, /出发前确认机场或高铁站集合细节/);
+    }
     if (route === 'yunnan') {
       for (const html of [en,zh]) {
         assert.equal([...html.matchAll(/data-day-idx="[0-9]+"/g)].length, 10);

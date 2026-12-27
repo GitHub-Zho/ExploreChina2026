@@ -22,8 +22,8 @@ export const southChinaItinerary: ItineraryDay[] = [
     city: 'Xiamen', cityZh: '厦门',
     title: 'Arrival and first breath of sea air',
     titleZh: '抵达厦门，感受海边节奏',
-    plan: 'Arrival at Xiamen Gaoqi International Airport. Airport pickup, hotel check-in, SIM card and Alipay/WeChat Pay setup. If energy allows, a relaxed evening orientation walk along Zhongshan Road — the century-old pedestrian street — and first local dinner. An optional local bathhouse visit can be considered subject to availability.',
-    planZh: '抵达厦门高崎国际机场，接机、入住酒店、办理SIM卡与支付设置。视抵达时间及体力，傍晚轻松漫步中山路百年步行街，享用本地特色晚餐。如当地接待条件允许，可自选汤泉休息体验。',
+    plan: 'Arrive in Xiamen. Airport or railway station meeting details will be confirmed before departure. Hotel check-in, SIM card and Alipay/WeChat Pay setup. If energy allows, a relaxed evening orientation walk along Zhongshan Road — the century-old pedestrian street — and first local dinner. An optional local bathhouse visit can be considered subject to availability.',
+    planZh: '抵达厦门，出发前确认机场或高铁站集合细节，入住酒店、办理SIM卡与支付设置。视抵达时间及体力，傍晚轻松漫步中山路百年步行街，享用本地特色晚餐。如当地接待条件允许，可自选汤泉休息体验。',
     landmarks: [
       {
         name: 'Zhongshan Road',

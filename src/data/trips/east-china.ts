@@ -1084,13 +1084,12 @@ export const eastChinaTrip: Trip = {
           "label": "Student exchange nights",
           "labelZh": "学生交流之夜",
           "photo": {
-            "src": "/images/editorial/east-life-student-vlog.jpg",
-            "alt": "Illustrative photo of students sharing food during the 2018 Sias International University culture week in China; AI-assisted face redaction; not our participants",
-            "altZh": "中国西亚斯大学2018年国际文化周学生分享食物的实拍场景（AI辅助人脸遮挡，非本团成员）",
-            "credit": "Gary Todd · CC0 (AI-assisted face redaction)",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:International_Culture_Week_2018-_Students_Present_Food_from_Home_Country.jpg",
-            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-            "position": "50% 52%"
+            "src": "/images/editorial/east-student-social-night-concept.jpg",
+            "alt": "Illustrative AI-generated group photo of fictional local and international university students at a casual billiards-room social night; not real participants",
+            "altZh": "AI生成场景示意：中外大学生在台球活动室轻松聚会的虚构合照；人物并非真实团员",
+            "credit": "AI visual concept / AI 场景示意",
+            "sourceUrl": "/images/editorial/east-student-social-night-concept.jpg",
+            "position": "50% 34%"
           }
         }
       ]

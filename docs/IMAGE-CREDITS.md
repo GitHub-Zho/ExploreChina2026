@@ -156,3 +156,10 @@ Test-only concept; exact venue, buffet inclusions and specific fruit availabilit
 ## Shared tangquan experience — 2026-12-26
 
 The same explicitly labeled original concept image is now a shared cultural experience across East, South and Yunnan, not a portrait of three venues. Route-specific reference links are centralized in `src/data/shared-experiences.ts`: Shanghai Shuiguo official venue, [Xiamen Wanyuehui tangquan traveler listing](https://hk.trip.com/moments/poi-wanyuehui-hot-spring-151347833/), and [Kunming Yunshangquan spa buffet listing](https://gs.ctrip.com/html5/you/foods/fooddetail/29/25044654.html). These establish plausible local experience options, not bookings; South and Yunnan are marked optional. No new external images are copied.
+
+
+## Student social night — 2026-12-26
+
+| Route / activity | New file | Origin / disclosure |
+| --- | --- | --- |
+| East / Student exchange nights | east-student-social-night-concept.jpg | Original AI-generated illustrative scene with entirely fictional adults and venue; no actual participant likeness or private reference photo is published. Existing historical licensed assets are retained for provenance. |
