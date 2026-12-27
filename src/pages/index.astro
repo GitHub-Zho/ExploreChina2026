@@ -9,6 +9,7 @@ import DestinationGrid from '../components/v1/DestinationGrid.astro';
 import Faq from '../components/v1/Faq.astro';
 import { eastChinaTrip, tripsMeta } from '../data/registry';
 import { site } from '../data/site';
+import { brand } from '../data/brand';
 
 const homeStructuredData = {
   '@context': 'https://schema.org',
@@ -37,8 +38,8 @@ const homeStructuredData = {
 };
 ---
 <Layout
-  title={`Explore China ${SEASON_YEAR} | Student Travel Program from Canada`}
-  description="A student-led China cultural travel program for Canada-based students and young travelers, featuring Shanghai, Suzhou, Hangzhou, and Beijing."
+  title={`Explore China ${SEASON_YEAR} | ${brand.titleSuffix}`}
+  description={brand.description}
   lang="en"
   alternateHref="/zh/"
   alternateLabel="中文"
@@ -49,7 +50,7 @@ const homeStructuredData = {
   <HeroSection />
   <EntryNotice />
 
-  <HomeDifference cta={{ href: site.instagramLegacyUrl, text: "See what's the trip like ↗" }} />
+  <HomeDifference cta={{ href: site.instagramLegacyUrl, text: "See our past experiences ↗" }} />
 
   <!-- ═══════════════════════════════════════════════════════════
        STORY SECTION — Version C look + Curtain + Version B Typewriter
@@ -149,8 +150,8 @@ const homeStructuredData = {
   <!-- SEO context -->
   <section class="section" style="padding: 1.5rem 2rem 0;">
     <div style="max-width:54rem; margin:0 auto; border-top:1px solid #e8e5e0; padding-top:1.5rem;">
-      <p style="font-size:13px; line-height:1.9; color:#9a9590; margin-bottom:0.6rem;">This is a student-led China travel program designed for people in Canada who want more than a generic tour. It combines city highlights, social energy, practical support, and a route that feels manageable for first-time visitors.</p>
-      <p style="font-size:13px; line-height:1.9; color:#9a9590;">Comparing student trips to China from Canada? See the <a href={eastChinaTrip.url} style="color:#b8524a;">full itinerary</a>, <a href="/handbook" style="color:#b8524a;">participant handbook</a>, and <a href="/about" style="color:#b8524a;">about page</a>.</p>
+      <p style="font-size:13px; line-height:1.9; color:#9a9590; margin-bottom:0.6rem;">{brand.description}</p>
+      <p style="font-size:13px; line-height:1.9; color:#9a9590;">Curious about cultural exchange in China? Explore <a href="/trips" style="color:#b8524a;">our routes</a>, <a href="/handbook" style="color:#b8524a;">participant handbook</a>, and <a href="/about" style="color:#b8524a;">about page</a>.</p>
     </div>
   </section>
 
@@ -161,7 +162,7 @@ const homeStructuredData = {
       <div style="max-width:44rem; margin:0 auto;">
       <p class="section-eyebrow">Contact</p>
       <h2 class="section-title" style="text-align:left;">Contact Us</h2>
-      <p class="section-sub" style="max-width:none; margin:0 0 2rem;">ExploreChina is a student-run program — trips are organized in partnership with university clubs and student organizations. If you're interested in joining a trip, connect with a partner club at your school first. Use this form for general inquiries and we'll get back to you within 5 business days.</p>
+      <p class="section-sub" style="max-width:none; margin:0 0 2rem;">{brand.contact}</p>
       <form id="apply-form" class="grid md:grid-cols-2 gap-4" action={`https://formsubmit.co/${site.email}`} method="POST">
         <input type="hidden" name="_subject" value="New Inquiry — Explore China" />
         <input type="hidden" name="_captcha" value="false" />

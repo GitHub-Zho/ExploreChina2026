@@ -6,12 +6,13 @@
 // and is consumed through src/data/registry.ts.
 // ─────────────────────────────────────────────────────────────
 
+import { brand } from './brand';
+
 export const site = {
   name: 'Explore China',
   nameZh: '探索中国',
-  tagline: 'Student-led China travel program for Canada-based participants',
-  description:
-    'A student-led route through Shanghai, Suzhou, Hangzhou, and Beijing, designed for people who want culture, structure, and shared travel energy instead of generic sightseeing.',
+  tagline: brand.positioning,
+  description: brand.description,
   email: 'hello@explorechina.ca',
   // Official account — will carry all new content going forward.
   // Currently empty, so user-facing CTAs point at the legacy
@@ -86,21 +87,21 @@ export const aboutContent = {
   // Hero subtitle rendered under the about-page title.
   // (heroSub intentionally differs from heroText — it is the shorter line.)
   heroSub:
-    'A travel project shaped by people who wanted China to feel exciting, social, and real — not rushed, awkward, or overly packaged.',
+    'A student-led cultural exchange and educational travel initiative that brings curious people together to experience China firsthand.',
   heroSubZh:
-    'Explore China 是一个由学生发起的旅行项目。我们想做的是：让一次去中国的旅行既令人兴奋，又有人情味和安全感，而不是赶场、尴尬或过度包装。',
+    '由学生主导的文化交流与体验式学习项目，让充满好奇心的人相聚，亲身认识中国。',
   heroText:
-    'A student-led travel project shaped by people who wanted China travel to feel exciting, social, and emotionally manageable — not rushed, awkward, or overly packaged.',
+    'We started with a simple belief: the best way to understand another culture is to spend time with its people, share everyday experiences, and ask questions of your own.',
   heroTextZh:
-    'Explore China 是一个由学生发起的旅行项目。我们想做的是：让一次去中国的旅行既令人兴奋，又有人情味和安全感，而不是赶场、尴尬或过度包装。',
+    '我们始终相信，理解另一种文化最好的方式，是和当地人相处、分享日常体验，并带着自己的问题去探索。',
   whoWeAre:
     'We are a student-led community built around culture, conversation, and shared experiences. Some people join because they grew up close to Chinese culture. Others join because they are simply curious and want to travel with a good group. Both belong here.',
   whoWeAreZh:
     '我们是一群以文化、交流与共同体验为核心的学生组织者。有些人和中国文化本来就很近，有些人只是单纯好奇、想和靠谱的人一起旅行——这两种人都适合这里。',
   story:
-    'This trip started from a simple idea: what if travel could feel both exciting and safe at the same time? Many of us know what it feels like to navigate unfamiliar places far from home. We wanted a route that blends iconic landmarks with local atmosphere, shared meals, social connection, and enough structure that people can relax into the experience.',
+    'The project grew out of conversations among students in Cambridge who were curious about China but had few opportunities to experience it firsthand. Today, our student-led routes bring together heritage, everyday life, modern technology, cultural exchange and shared meals, with practical support so participants can focus on discovering for themselves. These are experiential travel programmes, not credit-bearing university courses.',
   storyZh:
-    '这次行程起点其实很简单：我们想试试看，旅行能不能同时做到“很兴奋”又“很安心”。很多人都懂那种离开熟悉环境、进入陌生城市时的紧张感，所以我们想设计一条既有地标、又有生活感、既能认识人、又不会失控的路线。',
+    '项目源于剑桥学生之间的交流：不少朋友对中国充满好奇，却缺少亲身体验的机会。如今，我们由学生主导的路线融合历史文化、日常生活、当代科技、跨文化交流与共同用餐，并提供实际的行程支持，让大家带着好奇心自主探索。这是体验式旅行项目，并非提供大学学分的课程。',
   teamIntro: 'The team',
   teamIntroZh: '团队',
   team: [

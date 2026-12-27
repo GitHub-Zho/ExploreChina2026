@@ -96,3 +96,18 @@ test('Yunnan is browsable but remains outside registration and sitemap', () => {
   assert.doesNotMatch(readFileSync('dist/sitemap.xml','utf8'), /yunnan-2027-summer/);
   for (const path of ['apply','zh/apply']) assert.doesNotMatch(load(path), /yunnan-2027-summer|South of the Clouds|彩云之南/);
 });
+
+test('Homepage title, social metadata and visible positioning remain consistent in both languages', () => {
+  for (const [html, concept] of [[readFileSync('dist/index.html','utf8'), /Cultural Exchange/i], [load('zh'), /文化交流/]]) {
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    assert.ok(title);
+    const ogTitle = html.match(/<meta property="og:title" content="([^"]+)"/)?.[1];
+    const twitterTitle = html.match(/<meta name="twitter:title" content="([^"]+)"/)?.[1];
+    const decodeAmp = value => value?.replace(/&(?:amp|#38|#x26);/gi, "&");
+    assert.equal(decodeAmp(title), decodeAmp(ogTitle));
+    assert.equal(decodeAmp(title), decodeAmp(twitterTitle));
+    assert.match(title, concept);
+    assert.match(html, concept);
+    assert.doesNotMatch(html, /Student Travel Program from Canada|Culture Series/);
+  }
+});

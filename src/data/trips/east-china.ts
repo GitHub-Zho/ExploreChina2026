@@ -1130,9 +1130,9 @@ export const eastChinaTrip: Trip = {
     color: '#C47A32',
   },
   seo: {
-    title: `Shanghai to Beijing: 10-Day China Student Trip ${SEASON_YEAR} | Explore China`,
-    titleZh: `上海·苏州·杭州·北京 10天学生旅行 ${SEASON_YEAR} | 探索中国`,
-    description: `${SEASON_YEAR} summer student trip to China from Canada. 10-day route: Shanghai, Suzhou, Hangzhou, Beijing. Includes accommodation, transport, cultural activities. ~CAD $${EAST_CHINA_PRICE_CAD.toLocaleString()}.`,
+    title: `Shanghai to Beijing: 10-Day China Cultural Exchange ${SEASON_YEAR} | Explore China`,
+    titleZh: `上海·苏州·杭州·北京 10天文化交流 ${SEASON_YEAR} | 探索中国`,
+    description: `${SEASON_YEAR} summer cultural exchange in China for students and young travelers from Canada. 10-day route: Shanghai, Suzhou, Hangzhou, Beijing. Includes accommodation, transport, cultural activities. ~CAD $${EAST_CHINA_PRICE_CAD.toLocaleString()}.`,
     descriptionZh: `${SEASON_YEAR} 年学生带队中国夏季行程，从加拿大出发，10 天走访上海、苏州、杭州与北京。`,
   },
 };

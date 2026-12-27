@@ -1,6 +1,7 @@
 ---
 import { SEASON_YEAR } from '../../data/season';
 import { site } from '../../data/site';
+import { brand } from '../../data/brand';
 
 const { lang = 'en' } = Astro.props as { lang?: 'en' | 'zh' };
 const isZh = lang === 'zh';
@@ -8,9 +9,9 @@ const isZh = lang === 'zh';
 <footer class="footer">
   <div class="container grid md:grid-cols-3 gap-6 py-8">
     <div>
-      <p class="font-semibold">© {SEASON_YEAR} Explore China · Student Program</p>
+      <p class="font-semibold">© {SEASON_YEAR} Explore China · {isZh ? brand.shortZh : brand.short}</p>
       <p class="text-sm text-stone-600 mt-1">
-        {isZh ? '学生文化探索项目' : 'Student cultural exploration program'}
+        {isZh ? brand.positioningZh : brand.positioning}
       </p>
     </div>
     <div>
@@ -42,7 +43,7 @@ const isZh = lang === 'zh';
   </div>
   <div class="border-t border-stone-200">
     <div class="container flex items-center justify-between py-3 text-xs text-stone-600">
-      <span>© {SEASON_YEAR} Explore China · Student Program</span>
+      <span>© {SEASON_YEAR} Explore China</span>
       <a href={isZh ? '/zh/privacy' : '/privacy'}>{isZh ? '隐私政策' : 'Privacy Policy'}</a>
     </div>
   </div>

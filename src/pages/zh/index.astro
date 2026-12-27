@@ -9,10 +9,11 @@ import DestinationGrid from '../../components/v1/DestinationGrid.astro';
 import Faq from '../../components/v1/Faq.astro';
 import { tripsMeta } from '../../data/registry';
 import { site } from '../../data/site';
+import { brand } from '../../data/brand';
 ---
 <Layout
-  title={`探索中国 ${SEASON_YEAR}｜加拿大学生项目`}
-  description="面向加拿大学生与年轻旅行者的中国文化旅行项目，涵盖上海、苏州、杭州与北京。"
+  title={`探索中国 ${SEASON_YEAR}｜${brand.titleSuffixZh}`}
+  description={brand.descriptionZh}
   lang="zh"
   alternateHref="/"
   alternateLabel="EN"
@@ -69,7 +70,7 @@ import { site } from '../../data/site';
       <div style="max-width:44rem; margin:0 auto;">
       <p class="section-eyebrow">联系</p>
       <h2 class="section-title" style="text-align:left;">联系我们</h2>
-      <p class="section-sub" style="max-width:none; margin:0 0 2rem;">Explore China 是由学生运营的项目，旅程与各大学的社团及学生组织共同筹划。如果你有兴趣参加旅程，请先联系你所在学校的合作社团。一般咨询可通过此表单发送，我们将在 5 个工作日内回复。</p>
+      <p class="section-sub" style="max-width:none; margin:0 0 2rem;">{brand.contactZh}</p>
       <form id="apply-form" class="grid md:grid-cols-2 gap-4" action={`https://formsubmit.co/${site.email}`} method="POST">
         <input type="hidden" name="_subject" value="新咨询 — Explore China" />
         <input type="hidden" name="_captcha" value="false" />

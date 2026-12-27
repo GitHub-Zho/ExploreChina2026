@@ -461,8 +461,8 @@ export const yunnanTrip: Trip = {
   },
   form:null,
   seo:{
-    title:'Yunnan 10-Day Student Trip ' + SEASON_YEAR + ' | Explore China',
-    titleZh:'云南10天学生旅行 ' + SEASON_YEAR + ' | 探索中国',
+    title:'Yunnan 10-Day Cultural Exploration ' + SEASON_YEAR + ' | Explore China',
+    titleZh:'云南10天文化探索 ' + SEASON_YEAR + ' | 探索中国',
     description:'Preview a proposed ten-day Yunnan trip from Kunming to Lijiang and Dali, with local food, cultural heritage, and Erhai Lake. Dates and registration pending.',
     descriptionZh:'探索拟定的云南十天旅行：昆明、丽江、大理、在地美食、纳西与白族文化、苍山洱海。出发时间及报名尚待公布。',
   },
