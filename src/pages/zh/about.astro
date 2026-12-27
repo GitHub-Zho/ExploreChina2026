@@ -1,11 +1,11 @@
 ---
-import { eastChinaTrip } from '../../data/registry';
 import Layout from '../../layouts/Layout.astro';
 import { aboutContent, site } from '../../data/site';
+import { brand } from '../../data/brand';
 ---
 <Layout
-  title="关于我们 | Explore China 学生旅行"
-  description="了解由学生发起的 Explore China 旅行项目，以及路线背后的团队。"
+  title={`关于我们 | 探索中国 · ${brand.shortZh}`}
+  description={brand.descriptionZh}
   lang="zh"
   alternateHref="/about"
   alternateLabel="EN"
@@ -23,7 +23,7 @@ import { aboutContent, site } from '../../data/site';
     <div class="about-hero__overlay"></div>
     <div class="about-hero__content">
       <p class="about-hero__eyebrow">关于我们</p>
-      <h1 class="about-hero__title">学生发起。<br/>为学生而建。</h1>
+      <h1 class="about-hero__title">学生发起。<br/>为好奇心而建。</h1>
       <p class="about-hero__sub">{aboutContent.heroSubZh}</p>
     </div>
   </section>
@@ -93,8 +93,8 @@ import { aboutContent, site } from '../../data/site';
       <h2 class="about-cta__heading">准备好了吗？</h2>
       <p class="about-cta__text">看看行程、翻翻手册，或者直接跟我们打个招呼。</p>
       <div class="about-cta__buttons">
-        <a href={eastChinaTrip.urlZh} class="btn btn--primary">查看行程</a>
-        <a href="/zh/#apply" class="btn btn--ghost">立即报名</a>
+        <a href="/zh/trips" class="btn btn--primary">探索路线</a>
+        <a href="/zh/apply" class="btn btn--ghost">立即报名</a>
       </div>
     </div>
   </section>

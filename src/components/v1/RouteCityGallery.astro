@@ -1,0 +1,90 @@
+---
+import type { RouteIntroPanel } from '../../data/types';
+
+interface Props {
+  panels: RouteIntroPanel[];
+  lang: 'en' | 'zh';
+}
+const { panels, lang } = Astro.props;
+const zh = lang === 'zh';
+---
+<div class="city-gallery" data-city-gallery>
+  <div class="city-gallery__label">{panels.length === 4 ? (zh ? '沿途四座城市' : 'Four cities along the way') : (zh ? '沿途城市' : 'Cities along the way')}</div>
+  <div class="city-gallery__tabs" style={panels.length === 4 ? undefined : {"--city-count": panels.length}} role="tablist" aria-label={zh ? '城市选择' : 'Choose a city'}>
+    {panels.map((panel, i) => (
+      <button type="button" id={`city-tab-${i}`} role="tab" aria-controls={`city-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        <span class="city-gallery__number">0{i + 1}</span>
+        <span>{zh ? panel.cityZh : panel.city}</span>
+      </button>
+    ))}
+  </div>
+  <div class="city-gallery__panels">
+    {panels.map((panel, i) => (
+      <div class="city-gallery__panel" id={`city-panel-${i}`} role="tabpanel" aria-labelledby={`city-tab-${i}`} hidden={i !== 0} tabindex="0">
+        <div class="city-gallery__copy">
+          <span class="city-gallery__place">{zh ? panel.cityZh : panel.city} <span aria-hidden="true">/</span> {zh ? panel.city : panel.cityZh}</span>
+          <h3>{zh ? panel.taglineZh : panel.tagline}</h3>
+          <p>{zh ? panel.proseZh : panel.prose}</p>
+        </div>
+        {panel.photo && (
+          <figure class="city-gallery__photo">
+            <img src={panel.photo.src} alt={zh ? panel.photo.altZh : panel.photo.alt} loading="lazy" decoding="async" style={{ objectPosition: panel.photo.position || 'center' }} />
+            <figcaption><a href={panel.photo.sourceUrl} target="_blank" rel="noopener noreferrer">{panel.photo.credit}{panel.photo.sourceUrl.includes("unsplash.com") && !panel.photo.credit.includes("Unsplash") ? " / Unsplash" : ""}</a>{panel.photo.licenseUrl && <> · <a href={panel.photo.licenseUrl} target="_blank" rel="noopener noreferrer">{zh ? "授权" : "License"}</a></>}</figcaption>
+          </figure>
+        )}
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-city-gallery]').forEach(gallery => {
+    const tabs = [...gallery.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...gallery.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const activate = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+      });
+      panels.forEach((panel, i) => { panel.hidden = i !== index; });
+      if (focus) tabs[index]?.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activate(i));
+      tab.addEventListener('keydown', event => {
+        const next = event.key === 'ArrowRight' ? (i + 1) % tabs.length :
+          event.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length :
+          event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : -1;
+        if (next >= 0) { event.preventDefault(); activate(next, true); }
+      });
+    });
+  });
+</script>
+
+<style>
+  .city-gallery { margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .city-gallery__label { color: var(--color-red); font-size: .68rem; text-transform: uppercase; letter-spacing: .18em; font-weight: 700; margin-bottom: .85rem; }
+  .city-gallery__tabs { display: grid; grid-template-columns: repeat(var(--city-count, 4), minmax(0, 1fr)); border-bottom: 1px solid #d7d0c5; }
+  .city-gallery__tabs button { font-family: var(--font-body); min-width: 0; background: transparent; border: 0; border-bottom: 2px solid transparent; color: #6c655e; padding: .9rem .25rem .8rem; margin-bottom: -1px; text-align: left; cursor: pointer; display: flex; align-items: baseline; gap: .55rem; font-size: clamp(.75rem, 1.6vw, .95rem); transition: color .2s, border-color .2s; }
+  .city-gallery__tabs button[aria-selected="true"] { color: var(--color-ink); font-weight: 700; border-color: var(--color-red); }
+  .city-gallery__tabs button:hover { color: var(--color-red); }
+  .city-gallery__tabs button:focus-visible { outline: 2px solid var(--color-red); outline-offset: 3px; }
+  .city-gallery__number { font-size: .65rem; color: var(--color-red); letter-spacing: .04em; font-weight: 600; }
+  .city-gallery__panel { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); align-items: center; gap: clamp(1.25rem, 3vw, 2rem); padding-top: 1.7rem; }
+  .city-gallery__panel[hidden] { display: none; }
+  .city-gallery__copy { min-width: 0; }
+  .city-gallery__place { font-size: .72rem; color: var(--color-red); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+  .city-gallery__place span { color: #a6a098; padding: 0 .25rem; }
+  .city-gallery__copy h3 { font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.1; font-weight: 700; color: var(--color-ink); margin: .65rem 0 .85rem; }
+  .city-gallery__copy p { font-size: .96rem; line-height: 1.8; color: #3d3730; margin: 0; }
+  .city-gallery__photo { margin: 0; min-width: 0; }
+  .city-gallery__photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
+  .city-gallery__photo figcaption { text-align: right; color: #776e65; font-size: .66rem; margin-top: .35rem; }
+  .city-gallery__photo a { color: inherit; text-decoration: none; }
+  .city-gallery__photo a:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    .city-gallery__tabs button { flex-direction: column; gap: .28rem; padding: .7rem .1rem; }
+    .city-gallery__panel { grid-template-columns: 1fr; gap: 1rem; padding-top: 1.25rem; }
+    .city-gallery__photo { grid-row: 1; }
+  }
+</style>

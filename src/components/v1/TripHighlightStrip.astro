@@ -1,0 +1,114 @@
+---
+import type { HighlightCard } from '../../data/types';
+interface Props { rows: HighlightCard[][]; lang: 'en' | 'zh' }
+const { rows, lang } = Astro.props;
+const zh = lang === 'zh';
+---
+<section class="highlights-strip" aria-label={zh ? '行程亮点' : 'Route highlights'} data-trip-marquee>
+  <div class="highlights-strip__header">
+    <p class="highlights-strip__eyebrow">{zh ? '行程亮点' : 'Route Highlights'}</p>
+    <h2 class="highlights-strip__title">{zh ? '这些等着你' : "What you'll see"}</h2>
+    <button type="button" class="highlights-strip__pause" data-marquee-pause aria-pressed="false" data-pause-label={zh ? '暂停图片滚动' : 'Pause image motion'} data-play-label={zh ? '继续图片滚动' : 'Resume image motion'}>{zh ? '暂停图片滚动' : 'Pause image motion'}</button>
+  </div>
+  <div class="highlights-strip__stage">
+    {rows.map((cards, i) => (
+      <div class={`highlights-strip__row highlights-strip__row--${i+1}`}>
+        <div class="highlights-strip__track">
+          {cards.map(h => (
+            <div class="highlights-strip__card" role="button" tabindex="0" aria-label={h.caption}><img src={h.src} alt={h.alt} loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
+          ))}
+          {[...cards,...cards].map(h => (
+            <div class="highlights-strip__card" aria-hidden="true"><img src={h.src} alt="" loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-trip-marquee]').forEach(section => {
+    const stage = section.querySelector<HTMLElement>('.highlights-strip__stage');
+    const control = section.querySelector<HTMLButtonElement>('[data-marquee-pause]');
+    if (!stage || !control) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = false;
+    let active: HTMLElement | null = null;
+    const rows = Array.from(stage.querySelectorAll<HTMLElement>('.highlights-strip__row')).map((row, index) => {
+      const track = row.querySelector<HTMLElement>('.highlights-strip__track')!;
+      const original = track.querySelector<HTMLElement>('.highlights-strip__card:not([aria-hidden="true"])')!;
+      const clone = track.querySelector<HTMLElement>('.highlights-strip__card[aria-hidden="true"]')!;
+      const state = {row,track,original,clone,span:0,pos:0,right:index === 1,hover:false,focus:false};
+      row.addEventListener('mouseenter', () => { state.hover = true; });
+      row.addEventListener('mouseleave', () => { state.hover = false; });
+      row.addEventListener('focusin', () => { state.focus = true; });
+      row.addEventListener('focusout', e => { state.focus = row.contains(e.relatedTarget as Node | null); });
+      return state;
+    });
+    const toggleCard = (card: HTMLElement | null) => {
+      const selected = active === card ? null : card;
+      active?.classList.remove('is-active');
+      active = selected;
+      active?.classList.add('is-active');
+    };
+    stage.addEventListener('click', event => toggleCard((event.target as HTMLElement).closest<HTMLElement>('.highlights-strip__card')));
+    stage.addEventListener('keydown', event => {
+      if ((event.key === 'Enter' || event.key === ' ') && (event.target as HTMLElement).matches('.highlights-strip__card')) {
+        event.preventDefault(); toggleCard(event.target as HTMLElement);
+      }
+    });
+    const setControl = () => {
+      control.hidden = reduce.matches;
+      control.setAttribute('aria-pressed', String(paused));
+      control.textContent = (paused ? control.dataset.playLabel : control.dataset.pauseLabel) || '';
+    };
+    control.addEventListener('click', () => { paused = !paused; setControl(); });
+    const measure = () => {
+      for (const s of rows) {
+        if (!s.original || !s.clone) continue;
+        const width = s.clone.offsetLeft - s.original.offsetLeft;
+        if (width <= 0) continue;
+        const fraction = s.span > 0 ? s.pos / s.span : (s.right ? -1 : 0);
+        s.span = width;
+        s.pos = fraction * width;
+        s.track.style.transform = reduce.matches ? '' : `translate3d(${s.pos}px,0,0)`;
+      }
+    };
+    let last = 0;
+    let frame = 0;
+    let inView = true;
+    const tick = (now: number) => {
+      const dt = last ? Math.min(50, now - last) : 0;
+      last = now;
+      if (inView && !paused && !document.hidden) for (const s of rows) {
+        if (!s.span || s.hover || s.focus || active?.closest('.highlights-strip__row') === s.row) continue;
+        s.pos += (s.right ? .027 : -.033) * dt;
+        if (s.pos <= -s.span) s.pos += s.span;
+        if (s.pos >= 0 && s.right) s.pos -= s.span;
+        s.track.style.transform = `translate3d(${s.pos}px,0,0)`;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const syncMotion = () => {
+      cancelAnimationFrame(frame);
+      section.toggleAttribute('data-marquee-animated', !reduce.matches);
+      setControl();
+      measure(); last = 0;
+      if (!reduce.matches) frame = requestAnimationFrame(tick);
+    };
+    const observer = new ResizeObserver(measure);
+    rows.forEach(s => observer.observe(s.row));
+    const visibility = new IntersectionObserver(entries => { inView = entries[0]?.isIntersecting ?? true; });
+    visibility.observe(section);
+    reduce.addEventListener('change', syncMotion);
+    syncMotion();
+  });
+</script>
+
+<style>
+  .highlights-strip__pause { margin-top: .65rem; background: none; border: 0; padding: .25rem .6rem; color: rgba(255,255,255,.65); text-decoration: underline; font-size: clamp(.66rem,1vw,.78rem); cursor: pointer; }
+  .highlights-strip__pause[hidden] { display: none; }
+  .highlights-strip__card:focus-visible { outline: 2px solid #f5f1e9; outline-offset: -3px; }
+  .highlights-strip:not([data-marquee-animated]) .highlights-strip__row { overflow-x: auto; }
+  .highlights-strip:not([data-marquee-animated]) .highlights-strip__card[aria-hidden="true"] { display: none; }
+</style>

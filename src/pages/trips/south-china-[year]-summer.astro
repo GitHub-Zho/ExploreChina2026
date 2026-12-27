@@ -3,6 +3,8 @@ import { SEASON_YEAR } from '../../data/season';
 import Layout from '../../layouts/Layout.astro';
 import { southChinaTrip as trip } from '../../data/registry';
 import TripRundown from '../../components/v1/TripRundown.astro';
+import TripHighlightStrip from '../../components/v1/TripHighlightStrip.astro';
+import RouteCityGallery from '../../components/v1/RouteCityGallery.astro';
 import TripPriceBreakdown from '../../components/v1/TripPriceBreakdown.astro';
 import type { CityGuide, Landmark } from '../../data/types';
 import { tripJsonLd } from '../../data/seo';
@@ -17,8 +19,7 @@ const included = trip.includes;
 const notIncluded = trip.excludes;
 const recommendedVideos = trip.videos;
 const routeIntro = trip.routeIntro!;
-const scHighlights = trip.highlightStrip!.en[0];
-const scHighlightsRev = trip.highlightStrip!.en[1];
+const stripRows = trip.highlightStrip!.en;
 
 // Pre-compute slides for each day in the frontmatter
 type CitySlide = { type: 'city'; guide: CityGuide };
@@ -91,39 +92,7 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
   </section>
 
   <!-- Highlights Strip -->
-  <section class="highlights-strip" aria-label="Route highlights">
-    <div class="highlights-strip__header">
-      <p class="highlights-strip__eyebrow">Route Highlights</p>
-      <h2 class="highlights-strip__title">What you'll see</h2>
-    </div>
-    <div class="highlights-strip__stage">
-
-      <!-- Row 1 → left -->
-      <div class="highlights-strip__row highlights-strip__row--1 hs-cycle3">
-        <div class="highlights-strip__track">
-          {scHighlights.map(h => (
-            <div class="highlights-strip__card"><img src={h.src} alt={h.alt} loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
-          ))}
-          {[...scHighlights, ...scHighlights].map(h => (
-            <div class="highlights-strip__card" aria-hidden="true"><img src={h.src} alt="" loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Row 2 → right (reversed) -->
-      <div class="highlights-strip__row highlights-strip__row--2 hs-cycle3">
-        <div class="highlights-strip__track">
-          {scHighlightsRev.map(h => (
-            <div class="highlights-strip__card"><img src={h.src} alt={h.alt} loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
-          ))}
-          {[...scHighlightsRev, ...scHighlightsRev].map(h => (
-            <div class="highlights-strip__card" aria-hidden="true"><img src={h.src} alt="" loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
-          ))}
-        </div>
-      </div>
-
-    </div>
-  </section>
+  <TripHighlightStrip rows={stripRows} lang="en" />
 
   <section class="route-intro">
   <div class="route-intro__inner">
@@ -139,72 +108,15 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
       </p>
     </div>
 
-    <div class="route-intro__selector">
-      <div class="route-intro__city-list">
-        {routeIntro.panels.map((p, i) => (
-          <button class="route-intro__city-item" data-city={i}>
-            <span class="route-intro__city-name">{p.city}</span>
-            <div class="route-intro__dots"><span class="route-intro__dot"></span><span class="route-intro__dot"></span><span class="route-intro__dot"></span></div>
-          </button>
-        ))}
-      </div>
-      <div class="route-intro__city-content">
-        {routeIntro.panels.map((p, i) => (
-          <div class="route-intro__city-panel" data-panel={i}>
-            <p>{p.prose}</p>
-          </div>
-        ))}
-      </div>
-    </div>
+    <RouteCityGallery panels={routeIntro.panels} lang="en" />
 
     <p class="route-intro__colophon" set:html={routeIntro.colophonHtml}></p>
   </div>
 </section>
 
-<script>
-(function () {
-  const DURATION = 8000;
-  const INK_MS   = 1800;
-  const selector = document.querySelector('.route-intro__selector');
-  if (!selector) return;
-  const items  = Array.from(selector.querySelectorAll<HTMLElement>('.route-intro__city-item'));
-  const panels = Array.from(selector.querySelectorAll<HTMLElement>('.route-intro__city-panel'));
-  let current = 0;
-  let timer: ReturnType<typeof setTimeout> | null = null;
-  let paused = false;
 
-  function rnd(min: number, max: number) { return (Math.random() * (max - min) + min).toFixed(1) + '%'; }
 
-  function activate(index: number) {
-    current = index;
-    panels.forEach(p => { p.style.transition = 'none'; p.classList.remove('is-active'); });
-    items.forEach((item, i) => {
-      item.classList.toggle('is-active', i === index);
-      item.querySelectorAll<HTMLElement>('.route-intro__dot').forEach(d => {
-        d.style.background = i === index ? 'var(--color-red)' : '';
-      });
-    });
-    const panel = panels[index];
-    panel.style.setProperty('--clip-origin', `${rnd(25, 75)} ${rnd(25, 75)}`);
-    requestAnimationFrame(() => {
-      panel.style.transition = `clip-path ${INK_MS}ms cubic-bezier(0.16, 1, 0.3, 1)`;
-      panel.classList.add('is-active');
-    });
-    clearTimeout(timer!);
-    if (!paused) timer = setTimeout(() => activate((current + 1) % items.length), DURATION);
-  }
-
-  items.forEach((item, i) => item.addEventListener('click', () => { paused = false; activate(i); }));
-  selector.addEventListener('mouseenter', () => { paused = true; clearTimeout(timer!); });
-  selector.addEventListener('mouseleave', () => {
-    paused = false;
-    timer = setTimeout(() => activate((current + 1) % items.length), DURATION);
-  });
-  activate(0);
-})();
-</script>
-
-  <TripRundown lang="en" route="south" />
+  <TripRundown lang="en" categories={trip.experience!} />
 
   <section id="itinerary" class="section card tone-sand">
     <h2 class="section-title">10-day route at a glance</h2>
@@ -401,60 +313,5 @@ document.querySelectorAll('.itinerary-day').forEach(day => {
     header.setAttribute('aria-expanded', String(open));
   });
 });
-
-// ── Highlights marquee (JS rAF — works in Safari) ──────
-(function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  document.querySelectorAll('.highlights-strip__stage').forEach(function (stage) {
-    var rows = stage.querySelectorAll('.highlights-strip__row');
-
-    rows.forEach(function (row, i) {
-      var track = row.querySelector('.highlights-strip__track');
-      if (!track) return;
-
-      var originals = track.querySelectorAll('.highlights-strip__card:not([aria-hidden="true"])');
-      if (!originals.length) return;
-      var cardW = originals[0].offsetWidth;
-      var gap = 12;
-      var setWidth = originals.length * (cardW + gap);
-
-      var isRight = (i === 1);
-      var speed = isRight ? 0.45 : 0.55;
-      var pos = isRight ? -setWidth : 0;
-      var paused = false;
-
-      row.addEventListener('mouseenter', function () { paused = true; });
-      row.addEventListener('mouseleave', function () { paused = false; });
-
-      row.addEventListener('click', function (e) {
-        var card = e.target.closest('.highlights-strip__card');
-        var allCards = stage.querySelectorAll('.highlights-strip__card');
-        if (card) {
-          var wasActive = card.classList.contains('is-active');
-          allCards.forEach(function (c) { c.classList.remove('is-active'); });
-          if (!wasActive) { card.classList.add('is-active'); paused = true; }
-          else { paused = false; }
-        } else {
-          allCards.forEach(function (c) { c.classList.remove('is-active'); });
-          paused = false;
-        }
-      });
-
-      track.style.transform = 'translate3d(' + pos + 'px, 0, 0)';
-
-      function tick() {
-        if (!paused) {
-          pos += isRight ? speed : -speed;
-          if (!isRight && pos <= -setWidth) pos += setWidth;
-          if (isRight  && pos >= 0)         pos  = -setWidth;
-          track.style.transform = 'translate3d(' + pos + 'px, 0, 0)';
-        }
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
-  });
-}());
 
 </script>

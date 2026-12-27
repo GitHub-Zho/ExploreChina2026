@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { brand } from "../data/brand";
 // Import from the constants leaf module, NOT the registry: the registry pulls
 // in every trip's full content, which would bloat this client island's bundle.
 // The trip schedule arrives via the `tripSchedule` prop, derived server-side
@@ -912,7 +913,7 @@ export default function ExplorechinaForm({ tripSchedule, fallbackEmail, guideUrl
           }}>
             <div>
               <div style={{ fontSize: 13, fontWeight: 600 }}>ExploreChina</div>
-              <div style={{ fontSize: 11, color: "var(--color-text-tertiary, #999)", marginTop: 1 }}>Student Travel Program from Canada</div>
+              <div style={{ fontSize: 11, color: "var(--color-text-tertiary, #999)", marginTop: 1 }}>{brand.positioning}</div>
             </div>
             <span style={{ fontSize: 12, color: "#C47A32", fontWeight: 600 }}>Instagram →</span>
           </a>

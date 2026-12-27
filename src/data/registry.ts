@@ -23,7 +23,7 @@ export {
   POLICY,
 } from './constants';
 export type { Trip, TripDate } from './types';
-export { eastChinaTrip, southChinaTrip };
+export { eastChinaTrip, southChinaTrip, yunnanTrip };
 
 export const TRIPS: Trip[] = [eastChinaTrip, southChinaTrip, yunnanTrip];
 
@@ -64,6 +64,7 @@ export interface TripCardMeta {
   subtitle: string;
   subtitleZh: string;
   status: 'open' | 'soon';
+  hasDetails: boolean;
   image: string;
   imageAlt: string;
   imageAltZh: string;
@@ -92,6 +93,7 @@ const toCardMeta = (t: Trip): TripCardMeta => ({
   subtitle: t.card.subtitle,
   subtitleZh: t.card.subtitleZh,
   status: t.status === 'open' ? 'open' : 'soon',
+  hasDetails: t.itinerary.length > 0 && t.routeIntro !== null,
   image: t.card.image,
   imageAlt: t.card.imageAlt,
   imageAltZh: t.card.imageAltZh,
@@ -101,9 +103,9 @@ const toCardMeta = (t: Trip): TripCardMeta => ({
   durationZh: t.card.durationZh,
   cities: t.card.cities,
   citiesZh: t.card.citiesZh,
-  departure: t.dates.length ? t.dates.map(shortDate).join(' & ') : 'TBD',
-  departureZh: t.dates.length ? t.dates.map(shortDateZh).join(' / ') : '待定',
-  price: t.priceCad != null ? `CAD ~$${t.priceCad.toLocaleString()}` : 'TBD',
+  departure: t.dates.length ? t.dates.map(shortDate).join(' & ') : t.departureWindow,
+  departureZh: t.dates.length ? t.dates.map(shortDateZh).join(' / ') : t.departureWindowZh,
+  price: t.priceCad != null ? `CAD ~$${t.priceCad.toLocaleString()}` : t.priceDisplay,
   sealChar: t.card.sealChar,
   arcTitle: t.card.arcTitle,
   arcTitleZh: t.card.arcTitleZh,

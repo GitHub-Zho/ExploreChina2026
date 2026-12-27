@@ -1,0 +1,7 @@
+---
+import { SEASON_YEAR } from '../../../data/season';
+import { yunnanTrip as trip } from '../../../data/registry';
+import TripPreviewDetail from '../../../components/v1/TripPreviewDetail.astro';
+export function getStaticPaths() { return [{ params: { year: String(SEASON_YEAR) } }]; }
+---
+<TripPreviewDetail trip={trip} lang="zh" />

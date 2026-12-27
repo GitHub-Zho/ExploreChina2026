@@ -1,0 +1,287 @@
+---
+import { SEASON_YEAR } from '../../data/season';
+import { handbookGroups, handbookChecklist, handbookQuickLinks, type Localized } from '../../data/handbook';
+const { isZh = false } = Astro.props as {isZh?:boolean};
+const locale = isZh ? 'zh' : 'en';
+const t = (x:Localized) => x[locale];
+const guide = isZh ? '/zh/china-visa-guide' : '/china-visa-guide';
+const allTopics=handbookGroups.flatMap(group=>group.topics.map(topic=>({topic,group})));
+const indexText = (topic: typeof allTopics[number]['topic']) => [
+  topic.title.en,topic.title.zh,topic.answer.en,topic.answer.zh,topic.keywords,
+  ...(topic.detail??[]).flatMap(x=>[x.en,x.zh]),topic.warning?.en,topic.warning?.zh,
+].filter(Boolean).join(' ');
+---
+<div class="hb-guide" data-handbook data-locale={locale}>
+  <header class="hb-header">
+    <div class="hb-kicker">{isZh ? '探索中国' : 'Explore China'} / {SEASON_YEAR} <span>{isZh?'旅行准备':'Travel essentials'}</span></div>
+    <h1>{isZh?'参与者手册':'Participant Handbook'}</h1>
+    <p>{isZh?'先做好出发准备；旅途中遇到问题，也可以随时回来查。':'Get ready before you go. Find the answers you need along the way.'}</p>
+    <div class="hb-search" data-search-shell hidden>
+      <label class="hb-search__label" for="hb-query">{isZh?'搜索手册':'Search the handbook'}</label>
+      <div class="hb-search__field">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="hb-query" type="search" autocomplete="off" spellcheck="false" placeholder={isZh?'例如 eSIM、Visa card、充电宝…':'Try eSIM, Visa card, power bank, 充电宝…'} aria-controls="hb-results" />
+        <button type="button" data-search-clear hidden>{isZh?'清除':'Clear'}</button>
+      </div>
+      <div class="hb-search__suggestions" data-suggestions>
+        <span>{isZh?'常用搜索':'Popular searches'}</span>
+        {['eSIM',isZh?'支付':'Visa card',isZh?'充电宝':'Power bank',isZh?'入境卡':'Arrival card',isZh?'保险':'Insurance'].map(term=><button type="button" data-search-term={term}>{term}</button>)}
+      </div>
+      <div class="hb-results" id="hb-results" hidden>
+        <p class="hb-results__status" aria-live="polite" data-search-status></p>
+        <ul class="hb-results__list" data-results-list>
+          {allTopics.map(({topic,group})=>
+            <li data-search-result data-search-text={indexText(topic)} data-search-title={topic.title.en+' '+topic.title.zh} data-search-keywords={topic.keywords} hidden>
+              <a href={'#'+topic.id} data-result-link>
+                <small>{t(group.title)}</small>
+                <strong>{t(topic.title)} <span aria-hidden="true">↗</span></strong>
+                <p>{t(topic.answer)}</p>
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <section class="hb-quick" aria-labelledby="hb-priority-heading">
+    <div class="hb-section-head"><div><p class="hb-eyebrow">01 / {isZh?'优先准备':'Start here'}</p><h2 id="hb-priority-heading">{isZh?'四件事，先做完':'Four things to sort out first'}</h2></div><span class="hb-tag hb-tag--essential">{isZh?'重要':'Essential'}</span></div>
+    <div class="hb-priority-grid">
+      {handbookQuickLinks.map((item,i)=><a href={'#'+item.id} class="hb-priority">
+        <span class="hb-priority__num">0{i+1}</span><span class="hb-priority__arrow" aria-hidden="true">↗</span>
+        <strong>{t(item.title)}</strong><span>{t(item.note)}</span>
+      </a>)}
+    </div>
+  </section>
+
+  <div class="hb-layout">
+    <aside class="hb-sidebar">
+      <nav aria-label={isZh?'手册目录':'Handbook contents'}>
+        <div class="hb-side-title">{isZh?'手册目录':'Contents'}</div>
+        <a class="hb-side-check" href="#checklist"><span class="hb-side-index">00</span>{isZh?'准备清单':'Checklist'}</a>
+        {handbookGroups.map((group,i)=>(
+          <div class="hb-nav-group">
+            <a class="hb-nav-heading" href={'#'+group.id}><span class="hb-side-index">0{i+1}</span>{t(group.title)}</a>
+            <ul>
+              {group.topics.map(topic=><li><a href={'#'+topic.id}>{t(topic.title)}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </nav>
+      <a href="#emergency" class="hb-urgent-nav">{isZh?'紧急情况？':'Need urgent help?'} <span aria-hidden="true">↗</span></a>
+    </aside>
+
+    <div class="hb-content">
+      <nav class="hb-mobile-nav" aria-label={isZh?'手册分类':'Handbook categories'}>
+        <a href="#checklist">{isZh?'清单':'Checklist'}</a>
+        {handbookGroups.map(g=><a href={'#'+g.id}>{t(g.title)}</a>)}
+      </nav>
+      <section id="checklist" class="hb-checklist" aria-labelledby="hb-checklist-title">
+        <div class="hb-section-head"><div><p class="hb-eyebrow">00 / {isZh?'出发清单':'Get ready'}</p><h2 id="hb-checklist-title">{isZh?'出发前快速清单':'Your pre-departure checklist'}</h2></div><span data-check-count class="hb-check-count">0 / {handbookChecklist.length}</span></div>
+        <progress data-check-progress value="0" max={handbookChecklist.length} aria-label={isZh?'出发准备进度':'Preparation progress'}></progress>
+        <p class="hb-check-intro">{isZh?'逐项完成。进度仅保存在当前浏览器，无需登录。':'Tick off each item. Your progress stays in this browser; no account needed.'}</p>
+        <ul>
+          {handbookChecklist.map(item=><li>
+            <label><input type="checkbox" data-check-id={item.id} /><span>{t(item.label)}</span></label>
+            <a href={item.href} aria-label={(isZh?'查看指南：':'Read guide: ')+t(item.label)}>{isZh?'指南':'Guide'} ↗</a>
+          </li>)}
+        </ul>
+        <div class="hb-check-footer"><span data-check-status aria-live="polite"></span><button type="button" data-check-reset>{isZh?'重置清单':'Reset checklist'}</button></div>
+      </section>
+      {handbookGroups.map((group,i)=>(
+        <section class="hb-group" id={group.id} aria-labelledby={group.id+'-heading'}>
+          <header class="hb-group-header"><p class="hb-eyebrow">0{i+1} / {t(group.title)}</p><h2 id={group.id+'-heading'}>{t(group.title)}</h2><p>{t(group.intro)}</p></header>
+          {group.id==='before' && <a class="hb-policy-link" href={guide}>{isZh?'完整签证指南与官方公告':'Full visa guide & official notices'} ↗</a>}
+          {group.topics.map(topic=>(
+            <article class="hb-topic" id={topic.id} data-topic>
+              <div class="hb-topic__title"><h3>{t(topic.title)}</h3>
+                {topic.state && <span class={'hb-tag hb-tag--'+topic.state}>{topic.state==='essential'?(isZh?'重点':'Essential'):(isZh?'待确认':'To be confirmed')}</span>}
+              </div>
+              <p class="hb-answer">{t(topic.answer)}</p>
+              {topic.warning && <aside class="hb-warning"><strong>{isZh?'注意':'Important'}</strong><p>{t(topic.warning)}</p></aside>}
+              {(topic.detail?.length || topic.links?.length || topic.guideAnchor) && (
+                <details class="hb-details">
+                  <summary>{isZh?'详细说明及相关链接':'Details & useful links'} <span aria-hidden="true">+</span></summary>
+                  <div class="hb-details__body">
+                    {topic.detail?.map(item=><p>{t(item)}</p>)}
+                    <div class="hb-links">
+                      {topic.guideAnchor && <a href={guide+'#'+topic.guideAnchor}>{isZh?'签证指南对应章节':'Visa guide section'} ↗</a>}
+                      {topic.links?.map(item=><a href={isZh?(item.hrefZh??item.href):item.href}>{t(item.label)} ↗</a>)}
+                    </div>
+                  </div>
+                </details>
+              )}
+            </article>
+          ))}
+        </section>
+      ))}
+      <p class="hb-endnote">{isZh?'政策与行程安排可能更新，请在出发前核对官方信息及最终项目通知。':'Travel rules and programme arrangements may change. Check official sources and final participant instructions before departure.'} <a href={guide}>{isZh?'签证与入境指南':'Visa & entry guide'}</a></p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hb-guide{max-width:1180px;margin:0 auto;padding:clamp(1.5rem,4vw,3rem) clamp(1rem,4vw,2.5rem) 4rem}
+  [hidden]{display:none!important}
+  .hb-header{max-width:820px;margin-bottom:2.5rem}
+  .hb-kicker,.hb-eyebrow{font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;color:var(--color-red-dark);font-weight:650;margin:0 0 .6rem}
+  .hb-kicker span{color:var(--color-ink-muted);margin-left:.6rem;letter-spacing:.06em}
+  .hb-header h1{font-family:var(--font-display);font-size:clamp(2.4rem,5.8vw,4.1rem);font-weight:700;letter-spacing:-.035em;line-height:1.06;margin:0 0 .75rem}
+  .hb-header>p{font-size:1.05rem;line-height:1.65;color:var(--color-ink-muted);max-width:640px}
+  .hb-search{margin-top:1.6rem}
+  .hb-search__label{font-size:.8rem;font-weight:650;letter-spacing:.03em;display:block;margin-bottom:.45rem}
+  .hb-search__field{display:flex;align-items:center;gap:.7rem;border:1px solid #d7cfc1;border-radius:7px;background:#fff;min-height:53px;padding:.6rem 1rem}
+  .hb-search__field:focus-within{outline:2px solid var(--color-red-dark);outline-offset:2px}
+  .hb-search__field svg{width:23px;height:23px;flex:none;color:var(--color-red-dark)}
+  .hb-search__field input{width:100%;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:1rem;color:var(--color-ink);padding:.3rem 0}
+  .hb-search__field input::-webkit-search-cancel-button{display:none}
+  .hb-search button,.hb-check-footer button{font:inherit;cursor:pointer;color:var(--color-red-dark);background:none;border:0;font-weight:600;white-space:nowrap}
+  .hb-search__suggestions{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;padding:.7rem 0 0;font-size:.8rem;color:var(--color-ink-muted)}
+  .hb-search__suggestions button{border:1px solid #ddd4c7;padding:.3rem .66rem;border-radius:20px}
+  .hb-search__suggestions button:hover{background:#f2e7db}
+  .hb-results{margin-top:.8rem;border:1px solid #ded5c8;background:#fff;border-radius:6px;padding:1rem}
+  .hb-results__status{color:var(--color-ink-muted);font-size:.86rem;margin:0 0 .3rem}
+  .hb-results ul{list-style:none;padding:0;margin:0}
+  .hb-results li+li{border-top:1px solid #eae3da}
+  .hb-results a{display:block;text-decoration:none;color:var(--color-ink);padding:.9rem .35rem;line-height:1.45;border-radius:3px}
+  .hb-results a:hover,.hb-results a:focus-visible{background:#faf4ee}
+  .hb-results small{color:var(--color-red-dark);font-size:.72rem;display:block;margin-bottom:.25rem}
+  .hb-results strong{display:flex;justify-content:space-between;gap:1rem;font-size:.98rem}
+  .hb-results strong span{color:var(--color-red-dark)}
+  .hb-results p{font-size:.87rem;color:var(--color-ink-muted);margin:.25rem 0 0}
+  .hb-quick{border-top:1px solid #ded5c8;padding:1.5rem 0 2.5rem}
+  .hb-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;margin-bottom:1rem}
+  .hb-section-head h2,.hb-group-header h2{font-family:var(--font-display);font-size:clamp(1.43rem,3vw,2.15rem);line-height:1.2;font-weight:700;margin:0}
+  .hb-priority-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+  .hb-priority{display:flex;flex-direction:column;gap:.6rem;position:relative;padding:1rem 1.1rem;border:1px solid #ded5c8;border-top:3px solid var(--color-red-dark);background:#fff;color:var(--color-ink);text-decoration:none;min-height:134px}
+  .hb-priority:hover,.hb-priority:focus-visible{background:#fff9f2;border-color:var(--color-red-dark)}
+  .hb-priority__num{font-size:.8rem;font-weight:700;letter-spacing:.05em;color:var(--color-red-dark)}
+  .hb-priority__arrow{position:absolute;right:1rem;top:.9rem;color:var(--color-red-dark)}
+  .hb-priority strong{font-size:1.02rem;line-height:1.25}
+  .hb-priority span:last-child{font-size:.84rem;line-height:1.5;color:var(--color-ink-muted)}
+  .hb-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start;border-top:1px solid #ded5c8;padding-top:2rem}
+  .hb-sidebar{position:sticky;top:6rem;max-height:calc(100vh - 7rem);overflow:auto;padding-right:.9rem;border-right:1px solid #ddd4c7;scrollbar-width:thin}
+  .hb-sidebar nav a{text-decoration:none;color:var(--color-ink);display:block;font-size:.84rem;line-height:1.38;padding:.36rem .15rem}
+  .hb-sidebar nav a:hover,.hb-sidebar nav a:focus-visible{color:var(--color-red-dark);text-decoration:underline}
+  .hb-side-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.13em;color:var(--color-ink-muted);margin-bottom:.6rem}
+  .hb-sidebar .hb-side-check,.hb-sidebar .hb-nav-heading{font-weight:700;font-size:.9rem}
+  .hb-side-index{display:inline-block;min-width:1.8rem;color:var(--color-red-dark);font-size:.7rem;letter-spacing:.02em}
+  .hb-nav-group{margin-top:.75rem;border-top:1px solid #e4dbd0;padding-top:.55rem}
+  .hb-nav-group ul{list-style:none;margin:.1rem 0 0 1.8rem;padding:0}
+  .hb-nav-group ul a{color:var(--color-ink-muted);font-size:.78rem}
+  .hb-urgent-nav{display:flex;justify-content:space-between;gap:.5rem;text-decoration:none;color:var(--color-red-dark);border-top:1px solid #ddd4c7;margin-top:1rem;padding-top:.8rem;font-weight:700;font-size:.85rem}
+  .hb-mobile-nav{display:none}
+  .hb-content{min-width:0}
+  .hb-checklist,.hb-group,.hb-topic{scroll-margin-top:6.5rem}
+  .hb-checklist{background:#fff;border:1px solid #dfd6ca;padding:clamp(1rem,3vw,1.6rem);margin-bottom:2.5rem}
+  .hb-check-count{font-size:.9rem;white-space:nowrap;font-weight:700;color:var(--color-red-dark);padding:.25rem 0}
+  .hb-checklist progress{display:block;appearance:none;width:100%;height:7px;border:0;border-radius:10px;overflow:hidden;background:#eee6dc;color:var(--color-red-dark)}
+  .hb-checklist progress::-webkit-progress-bar{background:#eee6dc}
+  .hb-checklist progress::-webkit-progress-value{background:var(--color-red-dark)}
+  .hb-checklist progress::-moz-progress-bar{background:var(--color-red-dark)}
+  .hb-check-intro{font-size:.84rem;color:var(--color-ink-muted);margin:.8rem 0}
+  .hb-checklist ul{list-style:none;margin:0;padding:0}
+  .hb-checklist li{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.7rem 0;border-top:1px solid #eee8df;font-size:.9rem;line-height:1.45}
+  .hb-checklist label{display:flex;align-items:flex-start;gap:.65rem;cursor:pointer}
+  .hb-checklist input{appearance:auto;accent-color:var(--color-red-dark);width:1.12rem;height:1.12rem;flex:none;margin-top:.15rem}
+  .hb-checklist input:checked+span{text-decoration:line-through;color:var(--color-ink-muted)}
+  .hb-checklist li>a,.hb-check-footer button{font-size:.78rem;text-decoration:none;color:var(--color-red-dark);white-space:nowrap}
+  .hb-check-footer{display:flex;justify-content:space-between;align-items:center;color:var(--color-ink-muted);font-size:.8rem;gap:.6rem;margin-top:.65rem}
+  .hb-group{padding:0 0 1rem;margin-bottom:2rem}
+  .hb-group-header{border-bottom:2px solid #ded5c8;padding-bottom:1rem;margin-bottom:.2rem}
+  .hb-group-header>p:last-child{color:var(--color-ink-muted);font-size:.92rem;margin:.4rem 0 0;line-height:1.6}
+  .hb-policy-link{display:inline-flex;margin:.9rem 0 .2rem;font-weight:650;font-size:.86rem;text-decoration:underline;text-underline-offset:.2em;color:var(--color-red-dark)}
+  .hb-topic{border-bottom:1px solid #e1d9ce;padding:1.2rem 0}
+  .hb-topic:target{outline:2px solid #c6a39e;outline-offset:6px}
+  .hb-topic__title{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+  .hb-topic h3{font-size:1.06rem;font-weight:700;line-height:1.35;margin:0}
+  .hb-tag{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.02em;line-height:1.35;border:1px solid #d8c3b8;padding:.24rem .45rem;border-radius:2px;white-space:nowrap}
+  .hb-tag--essential{color:var(--color-red-dark);background:#fbf0ed;border-color:#edd6d1}
+  .hb-tag--pending{background:#ede7dd;color:#57504a;border-color:#ded5c8}
+  .hb-answer{line-height:1.65;margin:.5rem 0 .6rem;font-size:.94rem}
+  .hb-warning{display:flex;align-items:flex-start;gap:.65rem;background:#fff5df;border-left:3px solid var(--color-gold);padding:.7rem .8rem;margin:.65rem 0;color:#6e4812;font-size:.86rem;line-height:1.6}
+  .hb-warning strong{white-space:nowrap;font-size:.8rem}
+  .hb-warning p{margin:0}
+  .hb-details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.45rem 0;font-weight:650;font-size:.84rem;color:var(--color-red-dark)}
+  .hb-details summary::-webkit-details-marker{display:none}
+  .hb-details summary span{font-size:1.1rem;line-height:1;font-weight:400}
+  .hb-details[open] summary span{transform:rotate(45deg)}
+  .hb-details__body{font-size:.88rem;line-height:1.65;padding:.35rem 0 .45rem}
+  .hb-details__body p{margin:0 0 .65rem;color:var(--color-ink-muted)}
+  .hb-links{display:flex;flex-wrap:wrap;gap:.35rem .85rem}
+  .hb-links a,.hb-endnote a{font-size:.82rem;color:var(--color-red-dark);text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+  .hb-endnote{font-size:.83rem;line-height:1.6;color:var(--color-ink-muted);padding:1rem;border:1px solid #ded5c8}
+  .hb-guide a:focus-visible,.hb-guide button:focus-visible,.hb-guide summary:focus-visible,.hb-guide input[type=checkbox]:focus-visible{outline:2px solid var(--color-red-dark);outline-offset:3px}
+  @media(max-width:820px){
+    .hb-layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:1rem}
+    .hb-sidebar{display:none}
+    .hb-mobile-nav{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+    .hb-mobile-nav a{font-size:.82rem;line-height:1.3;border:1px solid #ded5c8;padding:.5rem .7rem;text-decoration:none;color:var(--color-red-dark);background:#fff}
+    .hb-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:460px){
+    .hb-header{margin-bottom:1.8rem}
+    .hb-quick{padding:1.25rem 0 1.75rem}
+    .hb-priority{min-height:110px;padding:.85rem;gap:.4rem}
+    .hb-priority strong{font-size:.91rem}
+    .hb-priority span:last-child{font-size:.78rem}
+    .hb-priority__arrow{right:.75rem;top:.75rem}
+    .hb-checklist li{font-size:.86rem}
+    .hb-warning{display:block}.hb-warning strong{display:block;margin-bottom:.18rem}
+    .hb-search__field{padding:.5rem .75rem}
+  }
+</style>
+
+<script>
+  import { rankHandbookSearch } from '../../utils/handbook-search.mjs';
+  document.querySelectorAll<HTMLElement>('[data-handbook]').forEach(root=>{
+    const zh=root.dataset.locale==='zh';
+    const input=root.querySelector<HTMLInputElement>('#hb-query');
+    const shell=root.querySelector<HTMLElement>('[data-search-shell]');
+    const results=root.querySelector<HTMLElement>('#hb-results');
+    const list=root.querySelector<HTMLElement>('[data-results-list]');
+    const status=root.querySelector<HTMLElement>('[data-search-status]');
+    const clear=root.querySelector<HTMLButtonElement>('[data-search-clear]');
+    const suggestions=root.querySelector<HTMLElement>('[data-suggestions]');
+    const rows=Array.from(root.querySelectorAll<HTMLElement>('[data-search-result]'));
+    if(input&&shell&&results&&list&&status&&clear&&suggestions){
+      shell.hidden=false;
+      const index=rows.map((row,i)=>({i,title:row.dataset.searchTitle??'',keywords:row.dataset.searchKeywords??'',text:row.dataset.searchText??''}));
+      let timer:number|undefined;
+      const search=()=>{
+        const q=input.value.trim();
+        results.hidden=!q;clear.hidden=!q;suggestions.hidden=!!q;
+        const matches=rankHandbookSearch(index,q);
+        const hit=new Set(matches);
+        for(const [i,row] of rows.entries()) row.hidden=!hit.has(i);
+        for(const i of matches) list.append(rows[i]);
+        if(!q){status.textContent='';return;}
+        status.textContent=matches.length?(zh?'找到 '+matches.length+' 个相关条目':matches.length+' matching topics'):(zh?'未找到结果，试试更短的关键词。':'No results. Try a shorter keyword.');
+      };
+      input.addEventListener('input',()=>{if(timer!==undefined)window.clearTimeout(timer);timer=window.setTimeout(search,60);});
+      input.addEventListener('keydown',event=>{
+        if(event.key==='Escape'){input.value='';search();}
+        if(event.key==='Enter'){search();const first=list.querySelector<HTMLElement>('li:not([hidden]) a');if(first){event.preventDefault();first.click();}}
+      });
+      clear.addEventListener('click',()=>{input.value='';search();input.focus();});
+      root.querySelectorAll<HTMLButtonElement>('[data-search-term]').forEach(button=>button.addEventListener('click',()=>{input.value=button.dataset.searchTerm??'';search();input.focus();}));
+      root.querySelectorAll<HTMLAnchorElement>('[data-result-link]').forEach(a=>a.addEventListener('click',()=>{
+        const target=document.getElementById(a.hash.slice(1)); const detail=target?.querySelector('details');if(detail)detail.open=true;
+      }));
+      search();
+    }
+    const checks=Array.from(root.querySelectorAll<HTMLInputElement>('[data-check-id]'));
+    const count=root.querySelector<HTMLElement>('[data-check-count]');
+    const progress=root.querySelector<HTMLProgressElement>('[data-check-progress]');
+    const checkStatus=root.querySelector<HTMLElement>('[data-check-status]');
+    const storageKey='explore-china-handbook-checklist-v1';
+    const read=()=>{try{const parsed=JSON.parse(localStorage.getItem(storageKey)??'[]');return new Set<string>(Array.isArray(parsed)?parsed.filter(x=>typeof x==='string'):[]);}catch{return new Set<string>();}};
+    const update=()=>{const current=checks.filter(c=>c.checked);if(count)count.textContent=current.length+' / '+checks.length;if(progress)progress.value=current.length;if(checkStatus)checkStatus.textContent=current.length===checks.length?(zh?'准备完成！':'Ready to go!'):(zh?'已完成 '+current.length+' 项':current.length+' completed');};
+    const restore=()=>{const selected=read();checks.forEach(c=>c.checked=selected.has(c.dataset.checkId??''));update();};
+    const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(checks.filter(c=>c.checked).map(c=>c.dataset.checkId)));}catch{/* Browsing restrictions should not block the checklist. */}update();};
+    restore();
+    checks.forEach(c=>c.addEventListener('change',save));
+    root.querySelector('[data-check-reset]')?.addEventListener('click',()=>{checks.forEach(c=>c.checked=false);save();});
+    window.addEventListener('storage',event=>{if(event.key===storageKey)restore();});
+  });
+</script>

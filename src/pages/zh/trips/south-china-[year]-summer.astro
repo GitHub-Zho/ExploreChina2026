@@ -3,6 +3,8 @@ import { SEASON_YEAR } from '../../../data/season';
 import Layout from '../../../layouts/Layout.astro';
 import { southChinaTrip as trip } from '../../../data/registry';
 import TripRundown from '../../../components/v1/TripRundown.astro';
+import TripHighlightStrip from '../../../components/v1/TripHighlightStrip.astro';
+import RouteCityGallery from '../../../components/v1/RouteCityGallery.astro';
 import TripPriceBreakdown from '../../../components/v1/TripPriceBreakdown.astro';
 import type { CityGuide, Landmark } from '../../../data/types';
 import { tripJsonLd } from '../../../data/seo';
@@ -90,41 +92,7 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
   </section>
 
   <!-- Highlights Strip -->
-  <section class="highlights-strip" aria-label="行程亮点">
-    <div class="highlights-strip__header">
-      <p class="highlights-strip__eyebrow">行程亮点</p>
-      <h2 class="highlights-strip__title">这些等着你</h2>
-    </div>
-    <div class="highlights-strip__stage">
-
-      <!-- 第一行 → 向左（6张 × 3份）-->
-      <div class="highlights-strip__row highlights-strip__row--1 hs-cycle3">
-        <div class="highlights-strip__track">
-          {stripRows[0].map(h => (
-            <div class="highlights-strip__card"><img src={h.src} alt={h.alt} loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
-          ))}
-          <!-- 复制 ×2 -->
-          {[...stripRows[0], ...stripRows[0]].map(h => (
-            <div class="highlights-strip__card" aria-hidden="true"><img src={h.src} alt="" loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
-          ))}
-        </div>
-      </div>
-
-      <!-- 第二行 → 向右（倒序 × 3）-->
-      <div class="highlights-strip__row highlights-strip__row--2 hs-cycle3">
-        <div class="highlights-strip__track">
-          {stripRows[1].map(h => (
-            <div class="highlights-strip__card"><img src={h.src} alt={h.alt} loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
-          ))}
-          <!-- 复制 ×2 -->
-          {[...stripRows[1], ...stripRows[1]].map(h => (
-            <div class="highlights-strip__card" aria-hidden="true"><img src={h.src} alt="" loading="lazy" /><p class="highlights-strip__caption">{h.caption}</p></div>
-          ))}
-        </div>
-      </div>
-
-    </div>
-  </section>
+  <TripHighlightStrip rows={stripRows} lang="zh" />
 
   <section class="route-intro">
   <div class="route-intro__inner">
@@ -140,69 +108,15 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
       </p>
     </div>
 
-    <div class="route-intro__selector">
-      <div class="route-intro__city-list">
-        {routeIntro.panels.map((p, i) => (
-          <button class="route-intro__city-item" data-city={i}>
-            <span class="route-intro__city-name">{p.cityZh}</span>
-            <div class="route-intro__dots"><span class="route-intro__dot"></span><span class="route-intro__dot"></span><span class="route-intro__dot"></span></div>
-          </button>
-        ))}
-      </div>
-      <div class="route-intro__city-content">
-        {routeIntro.panels.map((p, i) => (
-          <div class="route-intro__city-panel" data-panel={i}>
-            <p>{p.proseZh}</p>
-          </div>
-        ))}
-      </div>
-    </div>
+    <RouteCityGallery panels={routeIntro.panels} lang="zh" />
 
     <p class="route-intro__colophon" set:html={routeIntro.colophonHtmlZh}></p>
   </div>
 </section>
 
-<script>
-(function () {
-  const DURATION = 8000;
-  const INK_MS   = 1800;
-  const selector = document.querySelector('.route-intro__selector');
-  if (!selector) return;
-  const items  = Array.from(selector.querySelectorAll<HTMLElement>('.route-intro__city-item'));
-  const panels = Array.from(selector.querySelectorAll<HTMLElement>('.route-intro__city-panel'));
-  let current = 0;
-  let timer: ReturnType<typeof setTimeout> | null = null;
-  let paused = false;
-  function rnd(min: number, max: number) { return (Math.random() * (max - min) + min).toFixed(1) + '%'; }
-  function activate(index: number) {
-    current = index;
-    panels.forEach(p => { p.style.transition = 'none'; p.classList.remove('is-active'); });
-    items.forEach((item, i) => {
-      item.classList.toggle('is-active', i === index);
-      item.querySelectorAll<HTMLElement>('.route-intro__dot').forEach(d => {
-        d.style.background = i === index ? 'var(--color-red)' : '';
-      });
-    });
-    const panel = panels[index];
-    panel.style.setProperty('--clip-origin', `${rnd(25, 75)} ${rnd(25, 75)}`);
-    requestAnimationFrame(() => {
-      panel.style.transition = `clip-path ${INK_MS}ms cubic-bezier(0.16, 1, 0.3, 1)`;
-      panel.classList.add('is-active');
-    });
-    clearTimeout(timer!);
-    if (!paused) timer = setTimeout(() => activate((current + 1) % items.length), DURATION);
-  }
-  items.forEach((item, i) => item.addEventListener('click', () => { paused = false; activate(i); }));
-  selector.addEventListener('mouseenter', () => { paused = true; clearTimeout(timer!); });
-  selector.addEventListener('mouseleave', () => {
-    paused = false;
-    timer = setTimeout(() => activate((current + 1) % items.length), DURATION);
-  });
-  activate(0);
-})();
-</script>
 
-  <TripRundown lang="zh" route="south" />
+
+  <TripRundown lang="zh" categories={trip.experience!} />
 
   <section id="itinerary" class="section card tone-sand">
     <h2 class="section-title">十天行程一览</h2>
@@ -266,6 +180,7 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
   </section>
 
   <section class="section card tone-blue">
+    <h2 class="section-title">出发前可以先看的视频</h2>
     <div class="grid cols-3 video-grid">
       {recommendedVideos.map((video) => {
         const ytId = video.url.match(/[?&]v=([^&]+)/)?.[1] || '';
@@ -291,7 +206,7 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
   <!-- SEO context -->
   <section class="section" style="padding: 1.5rem 2rem 0;">
     <div style="max-width:54rem; margin:0 auto; border-top:1px solid #e8e5e0; padding-top:1.5rem;">
-      <p style="font-size:13px; line-height:1.9; color:#9a9590; text-align:center;">从多伦多或加拿大其他城市计划华南之旅？先读 <a href="/handbook" style="color:#b8524a;">行前手册</a>，了解 <a href="/about" style="color:#b8524a;">团队背景</a> 与 <a href="/privacy" style="color:#b8524a;">隐私政策</a>。</p>
+      <p style="font-size:13px; line-height:1.9; color:#9a9590; text-align:center;">从多伦多或加拿大其他城市计划华南之旅？先读 <a href="/zh/handbook" style="color:#b8524a;">行前手册</a>，了解 <a href="/zh/about" style="color:#b8524a;">团队背景</a> 与 <a href="/zh/privacy" style="color:#b8524a;">隐私政策</a>。</p>
     </div>
   </section>
 
@@ -327,7 +242,7 @@ const itineraryWithSlides = itinerary.map((d, idx) => {
       <p style="color:rgba(255,255,255,0.55); font-size:clamp(0.8rem,1.6vw,0.875rem); line-height:1.7; max-width:420px; margin:0 auto 2rem;">
         行程从厦门出发，在深圳结束。购票前请向我们确认航班安排。<a href="/zh/china-visa-guide">查看中国大陆入境指南 →</a>
       </p>
-      <a href="/apply"
+      <a href="/zh/apply"
         style="display:inline-block; background:var(--color-red,#c8102e); color:#fff; padding:0.9rem 2.5rem; font-size:0.875rem; font-weight:600; letter-spacing:0.08em; text-decoration:none; text-transform:uppercase; transition:background 0.2s;"
         onmouseover="this.style.background='#a00d24'"
         onmouseout="this.style.background='var(--color-red,#c8102e)'">
@@ -396,27 +311,6 @@ document.querySelectorAll('.itinerary-day').forEach(day => {
   header.addEventListener('click', () => {
     const open = body.classList.toggle('is-open');
     header.setAttribute('aria-expanded', String(open));
-  });
-});
-
-// ── Highlights marquee — tap to pause (mobile) ─────────
-document.querySelectorAll('.highlights-strip__stage').forEach(stage => {
-  stage.addEventListener('click', (e) => {
-    const card = e.target.closest('.highlights-strip__card');
-    const allCards = stage.querySelectorAll('.highlights-strip__card');
-    if (card) {
-      const isActive = card.classList.contains('is-active');
-      allCards.forEach(c => c.classList.remove('is-active'));
-      if (isActive) {
-        stage.classList.remove('is-paused');
-      } else {
-        stage.classList.add('is-paused');
-        card.classList.add('is-active');
-      }
-    } else {
-      stage.classList.remove('is-paused');
-      allCards.forEach(c => c.classList.remove('is-active'));
-    }
   });
 });
 

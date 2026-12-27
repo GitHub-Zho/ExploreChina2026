@@ -1,8 +1,9 @@
 ---
 import { SEASON_YEAR } from '../../data/season';
+import { brand } from '../../data/brand';
 const { isZh = false } = Astro.props;
 ---
-<section class="hero" aria-label="Hero" id="overview">
+<section class="hero" aria-label={isZh ? '探索中国' : 'Hero'} id="overview">
   <div class="hero__bg">
     <img src="/images/places/shanghai-hero-1.jpg" alt="" aria-hidden="true" fetchpriority="high" />
   </div>
@@ -11,12 +12,12 @@ const { isZh = false } = Astro.props;
   <div class="container hero__content">
     <p class="hero__eyebrow">
       {isZh
-        ? <><span>{SEASON_YEAR} 夏季 · 文化系列</span><br/><span class="hero__eyebrow-club">UofT 探索旅行社团</span></>
-        : <><span>Summer {SEASON_YEAR} · Culture Series</span><br/><span class="hero__eyebrow-club">UofT Exploration and Travel Club</span></>
+        ? <><span>{SEASON_YEAR} 夏季 · {brand.shortZh}</span><br/><span class="hero__eyebrow-club">UofT 探索旅行社团</span></>
+        : <><span>Summer {SEASON_YEAR} · {brand.short}</span><br/><span class="hero__eyebrow-club">UofT Exploration and Travel Club</span></>
       }
     </p>
     <h1 class="hero__title">{isZh ? <>探索<br/>中国</> : <>Explore<br/>China</>}</h1>
-    <p class="hero__sub">{isZh ? '10天行程，专业双语导游，以及在华的 UofT 学生全程陪同——深度探索、体验和了解中国文化。' : '10 days — built to explore, experience, and understand culture from the inside.'}</p>
+    <p class="hero__sub">{isZh ? brand.heroZh : brand.hero}</p>
     <div class="hero__cta-group">
       {isZh
         ? <a href="#itinerary" class="btn--hero-primary">查看路线</a>
@@ -30,13 +31,13 @@ const { isZh = false } = Astro.props;
 
   <p class="hero__poem" aria-hidden="true">
     {isZh
-      ? <><span>不只是旅行。</span><br/><span>真正感受一个截然不同的世界。</span></>
-      : <><span>Not just a trip.</span><br/><span>A chance to feel a world that is genuinely different.</span></>
+      ? <><span>不只是旅行。</span><br/><span>亲身感受另一种生活方式。</span></>
+      : <><span>Not just a trip.</span><br/><span>A chance to experience another way of life.</span></>
     }
   </p>
 
   <div class="hero__scroll-hint" aria-hidden="true">
-    <span>Scroll</span>
+    <span>{isZh ? '下滑探索' : 'Scroll'}</span>
     <div class="hero__scroll-line"></div>
   </div>
 </section>

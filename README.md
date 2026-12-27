@@ -4,7 +4,7 @@ Student-led China travel program website for Canada-based university students.
 Live at **https://www.explorechina.ca** (EN) with a full Chinese mirror under `/zh/`.
 
 Two routes are open for Summer 2027 (East China and South China), with Yunnan
-staged as a coming-soon stub. The site's job is conversion: Instagram/YouTube
+staged as a bilingual coming-soon itinerary preview. The site's job is conversion: Instagram/YouTube
 traffic lands here, reads a trip page, and applies via `/apply`.
 
 ## Stack
@@ -129,7 +129,7 @@ out of the React form: pass the localized guide link from the Astro page.
 
 ## How to add a new trip (e.g. launching Yunnan)
 
-1. **Data** — `src/data/trips/yunnan.ts` already exists as a stub. Fill it:
+1. **Data** — `src/data/trips/yunnan.ts` already has draft content and localized photos; before making a route bookable, confirm the schedule and costs with Jo:
    add `YUNNAN_PRICE_CAD` to `constants.ts`, set `priceCad`, `dates`,
    `includes/excludes`, `faq/faqZh`, `itinerary`, `cityGuides`,
    `highlightStrip`, `routeIntro`, `priceBreakdown`, `seo`, and a `form`
@@ -137,12 +137,11 @@ out of the React form: pass the localized guide link from the Astro page.
    rename it afterwards). Flip `status` to `'open'`.
    For a brand-new trip: copy an existing trip file as the template and
    register it in `registry.ts` (`TRIPS` array — one import + one entry).
-2. **Pages** — copy the south-china page pair
+2. **Pages** — Yunnan already uses the shared bilingual `TripPreviewDetail.astro` and thin EN/ZH route files. While price and dates are unconfirmed, keep `status: coming-soon`, `form: null`, noindex and no paid/booking CTA. To create a bookable route, reuse the active components and the existing trip detail page pattern; for example, consult the south-china page pair
    (`src/pages/trips/south-china-[year]-summer.astro` and its `zh/` mirror),
    re-export the new trip in `registry.ts` and import it as `trip` in both pages.
    Everything else renders from the trip object.
-3. **Done automatically** — listing cards (homepage + /trips), sitemap
-   entries, and the apply form option all derive from the registry.
+3. **Done automatically** — listing cards (homepage + /trips) derive whether a preview detail exists separately from open status. Sitemap and apply form options remain open-only until the owner confirms launch.
 4. `npm run build` — the gate verifies images exist, links resolve, parity
    holds, and no price literal leaked into a page.
 

@@ -4,14 +4,16 @@ import Layout from '../../layouts/Layout.astro';
 import HeroSection from '../../components/v1/HeroSection.astro';
 import EntryNotice from '../../components/v1/EntryNotice.astro';
 import ContactFields from '../../components/v1/ContactFields.astro';
+import HomeDifference from '../../components/v1/HomeDifference.astro';
 import DestinationGrid from '../../components/v1/DestinationGrid.astro';
 import Faq from '../../components/v1/Faq.astro';
 import { tripsMeta } from '../../data/registry';
 import { site } from '../../data/site';
+import { brand } from '../../data/brand';
 ---
 <Layout
-  title={`探索中国 ${SEASON_YEAR}｜加拿大学生项目`}
-  description="面向加拿大学生与年轻旅行者的中国文化旅行项目，涵盖上海、苏州、杭州与北京。"
+  title={`探索中国 ${SEASON_YEAR}｜${brand.titleSuffixZh}`}
+  description={brand.descriptionZh}
   lang="zh"
   alternateHref="/"
   alternateLabel="EN"
@@ -21,13 +23,15 @@ import { site } from '../../data/site';
   <HeroSection isZh={true} />
   <EntryNotice isZh />
 
+  <HomeDifference isZh cta={{ href: site.instagramLegacyUrl, text: "看看我们的往期旅程 ↗" }} />
+
   <section id="itinerary" class="py-20">
     <div class="container">
       <p class="section-eyebrow">我们的线路</p>
       <h2 class="section-title">选择你的中国</h2>
       <div class="home-trip-grid mt-8">
         {tripsMeta.map((trip) => (
-          trip.status === 'open' ? (
+          trip.status === 'open' || trip.hasDetails ? (
             <a href={trip.hrefZh} class="home-trip-card">
               <div class="home-trip-card__img">
                 {trip.image && <img src={trip.image} alt={trip.imageAltZh} loading="lazy" />}
@@ -36,7 +40,7 @@ import { site } from '../../data/site';
                 <p class="home-trip-card__arc">{trip.arcTitleZh}</p>
                 <h3 class="home-trip-card__title">{trip.titleZh}</h3>
                 <p class="home-trip-card__focus">{trip.culturalFocusZh}</p>
-                <span class="home-trip-card__cta">查看行程 →</span>
+                <span class="home-trip-card__cta">{trip.status === 'open' ? '查看行程 →' : '预览行程 · 即将开放 →'}</span>
               </div>
             </a>
           ) : (
@@ -59,35 +63,38 @@ import { site } from '../../data/site';
 
   <DestinationGrid isZh={true} />
 
-<Faq isZh={true} />
+  <Faq isZh={true} />
 
   <section id="apply" class="py-20">
     <div class="container">
-      <p class="section-eyebrow">申请</p>
-      <h2 class="section-title">提交你的申请</h2>
-      <form id="apply-form" class="grid md:grid-cols-2 gap-4 mt-8" action={`https://formsubmit.co/${site.email}`} method="POST">
-        <input type="hidden" name="_subject" value="新申请 — Explore China" />
+      <div style="max-width:44rem; margin:0 auto;">
+      <p class="section-eyebrow">联系</p>
+      <h2 class="section-title" style="text-align:left;">联系我们</h2>
+      <p class="section-sub" style="max-width:none; margin:0 0 2rem;">{brand.contactZh}</p>
+      <form id="apply-form" class="grid md:grid-cols-2 gap-4" action={`https://formsubmit.co/${site.email}`} method="POST">
+        <input type="hidden" name="_subject" value="新咨询 — Explore China" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" value="https://www.explorechina.ca/zh/#apply" />
         <input type="text" name="_honey" style="display:none" />
         <ContactFields isZh />
-        <button type="button" id="apply-btn" class="md:col-span-2 justify-self-start bg-red-700 text-white px-7 py-3 hover:bg-red-800 transition-colors">提交申请</button>
+        <button type="button" id="apply-btn" class="md:col-span-2 justify-self-start bg-red-700 text-white px-7 py-3 hover:bg-red-800 transition-colors">发送留言</button>
       </form>
 
       <div id="apply-modal" class="apply-modal" style="display:none">
         <div class="apply-modal__backdrop"></div>
         <div class="apply-modal__box">
-          <h3 class="apply-modal__title">确认提交</h3>
-          <p class="apply-modal__text">你的申请将发送给我们的团队，我们会在 5 个工作日内通过邮件回复你。</p>
+          <h3 class="apply-modal__title">确认发送</h3>
+          <p class="apply-modal__text">你的留言将发送给我们的团队，我们会在 5 个工作日内通过邮件回复你。</p>
           <div class="apply-modal__actions">
             <button type="button" id="modal-cancel" class="apply-modal__btn apply-modal__btn--cancel">取消</button>
-            <button type="button" id="modal-confirm" class="apply-modal__btn apply-modal__btn--confirm">发送申请</button>
+            <button type="button" id="modal-confirm" class="apply-modal__btn apply-modal__btn--confirm">发送留言</button>
           </div>
         </div>
       </div>
 
       <div id="apply-toast" class="apply-toast" style="display:none"></div>
+      </div>
     </div>
   </section>
 </Layout>
@@ -184,7 +191,7 @@ import { site } from '../../data/site';
         headers: { 'Accept': 'application/json' }
       }).then(function (res) {
         if (res.ok) {
-          showToast('✓ 申请已发送！我们会在 5 个工作日内联系你。', 'success');
+          showToast('✓ 留言已发送！我们会在 5 个工作日内联系你。', 'success');
           form.reset();
         } else {
           showToast('出了点问题，请重试或直接发邮件给我们。', 'error');
@@ -192,7 +199,7 @@ import { site } from '../../data/site';
       }).catch(function () {
         showToast('网络错误，请检查连接后重试。', 'error');
       }).finally(function () {
-        btn.textContent = '提交申请';
+        btn.textContent = '发送留言';
         btn.disabled = false;
         confirmBtn.disabled = false;
       });

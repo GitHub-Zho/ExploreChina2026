@@ -12,6 +12,7 @@
 import type { Trip, CityGuide, ItineraryDay } from '../types';
 import { EAST_CHINA_PRICE_CAD, POLICY } from '../constants';
 import { SEASON_YEAR, summerRoute, summerSchedule } from '../season';
+import { tangquanExperience } from '../shared-experiences';
 
 export const eastChinaCityGuides: CityGuide[] = [
   {
@@ -695,7 +696,7 @@ export const eastChinaTrip: Trip = {
     en: [
       [
         { src: '/images/highlights/ec-bund.jpg', alt: 'Shanghai Bund skyline at night', caption: 'A waterfront that rewrote the skyline and never looked back' },
-        { src: '/images/highlights/ec-suzhou-garden.jpg', alt: 'Suzhou classical garden', caption: 'Where every rock, pond, and gate was placed with intention' },
+        { src: '/images/editorial/east-suzhou-garden.jpg', alt: 'Suzhou classical garden', caption: 'Where every rock, pond, and gate was placed with intention' },
         { src: '/images/highlights/ec-forbidden-city.jpg', alt: 'Forbidden City Beijing', caption: 'A city within walls, built for emperors and time itself' },
         { src: '/images/highlights/ec-pingjiang-canal.jpg', alt: 'Suzhou Pingjiang Road canal at night', caption: 'Canal streets where time slows to a quiet rhythm' },
         { src: '/images/highlights/ec-west-lake.jpg', alt: 'West Lake Hangzhou', caption: 'Lake light, willow shade, and a calm that settles before you do' },
@@ -719,7 +720,7 @@ export const eastChinaTrip: Trip = {
     zh: [
       [
         { src: '/images/highlights/ec-bund.jpg', alt: '上海外滩夜景', caption: '改写了天际线的外滩，今日依旧气势不减' },
-        { src: '/images/highlights/ec-suzhou-garden.jpg', alt: '苏州古典园林', caption: '每一块石、每一方水，都有人用心放置' },
+        { src: '/images/editorial/east-suzhou-garden.jpg', alt: '苏州古典园林', caption: '每一块石、每一方水，都有人用心放置' },
         { src: '/images/highlights/ec-forbidden-city.jpg', alt: '北京故宫', caption: '城墙之内的城，为帝王和时间而建' },
         { src: '/images/highlights/ec-pingjiang-canal.jpg', alt: '苏州平江路夜晚运河', caption: '时间在这条水街里慢了下来' },
         { src: '/images/highlights/ec-west-lake.jpg', alt: '杭州西湖', caption: '湖光、柳影，以及一种先于你落定的宁静' },
@@ -752,31 +753,348 @@ export const eastChinaTrip: Trip = {
     colophonHtmlZh: '十天 &nbsp;&middot;&nbsp; 四座城 &nbsp;&middot;&nbsp; 一群对的人',
     panels: [
       {
-        city: 'Shanghai',
-        cityZh: '上海',
-        prose: 'Shanghai moves like a city that has not decided whether it is finished yet. The Bund is all colonial stone and river fog in the morning; the towers across the water are all glass and light after dark. In between is the French Concession — plane trees lining the sidewalks, a lane house converted to a coffee shop, the smell of rain on stone. You will eat something here that you cannot explain precisely and will think about for weeks afterward.',
-        proseZh: '上海是一座还没决定自己是否建完的城市。外滩的清晨是石材与江雾；对岸的高楼入夜之后是玻璃与灯光。中间是法租界——梧桐树夹道，石库门弄堂改成了咖啡馆，石板路上有雨水的气息。你会在这里吃到一样无法准确描述的东西，然后在之后很多个星期里还会想起它。',
+        city: "Shanghai",
+        cityZh: "上海",
+        tagline: "A modern metropolis with an old soul.",
+        taglineZh: "摩登都市，旧城新光",
+        prose: "Shanghai is China’s cosmopolitan metropolis: the soaring towers of Pudong face the historic buildings of the Bund across the Huangpu. In the former French Concession, the scale changes to plane trees, lane houses and tiny cafés. Start with a basket of xiaolongbao; stay for the skyline after dark.",
+        proseZh: "上海是中国的摩登都市：黄浦江一边是外滩的历史建筑，另一边是浦东的摩天大楼。走进梧桐树下的老街，城市又变成了弄堂、小咖啡馆和热腾腾的小笼包。不妨一路走到江畔，看夜色点亮天际线。",
+        photo: { src: "/images/editorial/east-city-shanghai.jpg", alt: "Oriental Pearl Tower framed by Shanghai streets and a cyclist", altZh: "上海老街与远处的东方明珠", credit: "Chifan Sun", sourceUrl: "https://unsplash.com/photos/street-view-of-shanghai-with-oriental-pearl-tower-G2Tq1ir_lrA", position: "50% 52%" },
       },
       {
-        city: 'Suzhou',
-        cityZh: '苏州',
-        prose: 'The classical gardens of Suzhou were designed to produce a specific feeling: the sense that you have stepped sideways into a different relationship with time. Water moves through them slowly. The framing of rocks and plants through windows is deliberate — each view is composed. Outside the gardens, the canal streets are narrow and wet-stone and still residential. Old women hang laundry over the water. The canal is working infrastructure, not scenery.',
-        proseZh: '苏州的古典园林是为了制造一种特定的感受而建造的：让你觉得自己侧身走进了另一种和时间的关系。水在其中流动得很慢。山石与花木透过窗框的取景是刻意为之的——每一个视角都是构图。园林外面，河道边的小巷窄而湿润，还有人在住。老妇人在水面上晾衣服。运河是生活设施，不是景色。',
+        city: "Suzhou",
+        cityZh: "苏州",
+        tagline: "The art of living slowly.",
+        taglineZh: "江南园林，水巷人家",
+        prose: "Suzhou is the heart of classical Jiangnan: gardens composed like paintings, whitewashed houses and narrow canals. A glimpse through a moon gate changes the entire view. Outside the gardens, the waterways are still part of ordinary life; time moves at a different pace here.",
+        proseZh: "苏州是典型的江南水乡：精心构图的古典园林、粉墙黛瓦与弯弯水巷。穿过一扇月洞门，眼前便换了一幅画。园林之外，小桥流水仍是居民日常的一部分，时间在这里也慢了下来。",
+        photo: { src: "/images/editorial/east-city-suzhou.jpg", alt: "Pavilion reflected in a pond in a Suzhou garden", altZh: "苏州园林中倒映在水面的亭台", credit: "Jerry She", sourceUrl: "https://unsplash.com/photos/a-pond-in-a-park-with-a-pavilion-in-the-background-lxZqmgCxbww", position: "50% 55%" },
       },
       {
-        city: 'Hangzhou',
-        cityZh: '杭州',
-        prose: 'West Lake is better at dawn than at any other time — before the tour boats, when the mist is still on the water and the Su Causeway is quiet enough that you can hear the birds. The tea fields above the city are a different kind of quiet: geometric and green and smelling of fresh leaf. In the afternoon the light on the lake is gold. The Song dynasty poets wrote about this and were not exaggerating.',
-        proseZh: '西湖在清晨最好——游船还没出来，水面还有薄雾，苏堤上安静到可以听见鸟叫。湖上方的茶园是另一种安静：整齐的、绿的、带着新叶气味的。下午湖光是金色的。宋朝的诗人写过这些，并没有夸张。',
+        city: "Hangzhou",
+        cityZh: "杭州",
+        tagline: "A landscape you can walk into.",
+        taglineZh: "西湖烟雨，茶山清风",
+        prose: "Hangzhou is a city built around a landscape: West Lake, willow-lined causeways, hills and the quiet traditions of tea. The lake changes with the light, from morning mist to golden reflections at sunset. It is easy to understand why generations of poets wrote about this place.",
+        proseZh: "杭州是一座与山水相伴的城市：西湖、垂柳、长堤，以及山间的茶香。湖面从清晨薄雾到日暮金光，每个时刻都不尽相同。走在这里，便不难理解历代诗人为什么总写西湖。",
+        photo: { src: "/images/editorial/east-city-hangzhou.jpg", alt: "Traditional pavilion on West Lake at sunset", altZh: "杭州西湖落日与湖上亭台", credit: "WU SHANG", sourceUrl: "https://unsplash.com/photos/traditional-chinese-pavilion-on-a-lake-at-sunset-LsBK1OZFjtU", position: "50% 50%" },
       },
       {
-        city: 'Beijing',
-        cityZh: '北京',
-        prose: 'Beijing is a city that knows it is the capital. The scale is intentional — the long avenues, the monumental squares, the Forbidden City which is large enough that you cannot see across it. But what stays with you is the hutongs: the lanes behind the drum tower where old Beijing still exists at the pace it always had, where the smell of coal smoke mixes with cooking and someone\'s radio is playing Peking opera from a window two floors up.',
-        proseZh: '北京是一座知道自己是首都的城市。那个规模是刻意的——宽阔的大道、纪念碑式的广场、大到看不到对面的故宫。但你会记住的是胡同：鼓楼后面的那些小巷，北京旧有的生活节奏还在那里，煤烟味混着炒菜声，某个二楼的窗户里有人在听京剧。',
+        city: "Beijing",
+        cityZh: "北京",
+        tagline: "The scale of imperial China.",
+        taglineZh: "帝都气象，胡同烟火",
+        prose: "Beijing is China’s capital, where the Forbidden City and the Great Wall convey the scale of imperial history. Behind the monumental avenues, the hutongs tell a more intimate story: courtyards, neighbourhood shops and the smell of dinner being cooked. Both sides belong to Beijing.",
+        proseZh: "北京是中国的首都，故宫的宫阙与长城的绵延让人感受到历史的尺度。宽阔大道背后，胡同里的院落、街角小店与家常饭菜，又展现了另一种亲切的老北京。这两种气象，都是北京。",
+        photo: { src: "/images/editorial/east-city-beijing.jpg", alt: "Hall of Supreme Harmony in the Forbidden City, Beijing", altZh: "北京故宫太和殿", credit: "Vincent Guth", sourceUrl: "https://unsplash.com/photos/forbidden-city-H3tr01sfqGg", position: "50% 72%" },
       },
     ],
   },
+  experience: [
+    {
+      "key": "eat",
+      "title": "Eat",
+      "titleZh": "吃",
+      "tagline": "The food alone is worth the trip.",
+      "taglineZh": "光美食就值这趟旅程",
+      "more": "More along the way",
+      "moreZh": "更多等你发现",
+      "items": [
+        {
+          "label": "Peking duck",
+          "labelZh": "北京烤鸭",
+          "photo": {
+            "src": "/images/editorial/east-exp-eat.jpg",
+            "alt": "Crispy sliced Peking duck served at a table",
+            "altZh": "切片北京烤鸭",
+            "credit": "Wenhao Wang",
+            "sourceUrl": "https://unsplash.com/photos/crispy-peking-duck-with-mint-leaves-on-white-plate-tm4Y0NAUA48",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Xiaolongbao",
+          "labelZh": "小笼包",
+          "photo": {
+            "src": "/images/editorial/east-item-xiaolongbao.jpg",
+            "alt": "Steamed xiaolongbao in a bamboo basket",
+            "altZh": "竹蒸笼里的小笼包",
+            "credit": "Jonathan Lim",
+            "sourceUrl": "https://unsplash.com/photos/soup-dumplings-in-bamboo-steamer-brHBuAIS_TU",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Zhajiang noodles",
+          "labelZh": "炸酱面",
+          "photo": {
+            "src": "/images/editorial/east-life-zhajiang-vlog.jpg",
+            "alt": "A shared meal at Yiwanju in Beijing, with traditional noodles, bean paste, and colourful local snacks",
+            "altZh": "北京一碗居的餐桌，摆着传统炸酱面、酱料和色彩丰富的京味小吃",
+            "credit": "nefasth / Flickr · Yiwanju · CC BY-SA 2.0",
+            "sourceUrl": "https://www.flickr.com/photos/nefasth/31724529260/",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "position": "65% 48%"
+          }
+        },
+        {
+          "label": "Hot pot — late night",
+          "labelZh": "深夜火锅",
+          "photo": {
+            "src": "/images/editorial/east-item-hotpot.jpg",
+            "alt": "A bubbling Chinese hot pot with ingredients",
+            "altZh": "红汤火锅与配菜",
+            "credit": "Leongsan",
+            "sourceUrl": "https://unsplash.com/photos/spicy-hot-pot-broth-with-various-ingredients-on-a-table-U_jfjAxoD4g",
+            "position": "50% 55%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Night market snacks",
+          "labelZh": "夜市小吃",
+          "photo": {
+            "src": "/images/editorial/east-item-beijing-snacks.jpg",
+            "alt": "A vendor preparing candied fruit skewers in Beijing at night",
+            "altZh": "北京夜市商贩准备糖葫芦",
+            "credit": "Christian Lue",
+            "sourceUrl": "https://unsplash.com/photos/a-person-standing-in-front-of-a-display-of-food-7GO2sU5uSEA",
+            "position": "50% 55%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        }
+      ]
+    },
+    {
+      "key": "see",
+      "title": "See",
+      "titleZh": "看",
+      "tagline": "The places that live up to the photos.",
+      "taglineZh": "那些真的值得来看的地方",
+      "more": "More depending on route",
+      "moreZh": "更多因路线而异",
+      "items": [
+        {
+          "label": "Great Wall — full day",
+          "labelZh": "长城（全天）",
+          "photo": {
+            "src": "/images/editorial/east-exp-see.jpg",
+            "alt": "Visitors walking along the Great Wall",
+            "altZh": "游客漫步长城",
+            "credit": "Gabriel Xu",
+            "sourceUrl": "https://unsplash.com/photos/a-group-of-people-walking-up-the-great-wall-of-china-vAKCPNp4-sk",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Forbidden City",
+          "labelZh": "故宫",
+          "photo": {
+            "src": "/images/editorial/east-city-beijing.jpg",
+            "alt": "Hall of Supreme Harmony in the Forbidden City",
+            "altZh": "故宫太和殿",
+            "credit": "Vincent Guth",
+            "sourceUrl": "https://unsplash.com/photos/forbidden-city-H3tr01sfqGg",
+            "position": "50% 72%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "The Bund at night",
+          "labelZh": "外滩夜景",
+          "photo": {
+            "src": "/images/editorial/east-exp-go-out.jpg",
+            "alt": "Crowds on the Bund at night in Shanghai",
+            "altZh": "上海外滩夜间人群",
+            "credit": "Jakub Tomasik",
+            "sourceUrl": "https://unsplash.com/photos/crowd-on-the-bund-in-shanghai-6DJdJbtajYo",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "West Lake, Hangzhou",
+          "labelZh": "西湖（杭州）",
+          "photo": {
+            "src": "/images/editorial/east-city-hangzhou.jpg",
+            "alt": "Traditional pavilion on West Lake at sunset",
+            "altZh": "杭州西湖落日亭台",
+            "credit": "WU SHANG",
+            "sourceUrl": "https://unsplash.com/photos/traditional-chinese-pavilion-on-a-lake-at-sunset-LsBK1OZFjtU",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Classical gardens, Suzhou",
+          "labelZh": "苏州古典园林",
+          "photo": {
+            "src": "/images/editorial/east-suzhou-garden.jpg",
+            "alt": "The Lingering Garden in Suzhou, a classical Chinese garden",
+            "altZh": "苏州留园的古典园林",
+            "credit": "Terence Zheng",
+            "sourceUrl": "https://unsplash.com/photos/a-beautiful-chinese-garden-with-traditional-architecture-Of8w7PJk1yc",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        }
+      ]
+    },
+    {
+      "key": "try",
+      "title": "Try",
+      "titleZh": "玩",
+      "tagline": "Things you can only do here.",
+      "taglineZh": "只有在这里才能体验的事",
+      "more": "More to be announced",
+      "moreZh": "更多待定",
+      "items": [
+        {
+          "label": "High-speed rail — 350 km/h",
+          "labelZh": "高铁（时速350公里）",
+          "photo": {
+            "src": "/images/editorial/east-exp-try.jpg",
+            "alt": "Travelers and a high-speed train on a Beijing station platform",
+            "altZh": "北京高铁站台与旅客",
+            "credit": "Eric Prouzet",
+            "sourceUrl": "https://unsplash.com/photos/modern-high-speed-train-at-a-station-platform-u_mFUO4V3HI",
+            "position": "50% 50%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        tangquanExperience('east'),
+        {
+          "label": "EV showroom crawl — every brand you've never heard of",
+          "labelZh": "逛电车展厅——一堆你从没听过的国产品牌",
+          "photo": {
+            "src": "/images/editorial/east-item-byd-show.jpg",
+            "alt": "BYD Seal 06 electric vehicle exhibited at Auto Shanghai 2025",
+            "altZh": "2025上海车展展出的比亚迪海豹06纯电汽车",
+            "credit": "JustAnotherCarDesigner · CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_EV_001.jpg",
+            "position": "50% 52%",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        },
+        {
+          "label": "Tea ceremony",
+          "labelZh": "茶道体验",
+          "photo": {
+            "src": "/images/editorial/east-life-tea-vlog.jpg",
+            "alt": "Candid travel photograph of a host preparing Longjing tea for visitors at a Hangzhou tea plantation in 2012; illustrative, not our participants",
+            "altZh": "2012年杭州茶园真实游客茶饮体验：主人为到访游客沏茶（场景示意，非本团成员）",
+            "credit": "Gerd Eichmann · CC BY-SA 4.0 (resized)",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hangzhou-Teeplantage-32-Teeprobe-Zubereitung-2012-gje.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "position": "50% 50%"
+          }
+        },
+        {
+          "label": "Hand tie-dye (zha ran)",
+          "labelZh": "扎染手工艺",
+          "photo": {
+            "src": "/images/editorial/east-item-tie-dye-alt.jpg",
+            "alt": "Indigo tie-dyed fabric patterns displayed on a wall",
+            "altZh": "墙上展示的蓝染扎染布纹",
+            "credit": "Jimmy Liu",
+            "sourceUrl": "https://unsplash.com/photos/wall-display-of-indigo-dyed-fabric-squares-nQX99aOzyXE",
+            "position": "50% 48%",
+            "licenseUrl": "https://unsplash.com/license"
+          }
+        },
+        {
+          "label": "Hanfu dress-up",
+          "labelZh": "汉服穿着",
+          "photo": {
+            "src": "/images/editorial/east-life-hanfu-vlog.jpg",
+            "alt": "Two women dressed in Hanfu taking a handheld camera photo during an outing in Nanjing (representative dress-up experience)",
+            "altZh": "在南京出游的两位汉服体验者用手持相机拍照（换装体验示意）",
+            "credit": "Abderrahmane Habibi · Pexels",
+            "sourceUrl": "https://www.pexels.com/photo/traditional-hanfu-costume-in-nanjing-china-35171759/",
+            "licenseUrl": "https://www.pexels.com/license/",
+            "position": "50% 50%"
+          }
+        },
+        {
+          "label": "TCM — bone-setting & acupuncture if you dare",
+          "labelZh": "中医体验（正骨、针灸——如果你敢的话）",
+          "photo": {
+            "src": "/images/editorial/east-item-acupuncture.jpg",
+            "alt": "Representative close-up of traditional acupuncture on a hand",
+            "altZh": "手部针灸操作示意照片",
+            "credit": "Kyle Hunter · Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acupuncture1-1.jpg",
+            "position": "50% 50%"
+          }
+        }
+      ]
+    },
+    {
+      "key": "goOut",
+      "title": "Go out",
+      "titleZh": "夜场",
+      "tagline": "The parts you'll actually talk about after.",
+      "taglineZh": "你回去之后还会聊的那些",
+      "more": "More depending on what the group finds",
+      "moreZh": "更多等大家一起决定",
+      "items": [
+        {
+          "label": "Night market runs",
+          "labelZh": "夜市夜游",
+          "photo": {
+            "src": "/images/editorial/east-life-yu-garden-night.jpg",
+            "alt": "Nighttime crowd under brightly illuminated traditional buildings at Yu Garden in Shanghai, travel video still",
+            "altZh": "上海豫园夜游：亮灯的传统建筑与散步的人群，旅行视频画面",
+            "credit": "LayG Traveller / Pexels (video still)",
+            "sourceUrl": "https://www.pexels.com/video/vibrant-nightlife-at-yu-garden-shanghai-33923462/",
+            "licenseUrl": "https://www.pexels.com/license/",
+            "position": "50% 55%"
+          }
+        },
+        {
+          "label": "Closing party",
+          "labelZh": "结束派对",
+          "photo": {
+            "src": "/images/editorial/east-life-club-crowd.jpg",
+            "alt": "Representative candid nightclub scene with a crowd dancing amid green light trails and motion blur",
+            "altZh": "真实夜场人群与绿色流光的聚会氛围示意（人物运动模糊）",
+            "credit": "foto DIAL / Unsplash",
+            "sourceUrl": "https://unsplash.com/photos/crowd-of-people-in-nightclub-tMhhR1ABcu4",
+            "licenseUrl": "https://unsplash.com/license",
+            "position": "50% 50%"
+          }
+        },
+        {
+          "label": "Free city days",
+          "labelZh": "城市自由日",
+          "photo": {
+            "src": "/images/editorial/east-life-free-day.jpg",
+            "alt": "Travelers walking through a busy Shanghai street surrounded by historic buildings, travel video still",
+            "altZh": "上海街头自由漫步的人群与沿街历史建筑，旅行视频画面",
+            "credit": "LayG Traveller / Pexels (video still)",
+            "sourceUrl": "https://www.pexels.com/video/bustling-shanghai-street-with-crowds-and-landmark-33740595/",
+            "licenseUrl": "https://www.pexels.com/license/",
+            "position": "50% 52%"
+          }
+        },
+        {
+          "label": "Student exchange nights",
+          "labelZh": "学生交流之夜",
+          "photo": {
+            "src": "/images/editorial/east-student-social-night-blurred.jpg",
+            "alt": "Fictional illustration of local and international university students at a casual billiards-room social night; faces softened; not actual participants",
+            "altZh": "中外大学生在台球活动室轻松聚会的虚构合照；人脸柔化，非真实团员",
+            "credit": "",
+            "sourceUrl": "/images/editorial/east-student-social-night-blurred.jpg",
+            "position": "50% 34%"
+          }
+        }
+      ]
+    }
+  ],
   priceBreakdown: [
     { label: 'Accommodation', labelZh: '住宿', noteHtml: '<strong>4–5★ hotel</strong>, shared double room', noteHtmlZh: '<strong>4–5星酒店</strong>，双人间', pct: 32 },
     { label: 'Food & dining', labelZh: '餐饮', noteHtml: 'Local specialty restaurants daily', noteHtmlZh: '每日特色餐厅', pct: 26 },
@@ -812,9 +1130,9 @@ export const eastChinaTrip: Trip = {
     color: '#C47A32',
   },
   seo: {
-    title: `Shanghai to Beijing: 10-Day China Student Trip ${SEASON_YEAR} | Explore China`,
-    titleZh: `上海·苏州·杭州·北京 10天学生旅行 ${SEASON_YEAR} | 探索中国`,
-    description: `${SEASON_YEAR} summer student trip to China from Canada. 10-day route: Shanghai, Suzhou, Hangzhou, Beijing. Includes accommodation, transport, cultural activities. ~CAD $${EAST_CHINA_PRICE_CAD.toLocaleString()}.`,
+    title: `Shanghai to Beijing: 10-Day China Cultural Exchange ${SEASON_YEAR} | Explore China`,
+    titleZh: `上海·苏州·杭州·北京 10天文化交流 ${SEASON_YEAR} | 探索中国`,
+    description: `${SEASON_YEAR} summer cultural exchange in China for students and young travelers from Canada. 10-day route: Shanghai, Suzhou, Hangzhou, Beijing. Includes accommodation, transport, cultural activities. ~CAD $${EAST_CHINA_PRICE_CAD.toLocaleString()}.`,
     descriptionZh: `${SEASON_YEAR} 年学生带队中国夏季行程，从加拿大出发，10 天走访上海、苏州、杭州与北京。`,
   },
 };

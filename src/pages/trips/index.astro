@@ -25,7 +25,9 @@ import { tripsMeta } from '../../data/registry';
   <section class="trips-list">
     <div class="trips-stack">
 
-      {tripsMeta.map((trip, i) => (
+      {tripsMeta.map((trip, i) => {
+        const PendingCard = trip.hasDetails ? 'a' : 'div';
+        return (
         trip.status === 'open' ? (
           <a href={trip.href} class="tlc">
             <div class="tlc__img">
@@ -73,7 +75,7 @@ import { tripsMeta } from '../../data/registry';
             </div>
           </a>
         ) : (
-          <div class="tlc tlc--soon">
+          <PendingCard class="tlc tlc--soon" href={trip.hasDetails ? trip.href : undefined}>
             <div class="tlc__img">
               {trip.image
                 ? <img src={trip.image} alt={trip.imageAlt} loading="lazy" />
@@ -114,12 +116,12 @@ import { tripsMeta } from '../../data/registry';
                   <span class="tlc__price tlc__price--pending">{trip.price}</span>
                   <span class="tlc__price-note">price to be confirmed</span>
                 </div>
-                <span class="tlc__coming-soon-note">Details coming soon</span>
+                <span class="tlc__coming-soon-note">{trip.hasDetails ? 'Preview Itinerary →' : 'Details coming soon'}</span>
               </div>
             </div>
-          </div>
+          </PendingCard>
         )
-      ))}
+      ); })}
 
     </div>
   </section>
@@ -155,7 +157,7 @@ import { tripsMeta } from '../../data/registry';
   color: inherit;
 }
 a.tlc:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.12); z-index: 1; }
-.tlc--soon { cursor: default; }
+.tlc--soon:not(a) { cursor: default; }
 .tlc--soon .tlc__img { opacity: 0.72; }
 
 /* ── Image ── */
